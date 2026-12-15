@@ -54,6 +54,25 @@ export function validateDataset(entries, { minimums = false } = {}) {
   return errors;
 }
 
+/** Aggregates signal counts by language, source type, and license for curation tracking. */
+export function summarizeDataset(entries = []) {
+  const list = Array.isArray(entries) ? entries : [];
+  const byLang = { vi: 0, en: 0 };
+  const byType = Object.fromEntries(SOURCES.map(source => [source, 0]));
+  const byLicense = {};
+
+  for (const entry of list) {
+    if (!entry || typeof entry !== 'object' || Array.isArray(entry)) continue;
+    if (entry.lang === 'vi' || entry.lang === 'en') byLang[entry.lang] += 1;
+    if (Object.hasOwn(byType, entry.type)) byType[entry.type] += 1;
+    if (nonempty(entry.license)) {
+      byLicense[entry.license] = (Object.hasOwn(byLicense, entry.license) ? byLicense[entry.license] : 0) + 1;
+    }
+  }
+
+  return { total: list.length, byLang, byType, byLicense };
+}
+
 export async function loadDataset(url, fetcher = fetch) {
   try {
     const response = await fetcher(url);
