@@ -29,31 +29,38 @@ test.describe('Preview policy', () => {
   test('AC-01.1/2, NFR-02: shows the packaged signal offline and makes no external requests on load', async ({
     context, openNewTab
   }) => {
-    const [sample] = JSON.parse(await readFile(
+    const packaged = JSON.parse(await readFile(
       new URL('../../extension/data/quotes.json', import.meta.url), 'utf8'
     ));
+    const typeLabels = {
+      QUOTE: /Quotation|Danh ngôn/i,
+      CA_DAO: /Vietnamese folk verse|Ca dao/i,
+      TUC_NGU: /Vietnamese proverb|Tục ngữ/i
+    };
     const requests = await blockExternalRequests(context);
     const setup = await openNewTab();
     const dialog = await openSettings(setup);
     await expect(dialog.locator('option[value="both"]:enabled')).toHaveCount(0);
     await expect(dialog.locator('#setting-search')).toBeDisabled();
-    await dialog.locator('#setting-language').selectOption(sample.lang);
+    await dialog.locator('#setting-language').selectOption('vi');
     await dialog.locator('#settings-save').click();
     await expect(dialog).toBeHidden();
 
     await context.setOffline(true);
     const offline = await openNewTab();
     await expect(quoteText(offline)).toBeVisible();
-    await expect(quoteText(offline)).toHaveText(sample.text);
+    const renderedText = await quoteText(offline).innerText();
+    const matched = packaged.find(entry => entry.lang === 'vi' && entry.text === renderedText);
+    expect(matched).toBeDefined();
     await expect(offline.locator('#quote-attribution')).toBeVisible();
-    await expect(offline.locator('#quote-attribution')).toHaveText(sample.author ?? sample.source);
+    await expect(offline.locator('#quote-attribution')).toHaveText(matched.author ?? matched.source);
     await expect(offline.locator('#quote-type')).toBeVisible();
-    await expect(offline.locator('#quote-type')).toHaveText(/Vietnamese proverb|Tục ngữ/i);
+    await expect(offline.locator('#quote-type')).toHaveText(typeLabels[matched.type]);
     await expect(offline.locator('#search-form')).toBeHidden();
 
     await context.setOffline(false);
     const online = await openNewTab();
-    await expect(quoteText(online)).toHaveText(sample.text);
+    await expect(quoteText(online)).toHaveText(matched.text);
     expect(await online.evaluate(() => chrome.runtime.getManifest().permissions)).toEqual(['storage']);
     expect((await localStorageState(online)).installId).toBeUndefined();
     expect(requests).toEqual([]);
