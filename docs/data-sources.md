@@ -12,7 +12,7 @@ Chỉ các tác phẩm thuộc **Public Domain** (`public-domain`), hoặc đư�
 | :--- | :--- | :--- | :--- | :--- |
 | **Triết học phương Đông & Thiền định (Eastern Philosophy & Zen)** | Lão Tử (*Đạo Đức Kinh*), Trang Tử (*Nam Hoa Kinh*), *Kinh Pháp Cú* (*Dhammapada* — bản dịch cổ / public domain), Khổng Tử (*Luận Ngữ*), Huệ Năng (*Pháp Bảo Đàn Kinh* — bản cổ) | `QUOTE` (`vi`, `en`) | `public-domain` | Chỉ dùng bản dịch hết bản quyền hoặc bản chuyển ngữ tự biên tập gắn `CC0`. |
 | **Thiền học & Văn học cổ Việt Nam** | Trần Nhân Tông (*Cư Trần Lạc Đạo Phú*), Nguyễn Bỉnh Khiêm (*Bạch Vân Quốc Ngữ Thi*), Nguyễn Trãi (*Quốc Âm Thi Tập*), Huyền Quang | `QUOTE` (`vi`) | `public-domain` | Ghi rõ tên tác giả và tác phẩm gốc trong `source`. |
-| **Triết học Khắc kỷ & Chiêm nghiệm phương Tây (Western Stoic & Contemplative)** | Marcus Aurelius (*Meditations* — bản dịch George Long / Gregory Hays public domain), Seneca (*Moral Letters to Lucilius*), Epictetus (*Enchiridion*, *Discourses*), Henry David Thoreau (*Walden*), Ralph Waldo Emerson (*Essays*) | `QUOTE` (`en`) | `public-domain` (hoặc `CC0` nếu có bản đối chiếu tự biên tập) | Ưu tiên bản gốc tiếng Anh hoặc bản dịch public domain đã kiểm chứng. |
+| **Triết học Khắc kỷ & Chiêm nghiệm phương Tây (Western Stoic & Contemplative)** | Marcus Aurelius (*Meditations* — bản dịch George Long hoặc Meric Casaubon public domain), Seneca (*Moral Letters to Lucilius*), Epictetus (*Enchiridion*, *Discourses*), Henry David Thoreau (*Walden*), Ralph Waldo Emerson (*Essays*) | `QUOTE` (`en`) | `public-domain` (hoặc `CC0` nếu có bản đối chiếu tự biên tập) | Ưu tiên bản gốc tiếng Anh hoặc bản dịch public domain đã kiểm chứng. |
 | **Trí tuệ dân gian Việt Nam (Vietnamese Folk Wisdom)** | Kho tàng *Ca dao* & *Tục ngữ* Việt Nam về tĩnh tâm, nhẫn nại, biết đủ, buông bỏ, khiêm nhường, nhân quả | `CA_DAO`, `TUC_NGU` (`vi`) | `public-domain` | Đặt `author: null`, `source` ghi `"Ca dao Việt Nam"` hoặc `"Tục ngữ Việt Nam"`. |
 | **Kho dữ liệu mở (Open Repositories)** | Wikiquote (chỉ trích xuất tác giả đã mất > 70 năm và đối chiếu nguyên tác), Project Gutenberg (văn bản gốc hết bản quyền) | `QUOTE` (`en`, `vi`) | `public-domain` / `CC-BY-4.0` | Không lấy trích dẫn trôi nổi thiếu nguồn nguyên tác. |
 
@@ -71,3 +71,4 @@ Mỗi bản ghi (signal) trong `extension/data/quotes.json` phải đáp ứng �
 ---
 
 Made by Anh Tu - Share to be share
+

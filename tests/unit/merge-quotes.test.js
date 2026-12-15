@@ -69,3 +69,15 @@ it('assigns sequential ID when draft has empty id and does not mutate inputs', (
   expect(existing).toEqual(baseSnapshot);
   expect(incoming).toEqual(incomingSnapshot);
 });
+
+it('reserves explicit IDs present in incoming drafts before auto-assigning IDs', () => {
+  const incoming = [
+    { type: 'QUOTE', lang: 'en', text: 'First auto-assigned quote skips past explicit incoming IDs.', author: 'Marcus Aurelius', source: 'Meditations', license: 'public-domain' },
+    { id: 'QT-0005', type: 'QUOTE', lang: 'en', text: 'Explicitly numbered incoming quote.', author: 'Seneca', source: 'Moral Letters to Lucilius', license: 'public-domain' },
+    { type: 'QUOTE', lang: 'en', text: 'Second auto-assigned quote continues sequentially.', author: 'Epictetus', source: 'Enchiridion', license: 'public-domain' }
+  ];
+  const result = mergeQuotes(existing, incoming);
+  expect(result.errors).toEqual([]);
+  expect(result.addedCount).toBe(3);
+  expect(result.merged.slice(1).map(e => e.id)).toEqual(['QT-0006', 'QT-0005', 'QT-0007']);
+});
