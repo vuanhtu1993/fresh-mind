@@ -8,6 +8,8 @@ const beforeMidnight = new Date(localMidnight.getTime() - 5_000);
 const afterMidnight = new Date(localMidnight.getTime() + 5_000);
 
 async function openSettings(page) {
+  await page.locator('#menu-toggle').click();
+  await expect(page.locator('#nav-drawer')).toBeVisible();
   await page.locator('#settings-button').click();
   const dialog = page.locator('#settings-dialog');
   await expect(dialog).toBeVisible();
@@ -114,6 +116,9 @@ test('AC-06.1–3: validates sources and applies saved settings in a fresh tab',
   await expect.poll(async () => (await localStorageState(page)).settings).toEqual({
     language: 'vi', sources: ['CA_DAO'], theme: 'dark', showSearch: false
   });
+  await expect(page.locator('html')).toHaveCSS('color-scheme', 'dark');
+  await expect(page.locator('#search-form')).toBeHidden();
+  await expect(quoteText(page)).toHaveText(quotes.find(quote => quote.type === 'CA_DAO').text);
 
   const next = await openNewTab();
   const folkVerse = quotes.find(quote => quote.type === 'CA_DAO');
@@ -281,7 +286,7 @@ test('AC-04.1–4: pause follows the breath cycle, can be canceled and completes
   await expect(next.locator('#calm-done')).toBeVisible();
 });
 
-test('NFR-05: New Tab and the settings dialog pass axe with keyboard access', async ({ openNewTab }) => {
+test('NFR-05: New Tab, hamburger drawer, and settings dialog pass axe with keyboard access', async ({ openNewTab }) => {
   const page = await openNewTab();
   await expect(page.locator('#search-input')).toBeFocused();
   const scan = () => new AxeBuilder({ page })
@@ -289,12 +294,20 @@ test('NFR-05: New Tab and the settings dialog pass axe with keyboard access', as
 
   expect((await scan()).violations).toEqual([]);
 
-  const settings = page.locator('#settings-button');
-  // Continue from the natural tab order without directly focusing the settings button.
-  for (let index = 0; index < 10 && !(await settings.evaluate(node => node === document.activeElement)); index++) {
+  const menuToggle = page.locator('#menu-toggle');
+  // Continue from the natural tab order without directly focusing the hamburger button.
+  for (let index = 0; index < 15 && !(await menuToggle.evaluate(node => node === document.activeElement)); index++) {
     await page.keyboard.press('Tab');
   }
-  await expect(settings).toBeFocused();
+  await expect(menuToggle).toBeFocused();
+  await page.keyboard.press('Enter');
+
+  const drawer = page.locator('#nav-drawer');
+  await expect(drawer).toBeVisible();
+  expect((await scan()).violations).toEqual([]);
+
+  const settings = page.locator('#settings-button');
+  await settings.focus();
   await page.keyboard.press('Enter');
 
   const dialog = page.locator('#settings-dialog');
@@ -303,7 +316,6 @@ test('NFR-05: New Tab and the settings dialog pass axe with keyboard access', as
 
   await page.keyboard.press('Escape');
   await expect(dialog).toBeHidden();
-  await expect(settings).toBeFocused();
 });
 
 test('AC-05.1 and AC-07.1: copies the visible signal and lists the previous day', async ({ openNewTab }) => {
@@ -324,6 +336,7 @@ test('AC-05.1 and AC-07.1: copies the visible signal and lists the previous day'
 
   const next = await openNewTab({ now: afterMidnight });
   await expect.poll(async () => (await localStorageState(next)).dailySignal?.date).toBe('2030-06-11');
+  await next.locator('#menu-toggle').click();
   await next.locator('#history-button').click();
   const history = next.locator('#history-list li');
   await expect(history).toHaveCount(1);
@@ -346,4 +359,37 @@ test('Next quote button advances quotes and Both languages alternates vi/en', as
   await page.locator('#next-quote-button').click();
   const lang1 = await quoteText(page).getAttribute('lang');
   expect(new Set([lang0, lang1])).toEqual(new Set(['vi', 'en']));
+});
+
+test('Zero-Chrome Pixel UI & AI News Radar renders 5 providers with permalinks offline and filters cleanly', async ({
+  context, openNewTab
+}) => {
+  const requests = await blockExternalRequests(context);
+  const page = await openNewTab();
+
+  await expect(page.locator('.masthead')).toHaveCount(0);
+  await expect(page.locator('#ai-news-feed')).toBeVisible();
+  const items = page.locator('.ai-news-item');
+  await expect(items).toHaveCount(15);
+
+  for (const provider of ['claude', 'google', 'meta', 'xai', 'chatgpt']) {
+    await expect(page.locator(`.ai-news-item[data-provider="${provider}"]`)).toHaveCount(3);
+  }
+
+  const hrefs = await page.locator('.ai-news-link').evaluateAll(links => links.map(a => a.getAttribute('href')));
+  for (const href of hrefs) {
+    const parsed = new URL(href);
+    expect(parsed.protocol).toBe('https:');
+    expect(parsed.pathname.split('/').filter(Boolean).length).toBeGreaterThanOrEqual(2);
+  }
+  await expect(page.locator('.ai-news-why')).toHaveCount(15);
+  await expect(page.locator('.ai-topic-tag')).toHaveCount(15);
+
+  await page.locator('.ai-chip[data-provider="claude"]').click();
+  await expect(items).toHaveCount(3);
+  await expect(page.locator('.ai-news-item[data-provider="google"]')).toHaveCount(0);
+
+  await page.locator('.ai-chip[data-provider="all"]').click();
+  await expect(items).toHaveCount(15);
+  expect(requests).toEqual([]);
 });

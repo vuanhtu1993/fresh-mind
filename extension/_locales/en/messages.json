@@ -42,5 +42,19 @@
   "fallbackQuote": { "message": "Take a moment to notice where you are." },
   "fallbackAttribution": { "message": "FreshMind" },
   "fallbackType": { "message": "Reflection" },
-  "quoteLoadError": { "message": "Couldn’t load today’s quote." }
+  "quoteLoadError": { "message": "Couldn’t load today’s quote." },
+  "menuToggle": { "message": "Menu" },
+  "menuTitle": { "message": "Controls" },
+  "aiNewsTitle": { "message": "AI Radar" },
+  "aiNewsAll": { "message": "All" },
+  "aiNewsSync": { "message": "Sync" },
+  "aiNewsSynced": { "message": "AI news updated." },
+  "aiNewsSyncError": { "message": "Couldn’t sync AI news. Showing offline snapshot." },
+  "aiNewsEmpty": { "message": "No items for this filter." },
+  "aiNewsSnapshot": { "message": "Offline snapshot" },
+  "topicAll": { "message": "All topics" },
+  "topicModel": { "message": "MODEL" },
+  "topicDev": { "message": "DEV/API" },
+  "topicAgent": { "message": "AGENT" },
+  "topicResearch": { "message": "RESEARCH" }
 }

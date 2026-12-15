@@ -42,5 +42,19 @@
   "fallbackQuote": { "message": "Hãy dành một chút thời gian để cảm nhận mình đang ở đây." },
   "fallbackAttribution": { "message": "FreshMind" },
   "fallbackType": { "message": "Suy ngẫm" },
-  "quoteLoadError": { "message": "Không thể tải câu hiển thị hôm nay." }
+  "quoteLoadError": { "message": "Không thể tải câu hiển thị hôm nay." },
+  "menuToggle": { "message": "Mở menu" },
+  "menuTitle": { "message": "Điều khiển" },
+  "aiNewsTitle": { "message": "Tin AI mới" },
+  "aiNewsAll": { "message": "Tất cả" },
+  "aiNewsSync": { "message": "Đồng bộ" },
+  "aiNewsSynced": { "message": "Đã cập nhật tin AI." },
+  "aiNewsSyncError": { "message": "Không thể đồng bộ tin AI. Đang hiển thị bản lưu cục bộ." },
+  "aiNewsEmpty": { "message": "Chưa có tin cho bộ lọc này." },
+  "aiNewsSnapshot": { "message": "Bản lưu cục bộ" },
+  "topicAll": { "message": "Mọi chủ đề" },
+  "topicModel": { "message": "MODEL" },
+  "topicDev": { "message": "DEV/API" },
+  "topicAgent": { "message": "AGENT" },
+  "topicResearch": { "message": "RESEARCH" }
 }

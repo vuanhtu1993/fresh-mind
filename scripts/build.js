@@ -3,6 +3,7 @@ import { cp, mkdir, mkdtemp, readFile, readdir, rename, rm, stat } from 'node:fs
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { releasePolicy } from '../extension/lib/release-policy.js';
+import { bundleExtension } from './bundle.js';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const preview = process.argv.includes('--preview');
@@ -33,6 +34,7 @@ try {
   if (manifest.permissions.includes('search') !== releasePolicy.searchApproved) {
     throw new Error('The manifest search permission must match the approved search policy.');
   }
+  await bundleExtension();
   const bytes = await bytesIn(source, true);
   if (bytes > 500_000) throw new Error(`Extension code and assets exceed 500 KB (${bytes} bytes).`);
 

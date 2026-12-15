@@ -1,0 +1,29 @@
+name: Fetch AI News Snapshot
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch-news:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/fetch-ai-news.js
+      - name: Commit updated AI news snapshot
+        run: |
+          if ! git diff --quiet extension/data/ai-news.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add extension/data/ai-news.json
+            git commit -m "chore(data): update curated AI news snapshot"
+            git push
+          fi
+

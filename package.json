@@ -7,6 +7,8 @@
     "node": ">=22"
   },
   "scripts": {
+    "bundle": "node scripts/bundle.js",
+    "fetch:news": "node scripts/fetch-ai-news.js",
     "test": "vitest run --coverage",
     "test:e2e": "playwright test",
     "validate:data": "node scripts/validate-data.js",
@@ -19,6 +21,10 @@
     "@fontsource-variable/lora": "^5.3.1",
     "@playwright/test": "1.60.0",
     "@vitest/coverage-v8": "^5.1.2",
+    "esbuild": "^0.28.2",
     "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "preact": "^11.3.0"
   }
 }
