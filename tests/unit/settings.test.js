@@ -13,6 +13,54 @@ it('normalizes malformed settings and prevents an empty filter', () => {
 });
 
 it('preserves valid values and canonicalizes the source order', () => {
-  const input = { language: 'both', sources: ['TUC_NGU', 'QUOTE', 'QUOTE'], theme: 'dark', showSearch: false };
+  const input = {
+    language: 'both',
+    sources: ['TUC_NGU', 'QUOTE', 'QUOTE'],
+    theme: 'dark',
+    showSearch: false,
+    translate: {
+      enabled: true,
+      targetLang: 'en',
+      triggerMode: 'context-menu',
+      provider: 'chrome-builtin',
+      customEndpoint: ''
+    }
+  };
   expect(normalizeSettings(input, 'en')).toEqual({ ...input, sources: ['QUOTE', 'TUC_NGU'] });
+});
+
+it('normalizes quick translate preferences and rejects unsafe endpoints', () => {
+  const defaults = defaultSettings('en');
+  expect(defaults.translate).toEqual({
+    enabled: true,
+    targetLang: 'vi',
+    triggerMode: 'context-menu',
+    provider: 'chrome-builtin',
+    customEndpoint: ''
+  });
+
+  const normalized = normalizeSettings({
+    translate: {
+      enabled: false,
+      targetLang: 'invalid',
+      triggerMode: 'selection-icon',
+      provider: 'custom-http',
+      customEndpoint: 'javascript:alert(1)'
+    }
+  }, 'vi');
+  expect(normalized.translate).toEqual({
+    enabled: false,
+    targetLang: 'vi',
+    triggerMode: 'selection-icon',
+    provider: 'custom-http',
+    customEndpoint: ''
+  });
+
+  const withSafeEndpoint = normalizeSettings({
+    translate: {
+      provider: 'custom-http',
+      customEndpoint: 'https://translate.example.com/api'
+    }
+  }, 'en');
+  expect(withSafeEndpoint.translate.customEndpoint).toBe('https://translate.example.com/api');
 });

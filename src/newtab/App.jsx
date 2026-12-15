@@ -5,6 +5,7 @@ import { loadDataset } from '../../extension/lib/dataset.js';
 import { releasePolicy } from '../../extension/lib/release-policy.js';
 import { defaultSettings } from '../../extension/lib/settings.js';
 import { readPreferences, recordCalm, recordSignal } from '../../extension/lib/storage.js';
+import { deleteVocabItem, readVocab, recordVocabReview, saveVocabItem } from '../../extension/lib/vocab.js';
 import { AiNewsFeed } from './components/AiNewsFeed.jsx';
 import { CalmMode } from './components/CalmMode.jsx';
 import { HamburgerMenu } from './components/HamburgerMenu.jsx';
@@ -13,6 +14,8 @@ import { QuoteCard, attribution } from './components/QuoteCard.jsx';
 import { SearchBar } from './components/SearchBar.jsx';
 import { SettingsDialog } from './components/SettingsDialog.jsx';
 import { Toast } from './components/Toast.jsx';
+import { VocabDialog } from './components/VocabDialog.jsx';
+import { VocabReviewCard } from './components/VocabReviewCard.jsx';
 import { useI18n } from './hooks/useI18n.js';
 import { resolveWidgets } from './widgets/registry.js';
 
@@ -37,6 +40,13 @@ const DEFAULT_WIDGETS = [
     order: 20,
     isEnabled: ({ settings, releasePolicy: policy }) => Boolean(settings.showSearch && policy.searchApproved),
     Component: SearchBar
+  },
+  {
+    id: 'vocab-review',
+    slot: 'right-tools',
+    order: 30,
+    isEnabled: () => true,
+    Component: VocabReviewCard
   }
 ];
 
@@ -62,6 +72,8 @@ export function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [historyOpen, setHistoryOpen] = useState(false);
+  const [vocabOpen, setVocabOpen] = useState(false);
+  const [vocab, setVocab] = useState([]);
   const [toastMessage, setToastMessage] = useState('');
   const [loaded, setLoaded] = useState(false);
 
@@ -89,9 +101,10 @@ export function App() {
     Promise.all([
       loadDataset(chrome.runtime.getURL('data/quotes.json')),
       readPreferences(browserLanguage, releasePolicy.rotationScope),
-      loadLocalAiNews(chrome.storage.local, readSnapshotJson)
+      loadLocalAiNews(chrome.storage.local, readSnapshotJson),
+      readVocab(chrome.storage.local)
     ])
-      .then(([data, prefs, aiNews]) => {
+      .then(([data, prefs, aiNews, savedVocab]) => {
         if (cancelled) return;
         setEntries(data);
         setSettings(prefs.settings);
@@ -100,6 +113,7 @@ export function App() {
         setNewsItems(aiNews.items);
         setNewsUpdatedAt(aiNews.updatedAt);
         setNewsSourceMode(aiNews.source);
+        setVocab(savedVocab);
         setLoaded(true);
 
         const initial = selectSignals(data, prefs.settings, today, prefs.installId, releasePolicy, 0);
@@ -130,6 +144,48 @@ export function App() {
     const selected = selectSignals(entries, settings, today, installId, releasePolicy, quoteOffset);
     return selected.length ? selected : [fallback];
   }, [entries, settings, today, installId, quoteOffset, fallback]);
+
+  useEffect(() => {
+    const handleStorageChange = (changes, areaName) => {
+      if (areaName !== 'local' || !changes.vocab) return;
+      const next = changes.vocab.newValue;
+      setVocab(Array.isArray(next) ? next : []);
+    };
+    chrome.storage?.onChanged?.addListener(handleStorageChange);
+    return () => {
+      chrome.storage?.onChanged?.removeListener(handleStorageChange);
+    };
+  }, []);
+
+  const handleVocabReview = useCallback(async (id, remembered) => {
+    try {
+      const nextList = await recordVocabReview(id, remembered, today, chrome.storage.local);
+      setVocab(nextList);
+    } catch {
+      showToast('settingsSaveError');
+    }
+  }, [today, showToast]);
+
+  const handleVocabAdd = useCallback(async entry => {
+    try {
+      const saved = await saveVocabItem(entry, today, chrome.storage.local);
+      setVocab(saved.list);
+      showToast('vocabSavedToast');
+      return true;
+    } catch {
+      showToast('settingsSaveError');
+      return false;
+    }
+  }, [today, showToast]);
+
+  const handleVocabDelete = useCallback(async id => {
+    try {
+      const nextList = await deleteVocabItem(id, chrome.storage.local);
+      setVocab(nextList);
+    } catch {
+      showToast('settingsSaveError');
+    }
+  }, [showToast]);
 
   useLayoutEffect(() => {
     if (loaded) {
@@ -232,6 +288,10 @@ export function App() {
                 <widget.Component
                   key={widget.id}
                   visible={searchVisible && !calmActive}
+                  vocab={vocab}
+                  todayKey={today}
+                  onReview={handleVocabReview}
+                  onOpenManager={() => setVocabOpen(true)}
                   onError={showToast}
                   t={t}
                 />
@@ -249,6 +309,7 @@ export function App() {
         onClose={() => setMenuOpen(false)}
         onOpenSettings={() => setSettingsOpen(true)}
         onOpenHistory={() => setHistoryOpen(true)}
+        onOpenVocab={() => setVocabOpen(true)}
         onSyncNews={handleSyncNews}
         syncing={syncingNews}
         t={t}
@@ -273,6 +334,15 @@ export function App() {
         today={today}
         formatDate={formatDate}
         onClose={() => setHistoryOpen(false)}
+        t={t}
+      />
+
+      <VocabDialog
+        open={vocabOpen}
+        vocab={vocab}
+        onClose={() => setVocabOpen(false)}
+        onAdd={handleVocabAdd}
+        onDelete={handleVocabDelete}
         t={t}
       />
 

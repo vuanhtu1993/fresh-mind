@@ -63,7 +63,12 @@ test.describe('Preview policy', () => {
     await context.setOffline(false);
     const online = await openNewTab();
     await expect(quoteText(online)).toHaveText(matched.text);
-    expect(await online.evaluate(() => chrome.runtime.getManifest().permissions)).toEqual(['storage']);
+    expect(await online.evaluate(() => chrome.runtime.getManifest().permissions)).toEqual([
+      'storage',
+      'contextMenus',
+      'activeTab',
+      'scripting'
+    ]);
     expect((await localStorageState(online)).installId).toBeUndefined();
     expect(requests).toEqual([]);
   });
@@ -114,7 +119,17 @@ test('AC-06.1–3: validates sources and applies saved settings in a fresh tab',
   await dialog.locator('#settings-save').click();
   await expect(dialog).toBeHidden();
   await expect.poll(async () => (await localStorageState(page)).settings).toEqual({
-    language: 'vi', sources: ['CA_DAO'], theme: 'dark', showSearch: false
+    language: 'vi',
+    sources: ['CA_DAO'],
+    theme: 'dark',
+    showSearch: false,
+    translate: {
+      enabled: true,
+      targetLang: 'vi',
+      triggerMode: 'context-menu',
+      provider: 'chrome-builtin',
+      customEndpoint: ''
+    }
   });
   await expect(page.locator('html')).toHaveCSS('color-scheme', 'dark');
   await expect(page.locator('#search-form')).toBeHidden();
@@ -132,7 +147,7 @@ test('AC-06.1–3: validates sources and applies saved settings in a fresh tab',
   await expect(restored.locator('#setting-language')).toHaveValue('vi');
   await expect(restored.locator('#setting-theme')).toHaveValue('dark');
   await expect(restored.locator('#setting-search')).not.toBeChecked();
-  await expect(restored.locator('input[type=checkbox]:checked')).toHaveCount(1);
+  await expect(restored.locator('fieldset.sources input[name="sources"]:checked')).toHaveCount(1);
   await expect(restored.locator('input[value="CA_DAO"]')).toBeChecked();
 });
 

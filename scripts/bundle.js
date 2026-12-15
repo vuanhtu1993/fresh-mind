@@ -29,20 +29,46 @@ export function getBuildOptions() {
 }
 
 /**
- * Bundles `src/newtab/main.jsx` into `extension/newtab.js`.
+ * Returns the esbuild configuration for bundling the Shadow DOM translation content script.
+ */
+export function getContentBuildOptions() {
+  return {
+    entryPoints: [{ in: 'src/content/translate.jsx', out: 'content-translate' }],
+    outdir: 'extension',
+    bundle: true,
+    format: 'iife',
+    jsx: 'automatic',
+    jsxImportSource: 'preact',
+    minify: true,
+    loader: { '.css': 'text' }
+  };
+}
+
+/**
+ * Bundles `src/newtab/main.jsx` into `extension/newtab.js` and
+ * `src/content/translate.jsx` into `extension/content-translate.js`.
  */
 export async function bundleExtension({ watch = false } = {}) {
-  const options = getBuildOptions();
+  const newtabOptions = getBuildOptions();
+  const contentOptions = getContentBuildOptions();
+  const outputs = ['extension/newtab.js', 'extension/content-translate.js'];
+
   if (watch) {
-    const ctx = await esbuild.context(options);
-    await ctx.watch();
-    return { outputs: ['extension/newtab.js'], context: ctx };
+    const [newtabCtx, contentCtx] = await Promise.all([
+      esbuild.context(newtabOptions),
+      esbuild.context(contentOptions)
+    ]);
+    await Promise.all([newtabCtx.watch(), contentCtx.watch()]);
+    return { outputs, context: newtabCtx, contexts: [newtabCtx, contentCtx] };
   }
-  await esbuild.build(options);
-  return { outputs: ['extension/newtab.js'] };
+
+  await Promise.all([
+    esbuild.build(newtabOptions),
+    esbuild.build(contentOptions)
+  ]);
+  return { outputs };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   await bundleExtension({ watch: process.argv.includes('--watch') });
 }
-

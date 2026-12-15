@@ -912,3 +912,202 @@ dialog::backdrop {
   text-align: center;
   overflow-wrap: anywhere;
 }
+
+.vocab-card {
+  padding: .9rem 1rem;
+  display: grid;
+  gap: .65rem;
+}
+
+.vocab-card-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  border-block-end: 2px dashed var(--divider);
+  padding-block-end: .5rem;
+}
+
+.vocab-card-title-row {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+
+.vocab-card-title {
+  margin: 0;
+  font-size: .95rem;
+  font-family: var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+.vocab-badge {
+  padding: .1rem .45rem;
+  font-family: var(--mono);
+  font-size: .75rem;
+  font-weight: 700;
+  background: var(--accent);
+  color: var(--on-accent);
+  border: 1px solid var(--border);
+}
+
+.vocab-link-btn {
+  min-block-size: 2rem;
+  padding: .2rem .55rem;
+  font-family: var(--mono);
+  font-size: .75rem;
+}
+
+.vocab-card-body {
+  display: grid;
+  gap: .55rem;
+}
+
+.vocab-word-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+}
+
+.vocab-word {
+  font-size: 1.125rem;
+  color: var(--ink);
+}
+
+.vocab-word-meta {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+}
+
+.vocab-box-pill {
+  padding: .1rem .4rem;
+  font-family: var(--mono);
+  font-size: .72rem;
+  font-weight: 700;
+  background: var(--surface-alt);
+  color: var(--accent-text);
+  border: 1px solid var(--border);
+}
+
+.vocab-context {
+  margin: 0;
+  font-size: .85rem;
+  color: var(--muted);
+  font-style: italic;
+}
+
+.vocab-meaning {
+  margin: 0 0 .5rem;
+  padding: .45rem .65rem;
+  background: var(--surface-alt);
+  border-inline-start: 3px solid var(--teal);
+  font-weight: 650;
+  color: var(--accent-text);
+}
+
+.vocab-review-actions {
+  display: flex;
+  gap: .5rem;
+  flex-wrap: wrap;
+}
+
+.vocab-btn {
+  min-block-size: 2.25rem;
+  padding: .3rem .75rem;
+  font-weight: 600;
+}
+
+.vocab-btn-primary {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.vocab-btn-primary:hover {
+  background: var(--accent-hover);
+}
+
+.vocab-mini-btn {
+  min-block-size: 2rem;
+  padding: .15rem .5rem;
+  font-size: .78rem;
+}
+
+.vocab-caught-up {
+  margin: 0;
+  color: var(--accent-text);
+  font-weight: 650;
+}
+
+.vocab-form {
+  display: grid;
+  gap: .75rem;
+  padding-block-end: 1rem;
+  border-block-end: 2px dashed var(--divider);
+  margin-block-end: 1rem;
+}
+
+.vocab-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: .75rem;
+}
+
+.vocab-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.vocab-search-wrap {
+  margin-block-end: .75rem;
+}
+
+.vocab-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: .65rem;
+}
+
+.vocab-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: .75rem;
+  padding: .65rem .75rem;
+  border: 2px solid var(--divider);
+  background: var(--surface-alt);
+}
+
+.vocab-item-main {
+  display: grid;
+  gap: .25rem;
+}
+
+.vocab-item-top {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+
+.vocab-item-meaning {
+  margin: 0;
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+.vocab-item-actions {
+  display: flex;
+  gap: .4rem;
+  flex: none;
+}
+
+.vocab-delete-btn {
+  color: var(--danger);
+}

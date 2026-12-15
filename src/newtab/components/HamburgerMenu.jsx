@@ -6,6 +6,7 @@ export function HamburgerMenu({
   onClose,
   onOpenSettings,
   onOpenHistory,
+  onOpenVocab,
   onSyncNews,
   syncing,
   t
@@ -77,6 +78,19 @@ export function HamburgerMenu({
           }}
         >
           {t('historyTitle')}
+        </button>
+        <button
+          id="vocab-button"
+          class="nav-drawer-item"
+          type="button"
+          aria-haspopup="dialog"
+          aria-controls="vocab-dialog"
+          onClick={() => {
+            onClose();
+            onOpenVocab();
+          }}
+        >
+          {t('vocabTitle')}
         </button>
         <button
           id="settings-button"

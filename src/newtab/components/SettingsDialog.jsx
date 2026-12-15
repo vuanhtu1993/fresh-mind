@@ -1,6 +1,37 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { SOURCES, normalizeSettings } from '../../../extension/lib/settings.js';
 
+const DYNAMIC_SCRIPT_ID = 'freshmind-translate';
+
+async function syncSelectionContentScript(triggerMode) {
+  if (!globalThis.chrome?.scripting) return true;
+  if (triggerMode === 'selection-icon') {
+    if (globalThis.chrome?.permissions?.request) {
+      const granted = await chrome.permissions.request({ origins: ['<all_urls>'] });
+      if (!granted) return false;
+    }
+    try {
+      await chrome.scripting.unregisterContentScripts({ ids: [DYNAMIC_SCRIPT_ID] });
+    } catch {
+      // Ignore if not previously registered.
+    }
+    await chrome.scripting.registerContentScripts([{
+      id: DYNAMIC_SCRIPT_ID,
+      matches: ['<all_urls>'],
+      js: ['content-translate.js'],
+      runAt: 'document_idle'
+    }]);
+    return true;
+  }
+
+  try {
+    await chrome.scripting.unregisterContentScripts({ ids: [DYNAMIC_SCRIPT_ID] });
+  } catch {
+    // Ignore when already unregistered.
+  }
+  return true;
+}
+
 export function SettingsDialog({
   open,
   settings,
@@ -16,6 +47,11 @@ export function SettingsDialog({
   const [sources, setSources] = useState(settings.sources);
   const [theme, setTheme] = useState(settings.theme);
   const [showSearch, setShowSearch] = useState(settings.showSearch);
+  const [translateEnabled, setTranslateEnabled] = useState(settings.translate?.enabled ?? true);
+  const [translateTargetLang, setTranslateTargetLang] = useState(settings.translate?.targetLang ?? 'vi');
+  const [translateMode, setTranslateMode] = useState(settings.translate?.triggerMode ?? 'context-menu');
+  const [translateProvider, setTranslateProvider] = useState(settings.translate?.provider ?? 'chrome-builtin');
+  const [customEndpoint, setCustomEndpoint] = useState(settings.translate?.customEndpoint ?? '');
   const [warning, setWarning] = useState('');
   const [saving, setSaving] = useState(false);
 
@@ -27,6 +63,11 @@ export function SettingsDialog({
       setSources(settings.sources);
       setTheme(settings.theme);
       setShowSearch(settings.showSearch);
+      setTranslateEnabled(settings.translate?.enabled ?? true);
+      setTranslateTargetLang(settings.translate?.targetLang ?? 'vi');
+      setTranslateMode(settings.translate?.triggerMode ?? 'context-menu');
+      setTranslateProvider(settings.translate?.provider ?? 'chrome-builtin');
+      setCustomEndpoint(settings.translate?.customEndpoint ?? '');
       setWarning('');
       dialog.showModal();
     } else if (!open && dialog.open) {
@@ -38,6 +79,25 @@ export function SettingsDialog({
     setSources(prev => (
       prev.includes(value) ? prev.filter(item => item !== value) : [...prev, value]
     ));
+  }
+
+  async function handleModeChange(nextMode) {
+    if (nextMode === 'selection-icon') {
+      try {
+        const granted = await syncSelectionContentScript('selection-icon');
+        if (!granted) {
+          setTranslateMode('context-menu');
+          setWarning(t('translatePermissionDenied'));
+          return;
+        }
+      } catch {
+        setTranslateMode('context-menu');
+        setWarning(t('translatePermissionDenied'));
+        return;
+      }
+    }
+    setWarning('');
+    setTranslateMode(nextMode);
   }
 
   async function handleSubmit(event) {
@@ -52,11 +112,21 @@ export function SettingsDialog({
       sources,
       language,
       theme,
-      showSearch: !releasePolicy.searchApproved ? settings.showSearch : showSearch
+      showSearch: !releasePolicy.searchApproved ? settings.showSearch : showSearch,
+      translate: {
+        enabled: translateEnabled,
+        targetLang: translateTargetLang,
+        triggerMode: translateMode,
+        provider: translateProvider,
+        customEndpoint
+      }
     }, browserLanguage);
 
     setSaving(true);
     try {
+      if (next.translate.triggerMode === 'context-menu') {
+        await syncSelectionContentScript('context-menu');
+      }
       await chrome.storage.local.set({ settings: next });
       onSaved(next);
       onClose();
@@ -150,6 +220,69 @@ export function SettingsDialog({
           <span>{t('settingSearch')}</span>
         </label>
 
+        <fieldset id="settings-translate" class="sources">
+          <legend>{t('settingTranslateTitle')}</legend>
+
+          <label class="check">
+            <input
+              id="setting-translate-enabled"
+              type="checkbox"
+              checked={translateEnabled}
+              onChange={event => setTranslateEnabled(event.currentTarget.checked)}
+            />
+            <span>{t('settingTranslateEnable')}</span>
+          </label>
+
+          <div class="setting">
+            <label for="setting-translate-target">{t('settingTranslateTarget')}</label>
+            <select
+              id="setting-translate-target"
+              value={translateTargetLang}
+              onChange={event => setTranslateTargetLang(event.currentTarget.value)}
+            >
+              <option value="vi">{t('languageVi')}</option>
+              <option value="en">{t('languageEn')}</option>
+            </select>
+          </div>
+
+          <div class="setting">
+            <label for="setting-translate-mode">{t('settingTranslateMode')}</label>
+            <select
+              id="setting-translate-mode"
+              value={translateMode}
+              onChange={event => void handleModeChange(event.currentTarget.value)}
+            >
+              <option value="context-menu">{t('translateModeContext')}</option>
+              <option value="selection-icon">{t('translateModeSelection')}</option>
+            </select>
+          </div>
+
+          <div class="setting">
+            <label for="setting-translate-provider">{t('settingTranslateProvider')}</label>
+            <select
+              id="setting-translate-provider"
+              value={translateProvider}
+              onChange={event => setTranslateProvider(event.currentTarget.value)}
+            >
+              <option value="chrome-builtin">{t('translateProviderBuiltin')}</option>
+              <option value="custom-http">{t('translateProviderHttp')}</option>
+            </select>
+          </div>
+
+          {translateProvider === 'custom-http' && (
+            <div class="setting">
+              <label for="setting-translate-endpoint">{t('settingTranslateEndpoint')}</label>
+              <input
+                id="setting-translate-endpoint"
+                type="url"
+                placeholder="https://translate.example.com/api"
+                value={customEndpoint}
+                onInput={event => setCustomEndpoint(event.currentTarget.value)}
+              />
+            </div>
+          )}
+        </fieldset>
+
         <div class="dialog-actions">
           <button id="settings-save" class="primary" type="submit" disabled={saving}>
             {t('settingsSave')}
@@ -159,4 +292,3 @@ export function SettingsDialog({
     </dialog>
   );
 }
-
