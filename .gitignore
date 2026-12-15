@@ -13,3 +13,9 @@ coverage/
 dist/
 playwright-report/
 test-results/
+.env
+.env.test
+.env.local
+.sdlc
+.worktrees/
+.superpowers/
