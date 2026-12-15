@@ -3107,7 +3107,7 @@
   {
     "type": "QUOTE",
     "lang": "en",
-    "text": "When forced, as it seems, by thine environment to be utterly disquieted, return with all speed into thyself, staying in discord no longer than thou must.",
+    "text": "When thou hast been compelled by circumstances to be disturbed in a manner, quickly return to thyself, and do not continue out of tune longer than the compulsion lasts; for thou wilt have more mastery over the harmony by continually recurring to it.",
     "author": "Marcus Aurelius",
     "source": "Meditations (tr. George Long, 1862)",
     "meaning": "Notice agitation early and gently guide attention back to inner balance.",
@@ -3212,7 +3212,7 @@
   {
     "type": "QUOTE",
     "lang": "en",
-    "text": "Do not hope for Plato's Utopia, but be content to make a very small step forward and reflect that the result even of this is no trifle.",
+    "text": "Do not expect Plato's Republic: but be content if the smallest thing goes on well, and consider such an event to be no small matter.",
     "author": "Marcus Aurelius",
     "source": "Meditations (tr. George Long, 1862)",
     "meaning": "Patience with modest daily progress keeps perfectionism from stealing our peace.",
@@ -3287,7 +3287,7 @@
   {
     "type": "QUOTE",
     "lang": "en",
-    "text": "He who is everywhere is nowhere.",
+    "text": "Everywhere means nowhere.",
     "author": "Seneca",
     "source": "Moral Letters to Lucilius (tr. Richard M. Gummere, 1917)",
     "meaning": "Scattering attention across too many things leaves us ungrounded in the present.",
@@ -3302,7 +3302,7 @@
   {
     "type": "QUOTE",
     "lang": "en",
-    "text": "A cheerful poverty is an honorable state. Indeed, if it is cheerful, it is not poverty at all.",
+    "text": "Contented poverty is an honourable estate. Indeed, if it be contented, it is not poverty at all.",
     "author": "Seneca",
     "source": "Moral Letters to Lucilius (tr. Richard M. Gummere, 1917)",
     "meaning": "A grateful, unburdened spirit makes modest circumstances feel abundant.",
@@ -3317,7 +3317,7 @@
   {
     "type": "QUOTE",
     "lang": "en",
-    "text": "The primary proof of a well-ordered mind is a man's ability to remain in one place and linger in his own company.",
+    "text": "The primary indication, to my thinking, of a well-ordered mind is a man's ability to remain in one place and linger in his own company.",
     "author": "Seneca",
     "source": "Moral Letters to Lucilius (tr. Richard M. Gummere, 1917)",
     "meaning": "Being comfortable in quiet solitude reveals genuine inner steadiness.",
@@ -3332,10 +3332,10 @@
   {
     "type": "QUOTE",
     "lang": "en",
-    "text": "To a man who is content with little, nature's wealth is luxury.",
+    "text": "It is not the man who has too little, but the man who craves more, that is poor.",
     "author": "Seneca",
     "source": "Moral Letters to Lucilius (tr. Richard M. Gummere, 1917)",
-    "meaning": "When desires are modest, simple daily comforts feel deeply rich.",
+    "meaning": "Craving more keeps us restless; sufficiency begins when desire settles.",
     "license": "public-domain",
     "tags": [
       "stoicism",
@@ -3392,7 +3392,7 @@
   {
     "type": "QUOTE",
     "lang": "en",
-    "text": "Philosophy is not a trick intended to catch the public; it is not for show. It consists not in words, but in facts.",
+    "text": "Philosophy is no trick to catch the public; it is not devised for show. It is a matter, not of words, but of facts.",
     "author": "Seneca",
     "source": "Moral Letters to Lucilius (tr. Richard M. Gummere, 1917)",
     "meaning": "Wisdom is measured by calm daily conduct rather than clever speech.",
@@ -3407,7 +3407,7 @@
   {
     "type": "QUOTE",
     "lang": "en",
-    "text": "You must persevere and add strength by constant study, until excellent intentions become excellence of mind.",
+    "text": "You must persevere, must develop new strength by continuous study, until that which is only a good inclination becomes a good settled purpose.",
     "author": "Seneca",
     "source": "Moral Letters to Lucilius (tr. Richard M. Gummere, 1917)",
     "meaning": "Steady daily practice transforms fleeting insight into calm habit.",
@@ -3437,7 +3437,7 @@
   {
     "type": "QUOTE",
     "lang": "en",
-    "text": "You must put away the burden of your mind; until you do that, no place will satisfy you.",
+    "text": "You wander hither and yon, to rid yourself of the burden that rests upon you, though it becomes more troublesome by reason of your very restlessness.",
     "author": "Seneca",
     "source": "Moral Letters to Lucilius (tr. Richard M. Gummere, 1917)",
     "meaning": "Changing scenery cannot quiet inner restlessness until we release mental clutter.",
@@ -3452,7 +3452,7 @@
   {
     "type": "QUOTE",
     "lang": "en",
-    "text": "Why do you wonder that globe-trotting does you no good, seeing that you always take yourself with you?",
+    "text": "Why do you wonder that globe-trotting does not help you, seeing that you always take yourself with you?",
     "author": "Seneca",
     "source": "Moral Letters to Lucilius (tr. Richard M. Gummere, 1917)",
     "meaning": "Peace travels with our state of mind, not with our outward itinerary.",
@@ -3467,7 +3467,7 @@
   {
     "type": "QUOTE",
     "lang": "en",
-    "text": "If one does not know to which port one is sailing, no wind is favorable.",
+    "text": "When a man does not know what harbour he is making for, no wind is the right wind.",
     "author": "Seneca",
     "source": "Moral Letters to Lucilius (tr. Richard M. Gummere, 1920)",
     "meaning": "Clarity of purpose turns shifting circumstances into steady direction.",
@@ -3482,7 +3482,7 @@
   {
     "type": "QUOTE",
     "lang": "en",
-    "text": "As is a play, so is life: not how long it is, but how good it is, is what matters.",
+    "text": "It is with life as it is with a play,—it matters not how long the action is spun out, but how good the acting is.",
     "author": "Seneca",
     "source": "Moral Letters to Lucilius (tr. Richard M. Gummere, 1920)",
     "meaning": "Presence and depth give life its value, not mere duration.",
@@ -3512,10 +3512,10 @@
   {
     "type": "QUOTE",
     "lang": "en",
-    "text": "He who is brave is fearless; he who is fearless is free from sadness; he who is free from sadness is happy.",
+    "text": "He that possesses prudence is also self-restrained; he that possesses self-restraint is also unwavering; he that is unwavering is unperturbed; he that is unperturbed is free from sadness; he that is free from sadness is happy.",
     "author": "Seneca",
     "source": "Moral Letters to Lucilius (tr. Richard M. Gummere, 1920)",
-    "meaning": "Releasing fear clears the way for steady contentment.",
+    "meaning": "Steady restraint and clarity gradually free the mind from emotional turmoil.",
     "license": "public-domain",
     "tags": [
       "stoicism",
@@ -3527,7 +3527,7 @@
   {
     "type": "QUOTE",
     "lang": "en",
-    "text": "The willing, Destiny guides them; the unwilling, Destiny drags them.",
+    "text": "Aye, the willing soul Fate leads, but the unwilling drags along.",
     "author": "Seneca",
     "source": "Moral Letters to Lucilius (tr. Richard M. Gummere, 1925)",
     "meaning": "Accepting what cannot be altered saves us from exhausting inner resistance.",
@@ -3557,7 +3557,7 @@
   {
     "type": "QUOTE",
     "lang": "en",
-    "text": "Some things are in our control and others not. Things in our control are opinion, pursuit, desire, aversion, and, in a word, whatever are our own actions.",
+    "text": "Of things, some are in our power, and others not. In our power are opinion, pursuit, desire, aversion, and in one word, whatever are our own actions.",
     "author": "Epictetus",
     "source": "Enchiridion (tr. Elizabeth Carter, 1758)",
     "meaning": "Peace begins by separating our own choices from external outcomes.",
@@ -3572,7 +3572,7 @@
   {
     "type": "QUOTE",
     "lang": "en",
-    "text": "The things in our control are by nature free, unrestrained, unhindered; but those not in our control are weak, slavish, restrained, belonging to others.",
+    "text": "Now, the things in our power are, by nature, free, unrestrained, unhindered: but those not in our power, weak, slavish, restrained, belonging to others.",
     "author": "Epictetus",
     "source": "Enchiridion (tr. Elizabeth Carter, 1758)",
     "meaning": "Investing energy in our own attitudes keeps us inwardly free.",
@@ -3602,7 +3602,7 @@
   {
     "type": "QUOTE",
     "lang": "en",
-    "text": "Seek not that the things which happen should happen as you wish; but wish the things which happen to be as they are, and you will have a tranquil flow of life.",
+    "text": "Require not things to happen as you wish; but wish them to happen as they do happen; and you will go on well.",
     "author": "Epictetus",
     "source": "Enchiridion (tr. Elizabeth Carter, 1758)",
     "meaning": "Welcoming reality as it unfolds brings an unbroken sense of calm.",
@@ -3632,7 +3632,7 @@
   {
     "type": "QUOTE",
     "lang": "en",
-    "text": "If you want to improve, be content to be thought foolish and stupid with regard to external things.",
+    "text": "If you would improve, be content to be thought foolish and stupid with regard to externals.",
     "author": "Epictetus",
     "source": "Enchiridion (tr. Elizabeth Carter, 1758)",
     "meaning": "Letting go of the need to impress others frees us to grow sincerely.",
@@ -3662,7 +3662,7 @@
   {
     "type": "QUOTE",
     "lang": "en",
-    "text": "Remember, that not he who gives ill language or a blow insults, but the principle which represents these things as insulting.",
+    "text": "Remember, that not he who gives ill language, or a blow, affronts; but the principle, which represents these things as affronting.",
     "author": "Epictetus",
     "source": "Enchiridion (tr. Elizabeth Carter, 1758)",
     "meaning": "Pausing before taking offense keeps our inner composure intact.",
@@ -3707,7 +3707,7 @@
   {
     "type": "QUOTE",
     "lang": "en",
-    "text": "If a person gave your body to any stranger he met on his way, you would certainly be angry. And do you feel no shame in handing over your own mind to be confused by anyone who verbally attacks you?",
+    "text": "If a person had delivered up your body to any one whom he met in his way, you would certainly be angry. And do you feel no shame in delivering up your own mind to be disconcerted and confounded by any one who happens to give you ill language?",
     "author": "Epictetus",
     "source": "Enchiridion (tr. Elizabeth Carter, 1758)",
     "meaning": "Guard your peace of mind with the same care you give your physical safety.",
@@ -3722,7 +3722,7 @@
   {
     "type": "QUOTE",
     "lang": "en",
-    "text": "Let silence be your general rule; or say only what is necessary and in few words.",
+    "text": "Be for the most part silent: or speak merely what is necessary, and in few words.",
     "author": "Epictetus",
     "source": "Enchiridion (tr. Elizabeth Carter, 1758)",
     "meaning": "Restraint in speech preserves mental stillness and prevents needless conflict.",
@@ -3737,7 +3737,7 @@
   {
     "type": "QUOTE",
     "lang": "en",
-    "text": "When any person harms you, or speaks badly of you, remember that he acts or speaks from a supposition of its being his duty.",
+    "text": "When any person doth ill by you, or speaks ill of you, remember that he acts, or speaks, from a supposition of its being his duty.",
     "author": "Epictetus",
     "source": "Enchiridion (tr. Elizabeth Carter, 1758)",
     "meaning": "Understanding others' mistaken views replaces anger with calm perspective.",
@@ -3752,7 +3752,7 @@
   {
     "type": "QUOTE",
     "lang": "en",
-    "text": "Everything has two handles, the one by which it may be carried, the other by which it cannot.",
+    "text": "Every thing hath two handles; the one, by which it may be borne; the other, by which it cannot.",
     "author": "Epictetus",
     "source": "Enchiridion (tr. Elizabeth Carter, 1758)",
     "meaning": "Shifting how we grasp a difficulty turns resentment into constructive patience.",
@@ -3767,7 +3767,7 @@
   {
     "type": "QUOTE",
     "lang": "en",
-    "text": "Do not call yourself a philosopher, nor talk a great deal among the unlearned about theorems, but act conformably to them.",
+    "text": "Never call yourself a philosopher; nor talk a great deal among the unlearned about theorems; but act conformably to them.",
     "author": "Epictetus",
     "source": "Enchiridion (tr. Elizabeth Carter, 1758)",
     "meaning": "Embody calm principles quietly instead of advertising them.",
@@ -3812,45 +3812,45 @@
   {
     "type": "QUOTE",
     "lang": "en",
-    "text": "No man is free who is not master of himself.",
+    "text": "It is difficulties that show what men are.",
     "author": "Epictetus",
-    "source": "Fragments (tr. George Long, 1877)",
-    "meaning": "Inner freedom grows when impulses no longer steer our attention.",
+    "source": "Discourses (tr. George Long, 1877)",
+    "meaning": "Challenges quietly reveal the steadiness and depth of our daily practice.",
     "license": "public-domain",
     "tags": [
       "stoicism",
-      "self-awareness",
-      "stillness"
+      "courage",
+      "self-awareness"
     ],
     "id": "QT-0132"
   },
   {
     "type": "QUOTE",
     "lang": "en",
-    "text": "Wealth consists not in having great possessions, but in having few wants.",
+    "text": "He who is discontented with what he has and with what is given him by fortune is an ignoramus in life, and he who bears it in a noble spirit and makes reasonable use of it deserves to be considered a good man.",
     "author": "Epictetus",
     "source": "Fragments (tr. George Long, 1877)",
-    "meaning": "Simplicity of desire creates lasting abundance right where we stand.",
+    "meaning": "Making calm, wise use of what we already have outweighs restless longing.",
     "license": "public-domain",
     "tags": [
       "stoicism",
-      "simplicity",
-      "letting-go"
+      "equanimity",
+      "simplicity"
     ],
     "id": "QT-0133"
   },
   {
     "type": "QUOTE",
     "lang": "en",
-    "text": "He is a wise man who does not grieve for the things which he has not, but rejoices for those which he has.",
+    "text": "What is that makes us free to write with skill? Knowledge of the art of writing. What is it in playing a musical instrument? The art of playing that instrument. Therefore in life also it is the art of living.",
     "author": "Epictetus",
-    "source": "Fragments (tr. George Long, 1877)",
-    "meaning": "Gratitude for what is already present transforms ordinary life into peace.",
+    "source": "Discourses (tr. George Long, 1877)",
+    "meaning": "Inner freedom grows like any craft, through patient practice in living well.",
     "license": "public-domain",
     "tags": [
       "stoicism",
-      "presence",
-      "equanimity"
+      "wisdom",
+      "presence"
     ],
     "id": "QT-0134"
   },
@@ -4367,7 +4367,7 @@
   {
     "type": "QUOTE",
     "lang": "en",
-    "text": "You have heard the music of man, and not that of Earth. Or even if you have heard the music of Earth, you have not heard the music of Heaven.",
+    "text": "Since the music of earth consists of nothing more than holes, and the music of man of pipes and flutes,—of what consists the music of Heaven?",
     "author": "Chuang Tzu",
     "source": "Chuang Tzu (tr. Herbert A. Giles, 1889)",
     "meaning": "Quieting human chatter lets us notice the subtler stillness beneath all things.",
@@ -5372,7 +5372,7 @@
   {
     "type": "QUOTE",
     "lang": "en",
-    "text": "I have labored carefully not to mock, lament, or denounce human actions, but to understand them.",
+    "text": "I have laboured carefully, not to mock, lament, or execrate, but to understand human actions.",
     "author": "Baruch Spinoza",
     "source": "Tractatus Politicus (tr. R. H. M. Elwes, 1883)",
     "meaning": "Replacing judgment with quiet curiosity keeps our heart steady.",
@@ -5387,9 +5387,9 @@
   {
     "type": "QUOTE",
     "lang": "en",
-    "text": "Peace is not mere absence of war, but is a virtue that springs from force of character.",
+    "text": "For peace is not mere absence of war, but is a virtue that springs from force of character.",
     "author": "Baruch Spinoza",
-    "source": "Tractatus Theologico-Politicus (tr. R. H. M. Elwes, 1883)",
+    "source": "Tractatus Politicus (tr. R. H. M. Elwes, 1883)",
     "meaning": "Real peace is an active inner steadiness cultivated daily.",
     "license": "public-domain",
     "tags": [
@@ -5432,7 +5432,7 @@
   {
     "type": "QUOTE",
     "lang": "en",
-    "text": "The hidden harmony is better than the visible.",
+    "text": "The hidden attunement is better than the open.",
     "author": "Heraclitus",
     "source": "Fragments (tr. John Burnet, Early Greek Philosophy, 1892)",
     "meaning": "Beneath surface tension lies an unseen balance waiting for quiet awareness.",
@@ -5462,15 +5462,15 @@
   {
     "type": "QUOTE",
     "lang": "en",
-    "text": "Man's character is his fate.",
+    "text": "It is hard to fight with one's heart's desire. Whatever it wishes to get, it purchases at the cost of soul.",
     "author": "Heraclitus",
     "source": "Fragments (tr. John Burnet, Early Greek Philosophy, 1892)",
-    "meaning": "How we respond daily shapes our life far more than passing luck.",
+    "meaning": "Pausing before impulsive craving protects our inner clarity and peace.",
     "license": "public-domain",
     "tags": [
       "self-awareness",
-      "wisdom",
-      "perspective"
+      "letting-go",
+      "wisdom"
     ],
     "id": "QT-0242"
   },
