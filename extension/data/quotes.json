@@ -1,0 +1,13 @@
+[
+  {
+    "id": "TN-0001",
+    "type": "TUC_NGU",
+    "lang": "vi",
+    "text": "Có công mài sắt, có ngày nên kim.",
+    "author": null,
+    "source": "Tục ngữ Việt Nam",
+    "meaning": "Kiên trì thì sẽ thành công.",
+    "license": "public-domain",
+    "tags": ["kiên trì"]
+  }
+]

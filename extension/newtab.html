@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="appName">FreshMind</title>
+  <link rel="stylesheet" href="./newtab.css">
+  <script type="module" src="./newtab.js"></script>
+</head>
+<body>
+  <div class="page">
+    <div id="normal-view">
+      <header class="masthead">
+        <span class="brand" data-i18n="appName">FreshMind</span>
+        <nav class="utilities" aria-label="New tab controls" data-i18n-aria-label="pageControls">
+          <button id="history-button" class="utility" type="button" aria-haspopup="dialog" aria-controls="history-dialog" data-i18n="historyTitle">History</button>
+          <button id="settings-button" class="utility" type="button" aria-haspopup="dialog" aria-controls="settings-dialog" data-i18n="settingsTitle">Settings</button>
+        </nav>
+      </header>
+
+      <div class="tools">
+        <div class="actions">
+          <button id="calm-button" class="primary" type="button" aria-controls="calm-view" data-i18n="calmStart">Pause for one minute</button>
+          <button id="copy-button" type="button" data-i18n="copyQuote">Copy quote</button>
+        </div>
+
+        <p id="calm-done" class="calm-done" data-i18n="calmDone" hidden>You took a pause today ✓</p>
+
+        <form id="search-form" class="search" role="search" hidden>
+          <label for="search-input" class="sr-only" data-i18n="searchLabel">Search the web</label>
+          <input id="search-input" type="search" enterkeyhint="search" autocomplete="off" spellcheck="false" required placeholder="Search the web" data-i18n-placeholder="searchPlaceholder">
+          <button type="submit" data-i18n="searchSubmit">Search</button>
+        </form>
+      </div>
+
+      <footer class="date"><time id="today-date" hidden></time></footer>
+    </div>
+
+    <main class="daily">
+      <figure class="quote">
+        <blockquote><p id="quote-text" data-i18n="fallbackQuote">Take a moment to notice where you are.</p></blockquote>
+        <figcaption class="attribution">
+          <span id="quote-attribution" data-i18n="fallbackAttribution">FreshMind</span>
+          <span id="quote-type" class="quote-type" data-i18n="fallbackType">Reflection</span>
+        </figcaption>
+      </figure>
+      <p id="quote-meaning" class="meaning" hidden></p>
+    </main>
+
+    <section id="calm-view" class="calm" aria-labelledby="calm-heading" hidden>
+      <h1 id="calm-heading" class="sr-only" data-i18n="calmStart">Pause for one minute</h1>
+      <div class="breath-visual" aria-hidden="true">
+        <div id="breath-circle"></div>
+      </div>
+      <p id="breath-label" role="status" data-i18n="breathIn">Breathe in</p>
+      <p id="calm-countdown" role="timer" aria-live="off" aria-label="Time remaining" data-i18n-aria-label="calmTimeRemaining">1:00</p>
+      <button id="calm-exit" type="button" data-i18n="calmExit">Exit pause</button>
+    </section>
+  </div>
+
+  <dialog id="settings-dialog" aria-labelledby="settings-heading">
+    <div class="dialog-heading">
+      <h2 id="settings-heading" data-i18n="settingsTitle">Settings</h2>
+      <button type="button" data-close-dialog data-i18n="closeDialog">Close</button>
+    </div>
+    <form id="settings-form" class="settings-form">
+      <div class="setting">
+        <label for="setting-language" data-i18n="settingLanguage">Content language</label>
+        <select id="setting-language" name="language">
+          <option value="vi" data-i18n="languageVi">Vietnamese</option>
+          <option value="en" data-i18n="languageEn">English</option>
+          <option value="both" data-i18n="languageBoth">Both languages</option>
+        </select>
+      </div>
+
+      <fieldset class="sources" aria-describedby="settings-source-help settings-warning">
+        <legend data-i18n="settingSources">Content sources</legend>
+        <p id="settings-source-help" class="setting-help" data-i18n="sourcesNote">Changing sources may change today’s quote.</p>
+        <label class="check"><input type="checkbox" name="sources" value="QUOTE" checked><span data-i18n="typeQuote">Quotation</span></label>
+        <label class="check"><input type="checkbox" name="sources" value="CA_DAO" checked><span data-i18n="typeCaDao">Vietnamese folk verse</span></label>
+        <label class="check"><input type="checkbox" name="sources" value="TUC_NGU" checked><span data-i18n="typeTucNgu">Vietnamese proverb</span></label>
+      </fieldset>
+      <p id="settings-warning" class="warning" role="alert" hidden></p>
+
+      <div class="setting">
+        <label for="setting-theme" data-i18n="settingTheme">Appearance</label>
+        <select id="setting-theme" name="theme">
+          <option value="light" data-i18n="themeLight">Light</option>
+          <option value="dark" data-i18n="themeDark">Dark</option>
+          <option value="system" data-i18n="themeSystem" selected>Match system</option>
+        </select>
+      </div>
+
+      <label class="check"><input id="setting-search" type="checkbox" name="showSearch" checked><span data-i18n="settingSearch">Show the search box</span></label>
+      <div class="dialog-actions">
+        <button id="settings-save" class="primary" type="submit" data-i18n="settingsSave">Save settings</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="history-dialog" aria-labelledby="history-heading">
+    <div class="dialog-heading">
+      <h2 id="history-heading" data-i18n="historyTitle">History</h2>
+      <button type="button" data-close-dialog data-i18n="closeDialog">Close</button>
+    </div>
+    <p id="history-empty" data-i18n="historyEmpty" hidden>No previous quotes yet.</p>
+    <ol id="history-list" class="history-list" hidden></ol>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-atomic="true" hidden></div>
+</body>
+</html>
