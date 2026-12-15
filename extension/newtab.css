@@ -973,9 +973,32 @@ dialog::backdrop {
   gap: .5rem;
 }
 
+.vocab-word-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .4rem;
+}
+
 .vocab-word {
   font-size: 1.125rem;
   color: var(--ink);
+}
+
+.vocab-ipa {
+  font-family: var(--mono);
+  font-size: .85rem;
+  color: var(--muted);
+}
+
+.vocab-pos {
+  padding: .05rem .35rem;
+  font-family: var(--mono);
+  font-size: .72rem;
+  font-weight: 700;
+  background: var(--surface-alt);
+  color: var(--accent-text);
+  border: 1px solid var(--border);
 }
 
 .vocab-word-meta {
@@ -1092,6 +1115,7 @@ dialog::backdrop {
 
 .vocab-item-top {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: .5rem;
 }

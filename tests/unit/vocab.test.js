@@ -94,3 +94,36 @@ it('persists save, review, and delete operations through storage', async () => {
   expect(await readVocab(storage)).toEqual([]);
 });
 
+it('persists ipa and pos and preserves them on upsert when omitted in subsequent updates', async () => {
+  const storage = createMemoryStorage();
+  const first = await saveVocabItem(
+    {
+      word: 'Ephemeral',
+      translation: 'Phù du',
+      ipa: '  /ɪˈfɛm.ər.əl/  ',
+      pos: ' adj '
+    },
+    '2026-12-15',
+    storage
+  );
+  expect(first.entry.ipa).toBe('/ɪˈfɛm.ər.əl/');
+  expect(first.entry.pos).toBe('adj');
+
+  const second = await saveVocabItem(
+    {
+      word: 'ephemeral',
+      translation: 'Ngắn ngủi'
+    },
+    '2026-12-16',
+    storage
+  );
+  expect(second.isNew).toBe(false);
+  expect(second.entry.translation).toBe('Ngắn ngủi');
+  expect(second.entry.ipa).toBe('/ɪˈfɛm.ər.əl/');
+  expect(second.entry.pos).toBe('adj');
+
+  const stored = await readVocab(storage);
+  expect(stored[0].ipa).toBe('/ɪˈfɛm.ər.əl/');
+  expect(stored[0].pos).toBe('adj');
+});
+

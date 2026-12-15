@@ -151,6 +151,8 @@ export function VocabDialog({ open, vocab, onClose, onAdd, onDelete, t }) {
               <div class="vocab-item-main">
                 <div class="vocab-item-top">
                   <strong>{item.word}</strong>
+                  {item.ipa && <span class="vocab-ipa">{item.ipa}</span>}
+                  {item.pos && <span class="vocab-pos">{item.pos}</span>}
                   <span class="vocab-box-pill">{t('vocabBoxLabel')} {item.box || 1}/5</span>
                 </div>
                 <p class="vocab-item-meaning">{item.translation}</p>

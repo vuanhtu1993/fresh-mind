@@ -1,0 +1,3054 @@
+{
+  "sentence": {
+    "ipa": "/ˈsen.təns/",
+    "senses": [
+      ["n", "câu (ngữ pháp); bản án"],
+      ["v", "kết án, tuyên án"]
+    ]
+  },
+  "offer": {
+    "ipa": "/ˈɒf.ər/",
+    "senses": [
+      ["v", "mang lại, cung cấp, đề nghị"],
+      ["n", "lời đề nghị, ưu đãi"]
+    ]
+  },
+  "path": {
+    "ipa": "/pɑːθ/",
+    "senses": [
+      ["n", "đường dẫn, lối đi, lộ trình"]
+    ]
+  },
+  "decode": {
+    "ipa": "/ˌdiːˈkəʊd/",
+    "senses": [
+      ["v", "giải mã, đọc hiểu tín hiệu"]
+    ]
+  },
+  "pipeline": {
+    "ipa": "/ˈpaɪp.laɪn/",
+    "senses": [
+      ["n", "đường ống; quy trình xử lý liên hoàn"]
+    ]
+  },
+  "approach": {
+    "ipa": "/əˈprəʊtʃ/",
+    "senses": [
+      ["n", "cách tiếp cận, phương pháp"],
+      ["v", "tiếp cận, đến gần"]
+    ]
+  },
+  "model": {
+    "ipa": "/ˈmɒd.əl/",
+    "senses": [
+      ["n", "mô hình, mẫu"],
+      ["v", "mô hình hóa, làm mẫu"]
+    ]
+  },
+  "state": {
+    "ipa": "/steɪt/",
+    "senses": [
+      ["n", "trạng thái; bang, nhà nước"],
+      ["v", "phát biểu, nêu rõ"]
+    ]
+  },
+  "run": {
+    "ipa": "/rʌn/",
+    "senses": [
+      ["v", "chạy, vận hành, thực thi"],
+      ["n", "lượt chạy, quá trình vận hành"]
+    ]
+  },
+  "bank": {
+    "ipa": "/bæŋk/",
+    "senses": [
+      ["n", "ngân hàng; bờ sông; kho dữ liệu"],
+      ["v", "gửi tiền ngân hàng; nghiêng cánh"]
+    ]
+  },
+  "charge": {
+    "ipa": "/tʃɑːdʒ/",
+    "senses": [
+      ["v", "sạc pin; tính phí; buộc tội"],
+      ["n", "điện tích; chi phí; trách nhiệm"]
+    ]
+  },
+  "set": {
+    "ipa": "/set/",
+    "senses": [
+      ["v", "thiết lập, đặt, gán giá trị"],
+      ["n", "tập hợp, bộ"],
+      ["adj", "cố định, sẵn sàng"]
+    ]
+  },
+  "present": {
+    "ipa": "/ˈprez.ənt/",
+    "senses": [
+      ["adj", "hiện tại, có mặt"],
+      ["n", "hiện tại; món quà"],
+      ["v", "trình bày, giới thiệu"]
+    ]
+  },
+  "record": {
+    "ipa": "/ˈrek.ɔːd/",
+    "senses": [
+      ["n", "bản ghi, hồ sơ, kỷ lục"],
+      ["v", "ghi lại, thu âm"]
+    ]
+  },
+  "address": {
+    "ipa": "/əˈdres/",
+    "senses": [
+      ["n", "địa chỉ"],
+      ["v", "giải quyết, xử lý; phát biểu"]
+    ]
+  },
+  "match": {
+    "ipa": "/mætʃ/",
+    "senses": [
+      ["v", "khớp, phù hợp, đối chiếu"],
+      ["n", "trận đấu; sự khớp nhau; que diêm"]
+    ]
+  },
+  "scale": {
+    "ipa": "/skeɪl/",
+    "senses": [
+      ["n", "quy mô, tỉ lệ; cái cân"],
+      ["v", "mở rộng quy mô, leo lên"]
+    ]
+  },
+  "train": {
+    "ipa": "/treɪn/",
+    "senses": [
+      ["v", "huấn luyện, đào tạo"],
+      ["n", "tàu hỏa; chuỗi liên kết"]
+    ]
+  },
+  "issue": {
+    "ipa": "/ˈɪʃ.uː/",
+    "senses": [
+      ["n", "vấn đề, sự cố; số phát hành"],
+      ["v", "phát hành, ban hành"]
+    ]
+  },
+  "release": {
+    "ipa": "/rɪˈliːs/",
+    "senses": [
+      ["v", "phát hành, giải phóng, công bố"],
+      ["n", "phiên bản phát hành; sự giải phóng"]
+    ]
+  },
+  "support": {
+    "ipa": "/səˈpɔːt/",
+    "senses": [
+      ["v", "hỗ trợ, ủng hộ"],
+      ["n", "sự hỗ trợ, điểm tựa"]
+    ]
+  },
+  "control": {
+    "ipa": "/kənˈtrəʊl/",
+    "senses": [
+      ["v", "kiểm soát, điều khiển"],
+      ["n", "sự kiểm soát, bộ điều khiển"]
+    ]
+  },
+  "subject": {
+    "ipa": "/ˈsʌb.dʒekt/",
+    "senses": [
+      ["n", "chủ đề, môn học, đối tượng"],
+      ["adj", "phụ thuộc vào, dễ bị"]
+    ]
+  },
+  "point": {
+    "ipa": "/pɔɪnt/",
+    "senses": [
+      ["n", "điểm, luận điểm, mũi nhọn"],
+      ["v", "trỏ, chỉ hướng"]
+    ]
+  },
+  "mean": {
+    "ipa": "/miːn/",
+    "senses": [
+      ["v", "có nghĩa là, có ý định"],
+      ["n", "giá trị trung bình"],
+      ["adj", "ích kỷ, keo kiệt"]
+    ]
+  },
+  "lead": {
+    "ipa": "/liːd/",
+    "senses": [
+      ["v", "dẫn dắt, dẫn đầu"],
+      ["n", "vị trí dẫn đầu; đầu mối; chì"]
+    ]
+  },
+  "note": {
+    "ipa": "/nəʊt/",
+    "senses": [
+      ["n", "ghi chú, lưu ý; nốt nhạc"],
+      ["v", "ghi chú, nhận thấy"]
+    ]
+  },
+  "post": {
+    "ipa": "/pəʊst/",
+    "senses": [
+      ["n", "bài đăng, bưu điện, vị trí"],
+      ["v", "đăng tải, gửi đi"]
+    ]
+  },
+  "play": {
+    "ipa": "/pleɪ/",
+    "senses": [
+      ["v", "chơi, phát (nhạc/video), đóng vai"],
+      ["n", "vở kịch; lượt chơi"]
+    ]
+  },
+  "work": {
+    "ipa": "/wɜːk/",
+    "senses": [
+      ["v", "làm việc, hoạt động hiệu quả"],
+      ["n", "công việc, tác phẩm"]
+    ]
+  },
+  "watch": {
+    "ipa": "/wɒtʃ/",
+    "senses": [
+      ["v", "xem, theo dõi, canh chừng"],
+      ["n", "đồng hồ đeo tay; ca trực"]
+    ]
+  },
+  "plant": {
+    "ipa": "/plɑːnt/",
+    "senses": [
+      ["n", "thực vật, cây cối; nhà máy"],
+      ["v", "trồng cây; đặt bí mật"]
+    ]
+  },
+  "book": {
+    "ipa": "/bʊk/",
+    "senses": [
+      ["n", "quyển sách"],
+      ["v", "đặt chỗ trước"]
+    ]
+  },
+  "order": {
+    "ipa": "/ˈɔː.dər/",
+    "senses": [
+      ["n", "thứ tự, đơn hàng, mệnh lệnh"],
+      ["v", "đặt hàng, ra lệnh, sắp xếp"]
+    ]
+  },
+  "light": {
+    "ipa": "/laɪt/",
+    "senses": [
+      ["n", "ánh sáng, đèn"],
+      ["adj", "nhẹ, sáng màu"],
+      ["v", "thắp sáng"]
+    ]
+  },
+  "right": {
+    "ipa": "/raɪt/",
+    "senses": [
+      ["adj", "đúng, bên phải"],
+      ["n", "quyền lợi, bên phải"],
+      ["adv", "ngay lập tức, chính xác"]
+    ]
+  },
+  "left": {
+    "ipa": "/left/",
+    "senses": [
+      ["adj", "bên trái"],
+      ["n", "phía bên trái"],
+      ["v", "đã rời đi (quá khứ của leave)"]
+    ]
+  },
+  "well": {
+    "ipa": "/wel/",
+    "senses": [
+      ["adv", "tốt, giỏi, kỹ lưỡng"],
+      ["adj", "khỏe mạnh, ổn"],
+      ["n", "cái giếng"]
+    ]
+  },
+  "fine": {
+    "ipa": "/faɪn/",
+    "senses": [
+      ["adj", "ổn, tốt; tinh xảo, mịn"],
+      ["n", "tiền phạt"],
+      ["v", "phạt tiền"]
+    ]
+  },
+  "fair": {
+    "ipa": "/feər/",
+    "senses": [
+      ["adj", "công bằng, hợp lý; khá tốt"],
+      ["n", "hội chợ"]
+    ]
+  },
+  "kind": {
+    "ipa": "/kaɪnd/",
+    "senses": [
+      ["n", "loại, kiểu"],
+      ["adj", "tử tế, tốt bụng"]
+    ]
+  },
+  "close": {
+    "ipa": "/kləʊz/",
+    "senses": [
+      ["v", "đóng lại, kết thúc"],
+      ["adj", "gần gũi, sát sao"]
+    ]
+  },
+  "clear": {
+    "ipa": "/klɪər/",
+    "senses": [
+      ["adj", "rõ ràng, trong suốt"],
+      ["v", "xóa sạch, làm rõ"]
+    ]
+  },
+  "fast": {
+    "ipa": "/fɑːst/",
+    "senses": [
+      ["adj", "nhanh chóng"],
+      ["adv", "nhanh"],
+      ["v", "nhịn ăn"]
+    ]
+  },
+  "hard": {
+    "ipa": "/hɑːd/",
+    "senses": [
+      ["adj", "khó khăn, cứng rắn"],
+      ["adv", "chăm chỉ, mạnh mẽ"]
+    ]
+  },
+  "free": {
+    "ipa": "/friː/",
+    "senses": [
+      ["adj", "miễn phí, tự do, rảnh rỗi"],
+      ["v", "giải phóng"]
+    ]
+  },
+  "still": {
+    "ipa": "/stɪl/",
+    "senses": [
+      ["adv", "vẫn còn, tuy nhiên"],
+      ["adj", "tĩnh lặng, bất động"]
+    ]
+  },
+  "sound": {
+    "ipa": "/saʊnd/",
+    "senses": [
+      ["n", "âm thanh"],
+      ["v", "nghe có vẻ"],
+      ["adj", "vững chắc, hợp lý"]
+    ]
+  },
+  "spring": {
+    "ipa": "/sprɪŋ/",
+    "senses": [
+      ["n", "mùa xuân; lò xo; suối"],
+      ["v", "bật nhảy, nảy lên"]
+    ]
+  },
+  "fall": {
+    "ipa": "/fɔːl/",
+    "senses": [
+      ["v", "rơi, ngã, giảm xuống"],
+      ["n", "mùa thu; sự sụt giảm"]
+    ]
+  },
+  "wave": {
+    "ipa": "/weɪv/",
+    "senses": [
+      ["n", "làn sóng, đợt"],
+      ["v", "vẫy tay, gợn sóng"]
+    ]
+  },
+  "cell": {
+    "ipa": "/sel/",
+    "senses": [
+      ["n", "tế bào; ô (trong bảng); pin"]
+    ]
+  },
+  "field": {
+    "ipa": "/fiːld/",
+    "senses": [
+      ["n", "lĩnh vực; trường dữ liệu; cánh đồng"]
+    ]
+  },
+  "feature": {
+    "ipa": "/ˈfiː.tʃər/",
+    "senses": [
+      ["n", "tính năng, đặc trưng"],
+      ["v", "làm nổi bật, có sự góp mặt"]
+    ]
+  },
+  "layer": {
+    "ipa": "/ˈleɪ.ər/",
+    "senses": [
+      ["n", "lớp, tầng (trong kiến trúc hoặc mạng nơ-ron)"],
+      ["v", "xếp thành từng lớp"]
+    ]
+  },
+  "weight": {
+    "ipa": "/weɪt/",
+    "senses": [
+      ["n", "trọng lượng; trọng số (trong học máy)"]
+    ]
+  },
+  "bias": {
+    "ipa": "/ˈbaɪ.əs/",
+    "senses": [
+      ["n", "thiên kiến, độ lệch; hệ số điều chỉnh"]
+    ]
+  },
+  "token": {
+    "ipa": "/ˈtəʊ.kən/",
+    "senses": [
+      ["n", "mã thông báo; đơn vị từ vựng (AI)"]
+    ]
+  },
+  "prompt": {
+    "ipa": "/prɒmpt/",
+    "senses": [
+      ["n", "câu lệnh gợi ý (AI), lời nhắc"],
+      ["v", "thúc đẩy, gợi mở"],
+      ["adj", "nhanh chóng, kịp thời"]
+    ]
+  },
+  "context": {
+    "ipa": "/ˈkɒn.tekst/",
+    "senses": [
+      ["n", "ngữ cảnh, bối cảnh"]
+    ]
+  },
+  "agent": {
+    "ipa": "/ˈeɪ.dʒənt/",
+    "senses": [
+      ["n", "tác nhân thông minh; đại lý, người đại diện"]
+    ]
+  },
+  "memory": {
+    "ipa": "/ˈmem.ər.i/",
+    "senses": [
+      ["n", "trí nhớ, bộ nhớ máy tính, ký ức"]
+    ]
+  },
+  "reason": {
+    "ipa": "/ˈriː.zən/",
+    "senses": [
+      ["n", "lý do, lý trí"],
+      ["v", "suy luận, lập luận"]
+    ]
+  },
+  "inference": {
+    "ipa": "/ˈɪn.fər.əns/",
+    "senses": [
+      ["n", "sự suy luận; quá trình suy diễn của mô hình AI"]
+    ]
+  },
+  "latency": {
+    "ipa": "/ˈleɪ.tən.si/",
+    "senses": [
+      ["n", "độ trễ (thời gian phản hồi của hệ thống)"]
+    ]
+  },
+  "benchmark": {
+    "ipa": "/ˈbentʃ.mɑːk/",
+    "senses": [
+      ["n", "chuẩn đánh giá, bài kiểm tra hiệu năng"],
+      ["v", "đo lường, so sánh hiệu năng"]
+    ]
+  },
+  "architecture": {
+    "ipa": "/ˈɑː.kɪ.tek.tʃər/",
+    "senses": [
+      ["n", "kiến trúc hệ thống; ngành kiến trúc"]
+    ]
+  },
+  "protocol": {
+    "ipa": "/ˈprəʊ.tə.kɒl/",
+    "senses": [
+      ["n", "giao thức (mạng); nghi thức, quy trình chuẩn"]
+    ]
+  },
+  "interface": {
+    "ipa": "/ˈɪn.tə.feɪs/",
+    "senses": [
+      ["n", "giao diện, bề mặt tương tác"],
+      ["v", "kết nối, giao tiếp"]
+    ]
+  },
+  "contract": {
+    "ipa": "/ˈkɒn.trækt/",
+    "senses": [
+      ["n", "hợp đồng; giao ước dữ liệu"],
+      ["v", "co lại; ký hợp đồng"]
+    ]
+  },
+  "deploy": {
+    "ipa": "/dɪˈplɔɪ/",
+    "senses": [
+      ["v", "triển khai (phần mềm lên môi trường thực tế)"]
+    ]
+  },
+  "migrate": {
+    "ipa": "/maɪˈɡreɪt/",
+    "senses": [
+      ["v", "di chuyển dữ liệu/hệ thống; di cư"]
+    ]
+  },
+  "capture": {
+    "ipa": "/ˈkæp.tʃər/",
+    "senses": [
+      ["v", "ghi lại, thu thập, nắm bắt"],
+      ["n", "sự thu giữ, bản ghi"]
+    ]
+  },
+  "recall": {
+    "ipa": "/rɪˈkɔːl/",
+    "senses": [
+      ["v", "nhớ lại, gợi nhớ; thu hồi"],
+      ["n", "khả năng ghi nhớ; độ phủ (trong đánh giá AI)"]
+    ]
+  },
+  "review": {
+    "ipa": "/rɪˈvjuː/",
+    "senses": [
+      ["v", "xem xét lại, đánh giá, ôn tập"],
+      ["n", "bài đánh giá, sự kiểm duyệt"]
+    ]
+  },
+  "stillness": {
+    "ipa": "/ˈstɪl.nəs/",
+    "senses": [
+      ["n", "sự tĩnh lặng, trạng thái yên bình"]
+    ]
+  },
+  "curiosity": {
+    "ipa": "/ˌkjʊə.riˈɒs.ə.ti/",
+    "senses": [
+      ["n", "sự tò mò, tinh thần ham học hỏi"]
+    ]
+  },
+  "serendipity": {
+    "ipa": "/ˌser.ənˈdɪp.ə.ti/",
+    "senses": [
+      ["n", "sự tình cờ may mắn, phát hiện bất ngờ"]
+    ]
+  },
+  "pragmatic": {
+    "ipa": "/præɡˈmæt.ɪk/",
+    "senses": [
+      ["adj", "thực tế, thực dụng, chú trọng hiệu quả"]
+    ]
+  },
+  "resilient": {
+    "ipa": "/rɪˈzɪl.i.ənt/",
+    "senses": [
+      ["adj", "kiên cường, có khả năng phục hồi nhanh"]
+    ]
+  },
+  "ephemeral": {
+    "ipa": "/ɪˈfem.ər.əl/",
+    "senses": [
+      ["adj", "ngắn ngủi, thoáng qua, tạm thời"]
+    ]
+  },
+  "lucid": {
+    "ipa": "/ˈluː.sɪd/",
+    "senses": [
+      ["adj", "minh mẫn, rõ ràng, dễ hiểu"]
+    ]
+  },
+  "intuition": {
+    "ipa": "/ˌɪn.tʃuˈɪʃ.ən/",
+    "senses": [
+      ["n", "trực giác, sự cảm nhận tự nhiên"]
+    ]
+  },
+  "breakthrough": {
+    "ipa": "/ˈbreɪk.θruː/",
+    "senses": [
+      ["n", "bước đột phá, phát kiến quan trọng"]
+    ]
+  },
+  "surgical": {
+    "ipa": "/ˈsɜː.dʒɪ.kəl/",
+    "senses": [
+      ["adj", "thuộc về phẫu thuật; chính xác tuyệt đối"]
+    ]
+  },
+  "implant": {
+    "ipa": "/ɪmˈplɑːnt/",
+    "senses": [
+      ["v", "cấy ghép, in sâu"],
+      ["n", "thiết bị hoặc mô cấy ghép"]
+    ]
+  },
+  "accuracy": {
+    "ipa": "/ˈæk.jər.ə.si/",
+    "senses": [
+      ["n", "độ chính xác"]
+    ]
+  },
+  "exclusive": {
+    "ipa": "/ɪkˈskluː.sɪv/",
+    "senses": [
+      ["adj", "độc quyền, riêng biệt, loại trừ"]
+    ]
+  },
+  "invasive": {
+    "ipa": "/ɪnˈveɪ.sɪv/",
+    "senses": [
+      ["adj", "xâm lấn (y học hoặc quyền riêng tư)"]
+    ]
+  },
+  "procedure": {
+    "ipa": "/prəˈsiː.dʒər/",
+    "senses": [
+      ["n", "quy trình, thủ tục; ca tiểu phẫu"]
+    ]
+  },
+  "bridge": {
+    "ipa": "/brɪdʒ/",
+    "senses": [
+      ["n", "cây cầu; cầu nối"],
+      ["v", "bắc cầu, thu hẹp khoảng cách"]
+    ]
+  },
+  "gap": {
+    "ipa": "/ɡæp/",
+    "senses": [
+      ["n", "khoảng trống, sự chênh lệch, kẽ hở"]
+    ]
+  },
+  "communication": {
+    "ipa": "/kəˌmjuː.nɪˈkeɪ.ʃən/",
+    "senses": [
+      ["n", "sự giao tiếp, truyền thông, liên lạc"]
+    ]
+  },
+  "research": {
+    "ipa": "/rɪˈsɜːtʃ/",
+    "senses": [
+      ["n", "sự nghiên cứu"],
+      ["v", "nghiên cứu, tìm tòi"]
+    ]
+  },
+  "share": {
+    "ipa": "/ʃeər/",
+    "senses": [
+      ["v", "chia sẻ, dùng chung"],
+      ["n", "phần chia; cổ phần"]
+    ]
+  },
+  "step": {
+    "ipa": "/step/",
+    "senses": [
+      ["n", "bước đi, bước tiến, giai đoạn"],
+      ["v", "bước đi"]
+    ]
+  },
+  "capable": {
+    "ipa": "/ˈkeɪ.pə.bəl/",
+    "senses": [
+      ["adj", "có khả năng, đủ năng lực"]
+    ]
+  },
+  "brain": {
+    "ipa": "/breɪn/",
+    "senses": [
+      ["n", "bộ não, trí tuệ"]
+    ]
+  },
+  "activity": {
+    "ipa": "/ækˈtɪv.ə.ti/",
+    "senses": [
+      ["n", "hoạt động, sự năng động"]
+    ]
+  },
+  "text": {
+    "ipa": "/tekst/",
+    "senses": [
+      ["n", "văn bản, đoạn chữ, tin nhắn"],
+      ["v", "nhắn tin"]
+    ]
+  },
+  "level": {
+    "ipa": "/ˈlev.əl/",
+    "senses": [
+      ["n", "cấp độ, mức độ, tầng"],
+      ["adj", "bằng phẳng, ngang bằng"]
+    ]
+  },
+  "require": {
+    "ipa": "/rɪˈkwaɪər/",
+    "senses": [
+      ["v", "yêu cầu, đòi hỏi, cần đến"]
+    ]
+  },
+  "partner": {
+    "ipa": "/ˈpɑːt.nər/",
+    "senses": [
+      ["n", "đối tác, bạn đồng hành"],
+      ["v", "hợp tác, liên kết"]
+    ]
+  },
+  "suffer": {
+    "ipa": "/ˈsʌf.ər/",
+    "senses": [
+      ["v", "chịu đựng, mắc phải (bệnh/thiệt hại)"]
+    ]
+  },
+  "prevent": {
+    "ipa": "/prɪˈvent/",
+    "senses": [
+      ["v", "ngăn chặn, phòng ngừa"]
+    ]
+  },
+  "restore": {
+    "ipa": "/rɪˈstɔːr/",
+    "senses": [
+      ["v", "khôi phục, phục hồi"]
+    ]
+  },
+  "deliver": {
+    "ipa": "/dɪˈlɪv.ər/",
+    "senses": [
+      ["v", "giao hàng, truyền tải, thực hiện cam kết"]
+    ]
+  },
+  "impact": {
+    "ipa": "/ˈɪm.pækt/",
+    "senses": [
+      ["n", "tác động, ảnh hưởng"],
+      ["v", "tác động mạnh"]
+    ]
+  },
+  "insight": {
+    "ipa": "/ˈɪn.saɪt/",
+    "senses": [
+      ["n", "sự thấu hiểu sâu sắc, góc nhìn sâu"]
+    ]
+  },
+  "scope": {
+    "ipa": "/skəʊp/",
+    "senses": [
+      ["n", "phạm vi, tầm nhìn"]
+    ]
+  },
+  "constraint": {
+    "ipa": "/kənˈstreɪnt/",
+    "senses": [
+      ["n", "sự ràng buộc, giới hạn kỹ thuật"]
+    ]
+  },
+  "verify": {
+    "ipa": "/ˈver.ɪ.faɪ/",
+    "senses": [
+      ["v", "xác minh, kiểm chứng"]
+    ]
+  },
+  "validate": {
+    "ipa": "/ˈvæl.ɪ.deɪt/",
+    "senses": [
+      ["v", "xác thực, kiểm tra tính hợp lệ"]
+    ]
+  },
+  "detect": {
+    "ipa": "/dɪˈtekt/",
+    "senses": [
+      ["v", "phát hiện, dò tìm"]
+    ]
+  },
+  "extract": {
+    "ipa": "/ɪkˈstrækt/",
+    "senses": [
+      ["v", "trích xuất, rút ra"],
+      ["n", "đoạn trích, tinh chất"]
+    ]
+  },
+  "inject": {
+    "ipa": "/ɪnˈdʒekt/",
+    "senses": [
+      ["v", "tiêm, chèn vào, đưa phụ thuộc vào"]
+    ]
+  },
+  "render": {
+    "ipa": "/ˈren.dər/",
+    "senses": [
+      ["v", "kết xuất (giao diện/đồ họa), làm cho trở nên"]
+    ]
+  },
+  "mount": {
+    "ipa": "/maʊnt/",
+    "senses": [
+      ["v", "gắn kết, nạp (component/ổ đĩa), tăng lên"],
+      ["n", "ngọn núi; giá đỡ"]
+    ]
+  },
+  "cache": {
+    "ipa": "/kæʃ/",
+    "senses": [
+      ["n", "bộ nhớ đệm"],
+      ["v", "lưu vào bộ nhớ đệm"]
+    ]
+  },
+  "pool": {
+    "ipa": "/puːl/",
+    "senses": [
+      ["n", "nhóm tài nguyên dùng chung; hồ bơi"],
+      ["v", "góp chung"]
+    ]
+  },
+  "query": {
+    "ipa": "/ˈkwɪə.ri/",
+    "senses": [
+      ["n", "truy vấn, câu hỏi"],
+      ["v", "truy vấn dữ liệu, đặt câu hỏi"]
+    ]
+  },
+  "filter": {
+    "ipa": "/ˈfɪl.tər/",
+    "senses": [
+      ["n", "bộ lọc"],
+      ["v", "lọc dữ liệu"]
+    ]
+  },
+  "export": {
+    "ipa": "/ɪkˈspɔːt/",
+    "senses": [
+      ["v", "xuất dữ liệu, xuất khẩu"],
+      ["n", "hàng xuất khẩu; phần xuất ra"]
+    ]
+  },
+  "go": {
+    "ipa": "/ɡəʊ/",
+    "senses": [
+      ["v", "đi, diễn ra, hoạt động"],
+      ["n", "lượt đi, nỗ lực"]
+    ]
+  },
+  "study": {
+    "ipa": "/ˈstʌd.i/",
+    "senses": [
+      ["v", "học tập, nghiên cứu"],
+      ["n", "nghiên cứu, việc học"]
+    ]
+  },
+  "do": {
+    "ipa": "/duː/",
+    "senses": [
+      ["v", "làm, thực hiện"]
+    ]
+  },
+  "make": {
+    "ipa": "/meɪk/",
+    "senses": [
+      ["v", "tạo ra, làm cho, chế tạo"]
+    ]
+  },
+  "take": {
+    "ipa": "/teɪk/",
+    "senses": [
+      ["v", "lấy, nhận, mất (thời gian)"]
+    ]
+  },
+  "give": {
+    "ipa": "/ɡɪv/",
+    "senses": [
+      ["v", "đưa, trao tặng, cung cấp"]
+    ]
+  },
+  "see": {
+    "ipa": "/siː/",
+    "senses": [
+      ["v", "nhìn thấy, hiểu ra"]
+    ]
+  },
+  "come": {
+    "ipa": "/kʌm/",
+    "senses": [
+      ["v", "đến, tới, xuất hiện"]
+    ]
+  },
+  "know": {
+    "ipa": "/nəʊ/",
+    "senses": [
+      ["v", "biết, hiểu rõ"]
+    ]
+  },
+  "think": {
+    "ipa": "/θɪŋk/",
+    "senses": [
+      ["v", "suy nghĩ, cho rằng"]
+    ]
+  },
+  "find": {
+    "ipa": "/faɪnd/",
+    "senses": [
+      ["v", "tìm thấy, phát hiện"]
+    ]
+  },
+  "get": {
+    "ipa": "/ɡet/",
+    "senses": [
+      ["v", "nhận được, đạt được, trở nên"]
+    ]
+  },
+  "build": {
+    "ipa": "/bɪld/",
+    "senses": [
+      ["v", "xây dựng, biên dịch phần mềm"],
+      ["n", "bản dựng phần mềm"]
+    ]
+  },
+  "send": {
+    "ipa": "/send/",
+    "senses": [
+      ["v", "gửi đi, truyền đi"]
+    ]
+  },
+  "spend": {
+    "ipa": "/spend/",
+    "senses": [
+      ["v", "chi tiêu, dành (thời gian)"]
+    ]
+  },
+  "hold": {
+    "ipa": "/həʊld/",
+    "senses": [
+      ["v", "giữ, nắm giữ, tổ chức"],
+      ["n", "sự nắm giữ"]
+    ]
+  },
+  "keep": {
+    "ipa": "/kiːp/",
+    "senses": [
+      ["v", "giữ lại, duy trì, tiếp tục"]
+    ]
+  },
+  "write": {
+    "ipa": "/raɪt/",
+    "senses": [
+      ["v", "viết, ghi dữ liệu"]
+    ]
+  },
+  "read": {
+    "ipa": "/riːd/",
+    "senses": [
+      ["v", "đọc, đọc dữ liệu"]
+    ]
+  },
+  "begin": {
+    "ipa": "/bɪˈɡɪn/",
+    "senses": [
+      ["v", "bắt đầu, khởi đầu"]
+    ]
+  },
+  "good": {
+    "ipa": "/ɡʊd/",
+    "senses": [
+      ["adj", "tốt, hay, hữu ích"],
+      ["n", "điều tốt, hàng hóa"]
+    ]
+  },
+  "bad": {
+    "ipa": "/bæd/",
+    "senses": [
+      ["adj", "xấu, tệ, lỗi"]
+    ]
+  },
+  "child": {
+    "ipa": "/tʃaɪld/",
+    "senses": [
+      ["n", "đứa trẻ; phần tử con (trong cây dữ liệu)"]
+    ]
+  },
+  "person": {
+    "ipa": "/ˈpɜː.sən/",
+    "senses": [
+      ["n", "con người, cá nhân"]
+    ]
+  },
+  "mouse": {
+    "ipa": "/maʊs/",
+    "senses": [
+      ["n", "con chuột; chuột máy tính"]
+    ]
+  },
+  "foot": {
+    "ipa": "/fʊt/",
+    "senses": [
+      ["n", "bàn chân; đơn vị đo độ dài (foot)"]
+    ]
+  },
+  "tooth": {
+    "ipa": "/tuːθ/",
+    "senses": [
+      ["n", "cái răng"]
+    ]
+  },
+  "man": {
+    "ipa": "/mæn/",
+    "senses": [
+      ["n", "người đàn ông; nhân loại"]
+    ]
+  },
+  "woman": {
+    "ipa": "/ˈwʊm.ən/",
+    "senses": [
+      ["n", "người phụ nữ"]
+    ]
+  },
+  "stop": {
+    "ipa": "/stɒp/",
+    "senses": [
+      ["v", "dừng lại, ngăn lại"],
+      ["n", "điểm dừng"]
+    ]
+  },
+  "plan": {
+    "ipa": "/plæn/",
+    "senses": [
+      ["n", "kế hoạch, phương án"],
+      ["v", "lên kế hoạch"]
+    ]
+  },
+  "learn": {
+    "ipa": "/lɜːn/",
+    "senses": [
+      ["v", "học hỏi, tiếp thu"]
+    ]
+  },
+  "create": {
+    "ipa": "/kriˈeɪt/",
+    "senses": [
+      ["v", "tạo ra, sáng tạo"]
+    ]
+  },
+  "update": {
+    "ipa": "/ʌpˈdeɪt/",
+    "senses": [
+      ["v", "cập nhật"],
+      ["n", "bản cập nhật"]
+    ]
+  },
+  "delete": {
+    "ipa": "/dɪˈliːt/",
+    "senses": [
+      ["v", "xóa bỏ"]
+    ]
+  },
+  "search": {
+    "ipa": "/sɜːtʃ/",
+    "senses": [
+      ["v", "tìm kiếm"],
+      ["n", "cuộc tìm kiếm"]
+    ]
+  },
+  "load": {
+    "ipa": "/ləʊd/",
+    "senses": [
+      ["v", "tải, nạp dữ liệu"],
+      ["n", "tải trọng, khối lượng công việc"]
+    ]
+  },
+  "save": {
+    "ipa": "/seɪv/",
+    "senses": [
+      ["v", "lưu trữ, tiết kiệm, cứu"]
+    ]
+  },
+  "parse": {
+    "ipa": "/pɑːz/",
+    "senses": [
+      ["v", "phân tích cú pháp, tách dữ liệu"]
+    ]
+  },
+  "format": {
+    "ipa": "/ˈfɔː.mæt/",
+    "senses": [
+      ["n", "định dạng"],
+      ["v", "định dạng lại"]
+    ]
+  },
+  "stream": {
+    "ipa": "/striːm/",
+    "senses": [
+      ["n", "luồng dữ liệu; dòng suối"],
+      ["v", "phát trực tuyến, truyền luồng"]
+    ]
+  },
+  "buffer": {
+    "ipa": "/ˈbʌf.ər/",
+    "senses": [
+      ["n", "bộ đệm dữ liệu"],
+      ["v", "đệm, làm giảm chấn"]
+    ]
+  },
+  "thread": {
+    "ipa": "/θred/",
+    "senses": [
+      ["n", "luồng xử lý (CPU); sợi chỉ; chuỗi thảo luận"]
+    ]
+  },
+  "process": {
+    "ipa": "/ˈprəʊ.ses/",
+    "senses": [
+      ["n", "tiến trình, quy trình"],
+      ["v", "xử lý"]
+    ]
+  },
+  "queue": {
+    "ipa": "/kjuː/",
+    "senses": [
+      ["n", "hàng đợi"],
+      ["v", "xếp hàng"]
+    ]
+  },
+  "stack": {
+    "ipa": "/stæk/",
+    "senses": [
+      ["n", "ngăn xếp; bộ công nghệ"],
+      ["v", "xếp chồng lên nhau"]
+    ]
+  },
+  "graph": {
+    "ipa": "/ɡrɑːf/",
+    "senses": [
+      ["n", "đồ thị, biểu đồ"]
+    ]
+  },
+  "node": {
+    "ipa": "/nəʊd/",
+    "senses": [
+      ["n", "nút (trong mạng hoặc cây dữ liệu)"]
+    ]
+  },
+  "edge": {
+    "ipa": "/edʒ/",
+    "senses": [
+      ["n", "cạnh, rìa; biên mạng (edge computing)"]
+    ]
+  },
+  "tree": {
+    "ipa": "/triː/",
+    "senses": [
+      ["n", "cây; cấu trúc dữ liệu cây"]
+    ]
+  },
+  "root": {
+    "ipa": "/ruːt/",
+    "senses": [
+      ["n", "gốc, rễ; quyền quản trị cao nhất"]
+    ]
+  },
+  "branch": {
+    "ipa": "/brɑːntʃ/",
+    "senses": [
+      ["n", "nhánh (Git), chi nhánh, cành cây"],
+      ["v", "phân nhánh"]
+    ]
+  },
+  "merge": {
+    "ipa": "/mɜːdʒ/",
+    "senses": [
+      ["v", "hợp nhất, gộp lại"]
+    ]
+  },
+  "commit": {
+    "ipa": "/kəˈmɪt/",
+    "senses": [
+      ["v", "cam kết, lưu thay đổi (Git)"],
+      ["n", "bản ghi thay đổi"]
+    ]
+  },
+  "patch": {
+    "ipa": "/pætʃ/",
+    "senses": [
+      ["n", "bản vá lỗi"],
+      ["v", "vá lỗi"]
+    ]
+  },
+  "bug": {
+    "ipa": "/bʌɡ/",
+    "senses": [
+      ["n", "lỗi phần mềm; con bọ"]
+    ]
+  },
+  "fix": {
+    "ipa": "/fɪks/",
+    "senses": [
+      ["v", "sửa chữa, khắc phục"],
+      ["n", "bản sửa lỗi"]
+    ]
+  },
+  "test": {
+    "ipa": "/test/",
+    "senses": [
+      ["n", "bài kiểm tra, kiểm thử"],
+      ["v", "kiểm thử, thử nghiệm"]
+    ]
+  },
+  "check": {
+    "ipa": "/tʃek/",
+    "senses": [
+      ["v", "kiểm tra, đối chiếu"],
+      ["n", "sự kiểm tra; séc"]
+    ]
+  },
+  "error": {
+    "ipa": "/ˈer.ər/",
+    "senses": [
+      ["n", "lỗi, sai sót"]
+    ]
+  },
+  "fault": {
+    "ipa": "/fɔːlt/",
+    "senses": [
+      ["n", "lỗi kỹ thuật, khuyết điểm"]
+    ]
+  },
+  "fail": {
+    "ipa": "/feɪl/",
+    "senses": [
+      ["v", "thất bại, gặp lỗi"]
+    ]
+  },
+  "pass": {
+    "ipa": "/pɑːs/",
+    "senses": [
+      ["v", "vượt qua, truyền tham số"],
+      ["n", "lượt duyệt; thẻ thông hành"]
+    ]
+  },
+  "log": {
+    "ipa": "/lɒɡ/",
+    "senses": [
+      ["n", "nhật ký hệ thống; khúc gỗ"],
+      ["v", "ghi nhật ký"]
+    ]
+  },
+  "trace": {
+    "ipa": "/treɪs/",
+    "senses": [
+      ["n", "dấu vết, luồng theo dõi lỗi"],
+      ["v", "truy vết"]
+    ]
+  },
+  "metric": {
+    "ipa": "/ˈmet.rɪk/",
+    "senses": [
+      ["n", "chỉ số đo lường"]
+    ]
+  },
+  "signal": {
+    "ipa": "/ˈsɪɡ.nəl/",
+    "senses": [
+      ["n", "tín hiệu, dấu hiệu"],
+      ["v", "ra hiệu, báo hiệu"]
+    ]
+  },
+  "event": {
+    "ipa": "/ɪˈvent/",
+    "senses": [
+      ["n", "sự kiện"]
+    ]
+  },
+  "handle": {
+    "ipa": "/ˈhæn.dəl/",
+    "senses": [
+      ["v", "xử lý, đảm nhiệm"],
+      ["n", "tay cầm; định danh tài nguyên"]
+    ]
+  },
+  "trigger": {
+    "ipa": "/ˈtrɪɡ.ər/",
+    "senses": [
+      ["v", "kích hoạt, gây ra"],
+      ["n", "cò súng; tác nhân kích hoạt"]
+    ]
+  },
+  "listen": {
+    "ipa": "/ˈlɪs.ən/",
+    "senses": [
+      ["v", "lắng nghe, chờ kết nối"]
+    ]
+  },
+  "emit": {
+    "ipa": "/iˈmɪt/",
+    "senses": [
+      ["v", "phát ra, gửi sự kiện"]
+    ]
+  },
+  "fetch": {
+    "ipa": "/fetʃ/",
+    "senses": [
+      ["v", "lấy dữ liệu từ mạng, tìm về"]
+    ]
+  },
+  "request": {
+    "ipa": "/rɪˈkwest/",
+    "senses": [
+      ["n", "yêu cầu (HTTP/API)"],
+      ["v", "yêu cầu, đề nghị"]
+    ]
+  },
+  "response": {
+    "ipa": "/rɪˈspɒns/",
+    "senses": [
+      ["n", "phản hồi, câu trả lời"]
+    ]
+  },
+  "client": {
+    "ipa": "/ˈklaɪ.ənt/",
+    "senses": [
+      ["n", "máy khách, trình khách; khách hàng"]
+    ]
+  },
+  "server": {
+    "ipa": "/ˈsɜː.vər/",
+    "senses": [
+      ["n", "máy chủ"]
+    ]
+  },
+  "network": {
+    "ipa": "/ˈnet.wɜːk/",
+    "senses": [
+      ["n", "mạng lưới, mạng máy tính"]
+    ]
+  },
+  "route": {
+    "ipa": "/ruːt/",
+    "senses": [
+      ["n", "tuyến đường, đường dẫn định tuyến"],
+      ["v", "định tuyến"]
+    ]
+  },
+  "proxy": {
+    "ipa": "/ˈprɒk.si/",
+    "senses": [
+      ["n", "máy chủ trung gian, người đại diện"]
+    ]
+  },
+  "tokenization": {
+    "ipa": "/ˌtəʊ.kən.aɪˈzeɪ.ʃən/",
+    "senses": [
+      ["n", "quá trình tách văn bản thành các token"]
+    ]
+  },
+  "embedding": {
+    "ipa": "/ɪmˈbed.ɪŋ/",
+    "senses": [
+      ["n", "vector biểu diễn ngữ nghĩa (trong AI)"]
+    ]
+  },
+  "vector": {
+    "ipa": "/ˈvek.tər/",
+    "senses": [
+      ["n", "véc-tơ, mảng số biểu diễn đặc trưng"]
+    ]
+  },
+  "matrix": {
+    "ipa": "/ˈmeɪ.trɪks/",
+    "senses": [
+      ["n", "ma trận"]
+    ]
+  },
+  "tensor": {
+    "ipa": "/ˈten.sər/",
+    "senses": [
+      ["n", "ten-xơ (mảng đa chiều trong học sâu)"]
+    ]
+  },
+  "gradient": {
+    "ipa": "/ˈɡreɪ.di.ənt/",
+    "senses": [
+      ["n", "độ dốc, đạo hàm riêng (trong tối ưu hóa)"]
+    ]
+  },
+  "loss": {
+    "ipa": "/lɒs/",
+    "senses": [
+      ["n", "hàm mất mát; sự tổn thất"]
+    ]
+  },
+  "epoch": {
+    "ipa": "/ˈiː.pɒk/",
+    "senses": [
+      ["n", "kỷ nguyên; một lượt duyệt toàn bộ tập dữ liệu huấn luyện"]
+    ]
+  },
+  "batch": {
+    "ipa": "/bætʃ/",
+    "senses": [
+      ["n", "lô dữ liệu, nhóm xử lý cùng lúc"]
+    ]
+  },
+  "dataset": {
+    "ipa": "/ˈdeɪ.tə.set/",
+    "senses": [
+      ["n", "tập dữ liệu"]
+    ]
+  },
+  "sample": {
+    "ipa": "/ˈsɑːm.pəl/",
+    "senses": [
+      ["n", "mẫu dữ liệu"],
+      ["v", "lấy mẫu"]
+    ]
+  },
+  "label": {
+    "ipa": "/ˈleɪ.bəl/",
+    "senses": [
+      ["n", "nhãn dữ liệu"],
+      ["v", "gán nhãn"]
+    ]
+  },
+  "predict": {
+    "ipa": "/prɪˈdɪkt/",
+    "senses": [
+      ["v", "dự đoán, dự báo"]
+    ]
+  },
+  "classify": {
+    "ipa": "/ˈklæs.ɪ.faɪ/",
+    "senses": [
+      ["v", "phân loại"]
+    ]
+  },
+  "cluster": {
+    "ipa": "/ˈklʌs.tər/",
+    "senses": [
+      ["n", "cụm máy chủ; cụm dữ liệu"],
+      ["v", "gom cụm"]
+    ]
+  },
+  "rank": {
+    "ipa": "/ræŋk/",
+    "senses": [
+      ["n", "thứ hạng, cấp bậc"],
+      ["v", "xếp hạng"]
+    ]
+  },
+  "score": {
+    "ipa": "/skɔːr/",
+    "senses": [
+      ["n", "điểm số"],
+      ["v", "chấm điểm, ghi bàn"]
+    ]
+  },
+  "threshold": {
+    "ipa": "/ˈθreʃ.həʊld/",
+    "senses": [
+      ["n", "ngưỡng giá trị, ngưỡng cửa"]
+    ]
+  },
+  "margin": {
+    "ipa": "/ˈmɑː.dʒɪn/",
+    "senses": [
+      ["n", "lề, biên độ an toàn, tỷ suất lợi nhuận"]
+    ]
+  },
+  "ratio": {
+    "ipa": "/ˈreɪ.ʃi.əʊ/",
+    "senses": [
+      ["n", "tỷ lệ, tỷ số"]
+    ]
+  },
+  "rate": {
+    "ipa": "/reɪt/",
+    "senses": [
+      ["n", "tốc độ, tỷ lệ, mức giá"],
+      ["v", "đánh giá, xếp hạng"]
+    ]
+  },
+  "speed": {
+    "ipa": "/spiːd/",
+    "senses": [
+      ["n", "tốc độ"],
+      ["v", "tăng tốc"]
+    ]
+  },
+  "time": {
+    "ipa": "/taɪm/",
+    "senses": [
+      ["n", "thời gian, lần"],
+      ["v", "đo thời gian, căn giờ"]
+    ]
+  },
+  "space": {
+    "ipa": "/speɪs/",
+    "senses": [
+      ["n", "không gian, khoảng trống, dấu cách"]
+    ]
+  },
+  "size": {
+    "ipa": "/saɪz/",
+    "senses": [
+      ["n", "kích thước, dung lượng"]
+    ]
+  },
+  "limit": {
+    "ipa": "/ˈlɪm.ɪt/",
+    "senses": [
+      ["n", "giới hạn, mức tối đa"],
+      ["v", "giới hạn"]
+    ]
+  },
+  "bound": {
+    "ipa": "/baʊnd/",
+    "senses": [
+      ["n", "biên, giới hạn"],
+      ["adj", "bị ràng buộc, chắc chắn"]
+    ]
+  },
+  "range": {
+    "ipa": "/reɪndʒ/",
+    "senses": [
+      ["n", "phạm vi, dải giá trị"],
+      ["v", "dao động trong khoảng"]
+    ]
+  },
+  "value": {
+    "ipa": "/ˈvæl.juː/",
+    "senses": [
+      ["n", "giá trị"],
+      ["v", "đánh giá cao, định giá"]
+    ]
+  },
+  "key": {
+    "ipa": "/kiː/",
+    "senses": [
+      ["n", "khóa (bảo mật/dữ liệu); chìa khóa; phím"],
+      ["adj", "then chốt, chủ chốt"]
+    ]
+  },
+  "map": {
+    "ipa": "/mæp/",
+    "senses": [
+      ["n", "bản đồ; bảng ánh xạ khóa-giá trị"],
+      ["v", "ánh xạ, lập bản đồ"]
+    ]
+  },
+  "list": {
+    "ipa": "/lɪst/",
+    "senses": [
+      ["n", "danh sách"],
+      ["v", "liệt kê"]
+    ]
+  },
+  "array": {
+    "ipa": "/əˈreɪ/",
+    "senses": [
+      ["n", "mảng dữ liệu; dãy"]
+    ]
+  },
+  "object": {
+    "ipa": "/ˈɒb.dʒɪkt/",
+    "senses": [
+      ["n", "đối tượng, vật thể"],
+      ["v", "phản đối"]
+    ]
+  },
+  "class": {
+    "ipa": "/klɑːs/",
+    "senses": [
+      ["n", "lớp (lập trình hướng đối tượng); lớp học; tầng lớp"]
+    ]
+  },
+  "type": {
+    "ipa": "/taɪp/",
+    "senses": [
+      ["n", "kiểu dữ liệu, loại"],
+      ["v", "gõ phím"]
+    ]
+  },
+  "schema": {
+    "ipa": "/ˈskiː.mə/",
+    "senses": [
+      ["n", "lược đồ dữ liệu, cấu trúc định nghĩa"]
+    ]
+  },
+  "index": {
+    "ipa": "/ˈɪn.deks/",
+    "senses": [
+      ["n", "chỉ mục, chỉ số"],
+      ["v", "đánh chỉ mục"]
+    ]
+  },
+  "table": {
+    "ipa": "/ˈteɪ.bəl/",
+    "senses": [
+      ["n", "bảng dữ liệu; cái bàn"]
+    ]
+  },
+  "row": {
+    "ipa": "/rəʊ/",
+    "senses": [
+      ["n", "hàng, dòng (trong bảng)"]
+    ]
+  },
+  "column": {
+    "ipa": "/ˈkɒl.əm/",
+    "senses": [
+      ["n", "cột (trong bảng); chuyên mục"]
+    ]
+  },
+  "view": {
+    "ipa": "/vjuː/",
+    "senses": [
+      ["n", "góc nhìn, khung hiển thị"],
+      ["v", "xem, đánh giá"]
+    ]
+  },
+  "page": {
+    "ipa": "/peɪdʒ/",
+    "senses": [
+      ["n", "trang (sách, web, bộ nhớ)"]
+    ]
+  },
+  "link": {
+    "ipa": "/lɪŋk/",
+    "senses": [
+      ["n", "liên kết, đường dẫn"],
+      ["v", "liên kết, kết nối"]
+    ]
+  },
+  "source": {
+    "ipa": "/sɔːs/",
+    "senses": [
+      ["n", "nguồn, mã nguồn"]
+    ]
+  },
+  "target": {
+    "ipa": "/ˈtɑː.ɡɪt/",
+    "senses": [
+      ["n", "mục tiêu, đích đến"],
+      ["v", "nhắm tới"]
+    ]
+  },
+  "goal": {
+    "ipa": "/ɡəʊl/",
+    "senses": [
+      ["n", "mục tiêu, đích"]
+    ]
+  },
+  "task": {
+    "ipa": "/tɑːsk/",
+    "senses": [
+      ["n", "nhiệm vụ, tác vụ"]
+    ]
+  },
+  "job": {
+    "ipa": "/dʒɒb/",
+    "senses": [
+      ["n", "công việc, tác vụ chạy nền"]
+    ]
+  },
+  "role": {
+    "ipa": "/rəʊl/",
+    "senses": [
+      ["n", "vai trò, quyền hạn"]
+    ]
+  },
+  "user": {
+    "ipa": "/ˈjuː.zər/",
+    "senses": [
+      ["n", "người dùng"]
+    ]
+  },
+  "team": {
+    "ipa": "/tiːm/",
+    "senses": [
+      ["n", "đội ngũ, nhóm"]
+    ]
+  },
+  "group": {
+    "ipa": "/ɡruːp/",
+    "senses": [
+      ["n", "nhóm, tập hợp"],
+      ["v", "nhóm lại"]
+    ]
+  },
+  "tool": {
+    "ipa": "/tuːl/",
+    "senses": [
+      ["n", "công cụ"]
+    ]
+  },
+  "system": {
+    "ipa": "/ˈsɪs.təm/",
+    "senses": [
+      ["n", "hệ thống"]
+    ]
+  },
+  "service": {
+    "ipa": "/ˈsɜː.vɪs/",
+    "senses": [
+      ["n", "dịch vụ"]
+    ]
+  },
+  "module": {
+    "ipa": "/ˈmɒdʒ.uːl/",
+    "senses": [
+      ["n", "mô-đun, thành phần độc lập"]
+    ]
+  },
+  "package": {
+    "ipa": "/ˈpæk.ɪdʒ/",
+    "senses": [
+      ["n", "gói phần mềm, bưu kiện"],
+      ["v", "đóng gói"]
+    ]
+  },
+  "library": {
+    "ipa": "/ˈlaɪ.brər.i/",
+    "senses": [
+      ["n", "thư viện (lập trình hoặc sách)"]
+    ]
+  },
+  "framework": {
+    "ipa": "/ˈfreɪm.wɜːk/",
+    "senses": [
+      ["n", "khung làm việc, bộ khung phần mềm"]
+    ]
+  },
+  "plugin": {
+    "ipa": "/ˈplʌɡ.ɪn/",
+    "senses": [
+      ["n", "tiện ích mở rộng"]
+    ]
+  },
+  "extension": {
+    "ipa": "/ɪkˈsten.ʃən/",
+    "senses": [
+      ["n", "tiện ích mở rộng trình duyệt; phần mở rộng"]
+    ]
+  },
+  "browser": {
+    "ipa": "/ˈbraʊ.zər/",
+    "senses": [
+      ["n", "trình duyệt web"]
+    ]
+  },
+  "window": {
+    "ipa": "/ˈwɪn.dəʊ/",
+    "senses": [
+      ["n", "cửa sổ; khoảng thời gian"]
+    ]
+  },
+  "tab": {
+    "ipa": "/tæb/",
+    "senses": [
+      ["n", "thẻ (trên trình duyệt); phím Tab"]
+    ]
+  },
+  "panel": {
+    "ipa": "/ˈpæn.əl/",
+    "senses": [
+      ["n", "bảng điều khiển; hội đồng"]
+    ]
+  },
+  "button": {
+    "ipa": "/ˈbʌt.ən/",
+    "senses": [
+      ["n", "nút bấm; cái cúc áo"]
+    ]
+  },
+  "input": {
+    "ipa": "/ˈɪn.pʊt/",
+    "senses": [
+      ["n", "dữ liệu đầu vào, ô nhập liệu"],
+      ["v", "nhập vào"]
+    ]
+  },
+  "output": {
+    "ipa": "/ˈaʊt.pʊt/",
+    "senses": [
+      ["n", "dữ liệu đầu ra, sản lượng"],
+      ["v", "xuất ra"]
+    ]
+  },
+  "result": {
+    "ipa": "/rɪˈzʌlt/",
+    "senses": [
+      ["n", "kết quả"],
+      ["v", "dẫn đến kết quả"]
+    ]
+  },
+  "change": {
+    "ipa": "/tʃeɪndʒ/",
+    "senses": [
+      ["v", "thay đổi"],
+      ["n", "sự thay đổi; tiền lẻ"]
+    ]
+  },
+  "shift": {
+    "ipa": "/ʃɪft/",
+    "senses": [
+      ["v", "dịch chuyển, thay đổi"],
+      ["n", "ca làm việc; sự dịch chuyển"]
+    ]
+  },
+  "move": {
+    "ipa": "/muːv/",
+    "senses": [
+      ["v", "di chuyển, chuyển động"],
+      ["n", "bước đi, động thái"]
+    ]
+  },
+  "turn": {
+    "ipa": "/tɜːn/",
+    "senses": [
+      ["v", "xoay, chuyển sang, rẽ"],
+      ["n", "lượt, khúc rẽ"]
+    ]
+  },
+  "open": {
+    "ipa": "/ˈəʊ.pən/",
+    "senses": [
+      ["v", "mở ra"],
+      ["adj", "mở, công khai"]
+    ]
+  },
+  "start": {
+    "ipa": "/stɑːt/",
+    "senses": [
+      ["v", "bắt đầu, khởi động"],
+      ["n", "điểm xuất phát"]
+    ]
+  },
+  "end": {
+    "ipa": "/end/",
+    "senses": [
+      ["n", "điểm kết thúc, mục đích"],
+      ["v", "kết thúc"]
+    ]
+  },
+  "grow": {
+    "ipa": "/ɡrəʊ/",
+    "senses": [
+      ["v", "tăng trưởng, phát triển, mọc"]
+    ]
+  },
+  "rise": {
+    "ipa": "/raɪz/",
+    "senses": [
+      ["v", "tăng lên, nổi lên"],
+      ["n", "sự gia tăng"]
+    ]
+  },
+  "drop": {
+    "ipa": "/drɒp/",
+    "senses": [
+      ["v", "rơi, giảm xuống, bỏ qua"],
+      ["n", "giọt; sự sụt giảm"]
+    ]
+  },
+  "break": {
+    "ipa": "/breɪk/",
+    "senses": [
+      ["v", "làm vỡ, phá vỡ, ngắt quãng"],
+      ["n", "giờ nghỉ; sự gián đoạn"]
+    ]
+  },
+  "cut": {
+    "ipa": "/kʌt/",
+    "senses": [
+      ["v", "cắt, cắt giảm"],
+      ["n", "vết cắt; phần cắt giảm"]
+    ]
+  },
+  "split": {
+    "ipa": "/splɪt/",
+    "senses": [
+      ["v", "chia tách, tách chuỗi"],
+      ["n", "sự phân chia"]
+    ]
+  },
+  "join": {
+    "ipa": "/dʒɔɪn/",
+    "senses": [
+      ["v", "tham gia, nối lại"]
+    ]
+  },
+  "connect": {
+    "ipa": "/kəˈnekt/",
+    "senses": [
+      ["v", "kết nối, liên kết"]
+    ]
+  },
+  "sync": {
+    "ipa": "/sɪŋk/",
+    "senses": [
+      ["v", "đồng bộ hóa"],
+      ["n", "sự đồng bộ"]
+    ]
+  },
+  "map-reduce": {
+    "ipa": "/ˈmæp.rɪˌdjuːs/",
+    "senses": [
+      ["n", "mô hình xử lý dữ liệu phân tán MapReduce"]
+    ]
+  },
+  "focus": {
+    "ipa": "/ˈfəʊ.kəs/",
+    "senses": [
+      ["n", "trọng tâm, sự tập trung"],
+      ["v", "tập trung"]
+    ]
+  },
+  "habit": {
+    "ipa": "/ˈhæb.ɪt/",
+    "senses": [
+      ["n", "thói quen"]
+    ]
+  },
+  "mind": {
+    "ipa": "/maɪnd/",
+    "senses": [
+      ["n", "tâm trí, trí óc"],
+      ["v", "bận tâm, để ý"]
+    ]
+  },
+  "calm": {
+    "ipa": "/kɑːm/",
+    "senses": [
+      ["adj", "bình tĩnh, êm đềm"],
+      ["v", "làm dịu"]
+    ]
+  },
+  "clarity": {
+    "ipa": "/ˈklær.ə.ti/",
+    "senses": [
+      ["n", "sự rõ ràng, minh bạch"]
+    ]
+  },
+  "craft": {
+    "ipa": "/krɑːft/",
+    "senses": [
+      ["n", "nghề thủ công, tay nghề"],
+      ["v", "chế tác tỉ mỉ"]
+    ]
+  },
+  "design": {
+    "ipa": "/dɪˈzaɪn/",
+    "senses": [
+      ["n", "thiết kế, bản thiết kế"],
+      ["v", "thiết kế"]
+    ]
+  },
+  "pattern": {
+    "ipa": "/ˈpæt.ən/",
+    "senses": [
+      ["n", "mẫu hình, quy luật, mẫu thiết kế"]
+    ]
+  },
+  "principle": {
+    "ipa": "/ˈprɪn.sə.pəl/",
+    "senses": [
+      ["n", "nguyên lý, nguyên tắc"]
+    ]
+  },
+  "method": {
+    "ipa": "/ˈmeθ.əd/",
+    "senses": [
+      ["n", "phương pháp; phương thức (trong lập trình)"]
+    ]
+  },
+  "function": {
+    "ipa": "/ˈfʌŋk.ʃən/",
+    "senses": [
+      ["n", "hàm; chức năng"],
+      ["v", "vận hành, hoạt động"]
+    ]
+  },
+  "logic": {
+    "ipa": "/ˈlɒdʒ.ɪk/",
+    "senses": [
+      ["n", "lô-gic, lập luận chặt chẽ"]
+    ]
+  },
+  "rule": {
+    "ipa": "/ruːl/",
+    "senses": [
+      ["n", "quy tắc, luật lệ"],
+      ["v", "cai trị, phán quyết"]
+    ]
+  },
+  "policy": {
+    "ipa": "/ˈpɒl.ə.si/",
+    "senses": [
+      ["n", "chính sách, quy định"]
+    ]
+  },
+  "trust": {
+    "ipa": "/trʌst/",
+    "senses": [
+      ["n", "sự tin cậy, lòng tin"],
+      ["v", "tin tưởng"]
+    ]
+  },
+  "privacy": {
+    "ipa": "/ˈprɪv.ə.si/",
+    "senses": [
+      ["n", "quyền riêng tư"]
+    ]
+  },
+  "security": {
+    "ipa": "/sɪˈkjʊə.rə.ti/",
+    "senses": [
+      ["n", "bảo mật, an ninh"]
+    ]
+  },
+  "safety": {
+    "ipa": "/ˈseɪf.ti/",
+    "senses": [
+      ["n", "sự an toàn"]
+    ]
+  },
+  "risk": {
+    "ipa": "/rɪsk/",
+    "senses": [
+      ["n", "rủi ro"],
+      ["v", "mạo hiểm"]
+    ]
+  },
+  "value-added": {
+    "ipa": "/ˈvæl.juːˌæd.ɪd/",
+    "senses": [
+      ["adj", "gia tăng giá trị"]
+    ]
+  },
+  "tradeoff": {
+    "ipa": "/ˈtreɪd.ɒf/",
+    "senses": [
+      ["n", "sự đánh đổi giữa các yếu tố"]
+    ]
+  },
+  "cost": {
+    "ipa": "/kɒst/",
+    "senses": [
+      ["n", "chi phí"],
+      ["v", "tiêu tốn"]
+    ]
+  },
+  "benefit": {
+    "ipa": "/ˈben.ɪ.fɪt/",
+    "senses": [
+      ["n", "lợi ích"],
+      ["v", "mang lại lợi ích"]
+    ]
+  },
+  "growth": {
+    "ipa": "/ɡrəʊθ/",
+    "senses": [
+      ["n", "sự tăng trưởng, phát triển"]
+    ]
+  },
+  "trend": {
+    "ipa": "/trend/",
+    "senses": [
+      ["n", "xu hướng"],
+      ["v", "trở thành xu hướng"]
+    ]
+  },
+  "signal-to-noise": {
+    "ipa": "/ˈsɪɡ.nəl.təˌnɔɪz/",
+    "senses": [
+      ["n", "tỷ lệ tín hiệu trên nhiễu"]
+    ]
+  },
+  "noise": {
+    "ipa": "/nɔɪz/",
+    "senses": [
+      ["n", "tiếng ồn, dữ liệu nhiễu"]
+    ]
+  },
+  "deep": {
+    "ipa": "/diːp/",
+    "senses": [
+      ["adj", "sâu sắc, sâu"]
+    ]
+  },
+  "simple": {
+    "ipa": "/ˈsɪm.pəl/",
+    "senses": [
+      ["adj", "đơn giản, dễ hiểu"]
+    ]
+  },
+  "complex": {
+    "ipa": "/ˈkɒm.pleks/",
+    "senses": [
+      ["adj", "phức tạp"],
+      ["n", "tổ hợp, khu phức hợp"]
+    ]
+  },
+  "clean": {
+    "ipa": "/kliːn/",
+    "senses": [
+      ["adj", "sạch sẽ, gọn gàng"],
+      ["v", "làm sạch"]
+    ]
+  },
+  "pure": {
+    "ipa": "/pjʊər/",
+    "senses": [
+      ["adj", "thuần túy, tinh khiết"]
+    ]
+  },
+  "native": {
+    "ipa": "/ˈneɪ.tɪv/",
+    "senses": [
+      ["adj", "bản địa, gốc (hệ điều hành)"]
+    ]
+  },
+  "local": {
+    "ipa": "/ˈləʊ.kəl/",
+    "senses": [
+      ["adj", "cục bộ, địa phương"]
+    ]
+  },
+  "remote": {
+    "ipa": "/rɪˈməʊt/",
+    "senses": [
+      ["adj", "từ xa, hẻo lánh"]
+    ]
+  },
+  "global": {
+    "ipa": "/ˈɡləʊ.bəl/",
+    "senses": [
+      ["adj", "toàn cục, toàn cầu"]
+    ]
+  },
+  "static": {
+    "ipa": "/ˈstæt.ɪk/",
+    "senses": [
+      ["adj", "tĩnh, không đổi"]
+    ]
+  },
+  "dynamic": {
+    "ipa": "/daɪˈnæm.ɪk/",
+    "senses": [
+      ["adj", "động, linh hoạt, năng động"]
+    ]
+  },
+  "async": {
+    "ipa": "/ˈeɪ.sɪŋk/",
+    "senses": [
+      ["adj", "bất đồng bộ"]
+    ]
+  },
+  "lazy": {
+    "ipa": "/ˈleɪ.zi/",
+    "senses": [
+      ["adj", "lười biếng; trì hoãn nạp cho đến khi cần"]
+    ]
+  },
+  "strict": {
+    "ipa": "/strɪkt/",
+    "senses": [
+      ["adj", "nghiêm ngặt, chặt chẽ"]
+    ]
+  },
+  "stable": {
+    "ipa": "/ˈsteɪ.bəl/",
+    "senses": [
+      ["adj", "ổn định, vững chắc"]
+    ]
+  },
+  "robust": {
+    "ipa": "/rəʊˈbʌst/",
+    "senses": [
+      ["adj", "mạnh mẽ, bền bỉ, chịu lỗi tốt"]
+    ]
+  },
+  "agile": {
+    "ipa": "/ˈædʒ.aɪl/",
+    "senses": [
+      ["adj", "linh hoạt, nhanh nhẹn"]
+    ]
+  },
+  "lean": {
+    "ipa": "/liːn/",
+    "senses": [
+      ["adj", "tinh gọn"],
+      ["v", "nghiêng, dựa vào"]
+    ]
+  },
+  "smart": {
+    "ipa": "/smɑːt/",
+    "senses": [
+      ["adj", "thông minh, lanh lợi"]
+    ]
+  },
+  "wise": {
+    "ipa": "/waɪz/",
+    "senses": [
+      ["adj", "khôn ngoan, sáng suốt"]
+    ]
+  },
+  "brief": {
+    "ipa": "/briːf/",
+    "senses": [
+      ["adj", "ngắn gọn"],
+      ["n", "bản tóm tắt chỉ dẫn"]
+    ]
+  },
+  "core": {
+    "ipa": "/kɔːr/",
+    "senses": [
+      ["n", "lõi, hạt nhân, phần cốt lõi"],
+      ["adj", "cốt lõi"]
+    ]
+  },
+  "base": {
+    "ipa": "/beɪs/",
+    "senses": [
+      ["n", "nền tảng, cơ sở"],
+      ["v", "dựa trên"]
+    ]
+  },
+  "seed": {
+    "ipa": "/siːd/",
+    "senses": [
+      ["n", "hạt giống; giá trị khởi tạo ngẫu nhiên"]
+    ]
+  },
+  "flow": {
+    "ipa": "/fləʊ/",
+    "senses": [
+      ["n", "luồng, dòng chảy, trạng thái tập trung cao độ"],
+      ["v", "chảy, lưu thông"]
+    ]
+  },
+  "loop": {
+    "ipa": "/luːp/",
+    "senses": [
+      ["n", "vòng lặp"],
+      ["v", "lặp lại"]
+    ]
+  },
+  "cycle": {
+    "ipa": "/ˈsaɪ.kəl/",
+    "senses": [
+      ["n", "chu kỳ, vòng đời"]
+    ]
+  },
+  "phase": {
+    "ipa": "/feɪz/",
+    "senses": [
+      ["n", "giai đoạn, pha"]
+    ]
+  },
+  "stage": {
+    "ipa": "/steɪdʒ/",
+    "senses": [
+      ["n", "giai đoạn; sân khấu"],
+      ["v", "chuẩn bị đưa vào (Git)"]
+    ]
+  },
+  "draft": {
+    "ipa": "/drɑːft/",
+    "senses": [
+      ["n", "bản nháp"],
+      ["v", "soạn thảo"]
+    ]
+  },
+  "edit": {
+    "ipa": "/ˈed.ɪt/",
+    "senses": [
+      ["v", "chỉnh sửa, biên tập"]
+    ]
+  },
+  "publish": {
+    "ipa": "/ˈpʌb.lɪʃ/",
+    "senses": [
+      ["v", "xuất bản, công bố"]
+    ]
+  },
+  "archive": {
+    "ipa": "/ˈɑː.kaɪv/",
+    "senses": [
+      ["n", "kho lưu trữ"],
+      ["v", "lưu trữ lâu dài"]
+    ]
+  },
+  "backup": {
+    "ipa": "/ˈbæk.ʌp/",
+    "senses": [
+      ["n", "bản sao lưu"]
+    ]
+  },
+  "clone": {
+    "ipa": "/kləʊn/",
+    "senses": [
+      ["v", "nhân bản, sao chép kho mã"],
+      ["n", "bản sao"]
+    ]
+  },
+  "fork": {
+    "ipa": "/fɔːk/",
+    "senses": [
+      ["v", "tách nhánh dự án; rẽ nhánh tiến trình"],
+      ["n", "cái nĩa; nhánh tách"]
+    ]
+  },
+  "pull": {
+    "ipa": "/pʊl/",
+    "senses": [
+      ["v", "kéo về, lấy thay đổi từ máy chủ"]
+    ]
+  },
+  "push": {
+    "ipa": "/pʊʃ/",
+    "senses": [
+      ["v", "đẩy lên, thúc đẩy"]
+    ]
+  },
+  "resolve": {
+    "ipa": "/rɪˈzɒlv/",
+    "senses": [
+      ["v", "giải quyết, phân giải (tên miền/xung đột)"]
+    ]
+  },
+  "reject": {
+    "ipa": "/rɪˈdʒekt/",
+    "senses": [
+      ["v", "từ chối, bác bỏ"]
+    ]
+  },
+  "accept": {
+    "ipa": "/əkˈsept/",
+    "senses": [
+      ["v", "chấp nhận"]
+    ]
+  },
+  "allow": {
+    "ipa": "/əˈlaʊ/",
+    "senses": [
+      ["v", "cho phép"]
+    ]
+  },
+  "block": {
+    "ipa": "/blɒk/",
+    "senses": [
+      ["v", "chặn lại"],
+      ["n", "khối dữ liệu, khối nhà"]
+    ]
+  },
+  "grant": {
+    "ipa": "/ɡrɑːnt/",
+    "senses": [
+      ["v", "cấp quyền, ban cho"],
+      ["n", "khoản tài trợ"]
+    ]
+  },
+  "deny": {
+    "ipa": "/dɪˈnaɪ/",
+    "senses": [
+      ["v", "từ chối, phủ nhận"]
+    ]
+  },
+  "retry": {
+    "ipa": "/ˌriːˈtraɪ/",
+    "senses": [
+      ["v", "thử lại"]
+    ]
+  },
+  "skip": {
+    "ipa": "/skɪp/",
+    "senses": [
+      ["v", "bỏ qua"]
+    ]
+  },
+  "pause": {
+    "ipa": "/pɔːz/",
+    "senses": [
+      ["v", "tạm dừng"],
+      ["n", "khoảng ngừng"]
+    ]
+  },
+  "resume": {
+    "ipa": "/rɪˈzjuːm/",
+    "senses": [
+      ["v", "tiếp tục lại"]
+    ]
+  },
+  "cancel": {
+    "ipa": "/ˈkæn.səl/",
+    "senses": [
+      ["v", "hủy bỏ"]
+    ]
+  },
+  "abort": {
+    "ipa": "/əˈbɔːt/",
+    "senses": [
+      ["v", "hủy bỏ đột ngột, ngắt tiến trình"]
+    ]
+  },
+  "exit": {
+    "ipa": "/ˈek.sɪt/",
+    "senses": [
+      ["v", "thoát ra"],
+      ["n", "lối ra"]
+    ]
+  },
+  "launch": {
+    "ipa": "/lɔːntʃ/",
+    "senses": [
+      ["v", "ra mắt, khởi chạy"],
+      ["n", "sự ra mắt"]
+    ]
+  },
+  "ship": {
+    "ipa": "/ʃɪp/",
+    "senses": [
+      ["v", "phát hành sản phẩm, vận chuyển"],
+      ["n", "con tàu"]
+    ]
+  },
+  "scale-up": {
+    "ipa": "/ˈskeɪl.ʌp/",
+    "senses": [
+      ["n", "sự mở rộng quy mô"]
+    ]
+  },
+  "measure": {
+    "ipa": "/ˈmeʒ.ər/",
+    "senses": [
+      ["v", "đo lường"],
+      ["n", "biện pháp, thước đo"]
+    ]
+  },
+  "compare": {
+    "ipa": "/kəmˈpeər/",
+    "senses": [
+      ["v", "so sánh, đối chiếu"]
+    ]
+  },
+  "define": {
+    "ipa": "/dɪˈfaɪn/",
+    "senses": [
+      ["v", "định nghĩa, xác định rõ"]
+    ]
+  },
+  "describe": {
+    "ipa": "/dɪˈskraɪb/",
+    "senses": [
+      ["v", "mô tả, diễn tả"]
+    ]
+  },
+  "explain": {
+    "ipa": "/ɪkˈspleɪn/",
+    "senses": [
+      ["v", "giải thích"]
+    ]
+  },
+  "explore": {
+    "ipa": "/ɪkˈsplɔːr/",
+    "senses": [
+      ["v", "khám phá, tìm hiểu"]
+    ]
+  },
+  "discover": {
+    "ipa": "/dɪˈskʌv.ər/",
+    "senses": [
+      ["v", "phát hiện ra, khám phá"]
+    ]
+  },
+  "adapt": {
+    "ipa": "/əˈdæpt/",
+    "senses": [
+      ["v", "thích nghi, điều chỉnh cho phù hợp"]
+    ]
+  },
+  "adopt": {
+    "ipa": "/əˈdɒpt/",
+    "senses": [
+      ["v", "áp dụng, tiếp nhận"]
+    ]
+  },
+  "align": {
+    "ipa": "/əˈlaɪn/",
+    "senses": [
+      ["v", "căn chỉnh, đồng bộ định hướng"]
+    ]
+  },
+  "anchor": {
+    "ipa": "/ˈæŋ.kər/",
+    "senses": [
+      ["n", "mỏ neo, điểm neo"],
+      ["v", "neo giữ"]
+    ]
+  },
+  "audit": {
+    "ipa": "/ˈɔː.dɪt/",
+    "senses": [
+      ["n", "cuộc kiểm toán, kiểm tra bảo mật"],
+      ["v", "kiểm tra, rà soát"]
+    ]
+  },
+  "boost": {
+    "ipa": "/buːst/",
+    "senses": [
+      ["v", "thúc đẩy, tăng cường"],
+      ["n", "sự thúc đẩy"]
+    ]
+  },
+  "bridge-gap": {
+    "ipa": "/brɪdʒ/",
+    "senses": [
+      ["v", "thu hẹp khoảng cách"]
+    ]
+  },
+  "clarify": {
+    "ipa": "/ˈklær.ɪ.faɪ/",
+    "senses": [
+      ["v", "làm rõ"]
+    ]
+  },
+  "combine": {
+    "ipa": "/kəmˈbaɪn/",
+    "senses": [
+      ["v", "kết hợp"]
+    ]
+  },
+  "compile": {
+    "ipa": "/kəmˈpaɪl/",
+    "senses": [
+      ["v", "biên dịch mã nguồn, tổng hợp"]
+    ]
+  },
+  "compress": {
+    "ipa": "/kəmˈpres/",
+    "senses": [
+      ["v", "nén dữ liệu"]
+    ]
+  },
+  "compute": {
+    "ipa": "/kəmˈpjuːt/",
+    "senses": [
+      ["v", "tính toán"]
+    ]
+  },
+  "confirm": {
+    "ipa": "/kənˈfɜːm/",
+    "senses": [
+      ["v", "xác nhận"]
+    ]
+  },
+  "convert": {
+    "ipa": "/kənˈvɜːt/",
+    "senses": [
+      ["v", "chuyển đổi"]
+    ]
+  },
+  "copy": {
+    "ipa": "/ˈkɒp.i/",
+    "senses": [
+      ["v", "sao chép"],
+      ["n", "bản sao"]
+    ]
+  },
+  "count": {
+    "ipa": "/kaʊnt/",
+    "senses": [
+      ["v", "đếm, tính đến"],
+      ["n", "số lượng"]
+    ]
+  },
+  "cover": {
+    "ipa": "/ˈkʌv.ər/",
+    "senses": [
+      ["v", "bao phủ, che chở"],
+      ["n", "bìa, vỏ bọc"]
+    ]
+  },
+  "curate": {
+    "ipa": "/kjʊəˈreɪt/",
+    "senses": [
+      ["v", "tuyển chọn, biên tập kỹ lưỡng"]
+    ]
+  },
+  "debug": {
+    "ipa": "/ˌdiːˈbʌɡ/",
+    "senses": [
+      ["v", "gỡ lỗi phần mềm"]
+    ]
+  },
+  "decay": {
+    "ipa": "/dɪˈkeɪ/",
+    "senses": [
+      ["n", "sự suy giảm, phân rã"],
+      ["v", "suy giảm dần"]
+    ]
+  },
+  "defer": {
+    "ipa": "/dɪˈfɜːr/",
+    "senses": [
+      ["v", "trì hoãn, hoãn lại"]
+    ]
+  },
+  "derive": {
+    "ipa": "/dɪˈraɪv/",
+    "senses": [
+      ["v", "suy ra, bắt nguồn từ"]
+    ]
+  },
+  "enable": {
+    "ipa": "/ɪˈneɪ.bəl/",
+    "senses": [
+      ["v", "kích hoạt, cho phép"]
+    ]
+  },
+  "encode": {
+    "ipa": "/ɪnˈkəʊd/",
+    "senses": [
+      ["v", "mã hóa"]
+    ]
+  },
+  "encrypt": {
+    "ipa": "/ɪnˈkrɪpt/",
+    "senses": [
+      ["v", "mã hóa bảo mật"]
+    ]
+  },
+  "enforce": {
+    "ipa": "/ɪnˈfɔːs/",
+    "senses": [
+      ["v", "thực thi, áp đặt quy tắc"]
+    ]
+  },
+  "ensure": {
+    "ipa": "/ɪnˈʃʊər/",
+    "senses": [
+      ["v", "đảm bảo"]
+    ]
+  },
+  "evaluate": {
+    "ipa": "/ɪˈvæl.ju.eɪt/",
+    "senses": [
+      ["v", "đánh giá, định giá"]
+    ]
+  },
+  "evolve": {
+    "ipa": "/ɪˈvɒlv/",
+    "senses": [
+      ["v", "tiến hóa, phát triển dần"]
+    ]
+  },
+  "execute": {
+    "ipa": "/ˈek.sɪ.kjuːt/",
+    "senses": [
+      ["v", "thực thi, thi hành"]
+    ]
+  },
+  "expand": {
+    "ipa": "/ɪkˈspænd/",
+    "senses": [
+      ["v", "mở rộng"]
+    ]
+  },
+  "expose": {
+    "ipa": "/ɪkˈspəʊz/",
+    "senses": [
+      ["v", "phơi bày, mở cổng giao tiếp (API)"]
+    ]
+  },
+  "extend": {
+    "ipa": "/ɪkˈstend/",
+    "senses": [
+      ["v", "mở rộng, kéo dài, kế thừa"]
+    ]
+  },
+  "flush": {
+    "ipa": "/flʌʃ/",
+    "senses": [
+      ["v", "xả sạch bộ đệm"]
+    ]
+  },
+  "force": {
+    "ipa": "/fɔːs/",
+    "senses": [
+      ["n", "lực, sức mạnh"],
+      ["v", "ép buộc"]
+    ]
+  },
+  "freeze": {
+    "ipa": "/friːz/",
+    "senses": [
+      ["v", "đóng băng, khóa cố định"]
+    ]
+  },
+  "gather": {
+    "ipa": "/ˈɡæð.ər/",
+    "senses": [
+      ["v", "thu thập, tập hợp"]
+    ]
+  },
+  "generate": {
+    "ipa": "/ˈdʒen.ə.reɪt/",
+    "senses": [
+      ["v", "tạo ra, sinh ra"]
+    ]
+  },
+  "guide": {
+    "ipa": "/ɡaɪd/",
+    "senses": [
+      ["n", "tài liệu hướng dẫn, người dẫn đường"],
+      ["v", "hướng dẫn"]
+    ]
+  },
+  "hash": {
+    "ipa": "/hæʃ/",
+    "senses": [
+      ["n", "hàm băm, chuỗi băm"],
+      ["v", "băm dữ liệu"]
+    ]
+  },
+  "hide": {
+    "ipa": "/haɪd/",
+    "senses": [
+      ["v", "ẩn đi, che giấu"]
+    ]
+  },
+  "highlight": {
+    "ipa": "/ˈhaɪ.laɪt/",
+    "senses": [
+      ["v", "làm nổi bật, tô sáng"],
+      ["n", "điểm nhấn"]
+    ]
+  },
+  "host": {
+    "ipa": "/həʊst/",
+    "senses": [
+      ["n", "máy chủ lưu trữ; người dẫn chương trình"],
+      ["v", "lưu trữ, đăng cai"]
+    ]
+  },
+  "ignore": {
+    "ipa": "/ɪɡˈnɔːr/",
+    "senses": [
+      ["v", "bỏ qua, phớt lờ"]
+    ]
+  },
+  "import": {
+    "ipa": "/ɪmˈpɔːt/",
+    "senses": [
+      ["v", "nhập vào, nhập khẩu"]
+    ]
+  },
+  "improve": {
+    "ipa": "/ɪmˈpruːv/",
+    "senses": [
+      ["v", "cải thiện, nâng cao"]
+    ]
+  },
+  "include": {
+    "ipa": "/ɪnˈkluːd/",
+    "senses": [
+      ["v", "bao gồm"]
+    ]
+  },
+  "infer": {
+    "ipa": "/ɪnˈfɜːr/",
+    "senses": [
+      ["v", "suy luận, suy diễn"]
+    ]
+  },
+  "inspect": {
+    "ipa": "/ɪnˈspekt/",
+    "senses": [
+      ["v", "kiểm tra kỹ, thanh tra"]
+    ]
+  },
+  "install": {
+    "ipa": "/ɪnˈstɔːl/",
+    "senses": [
+      ["v", "cài đặt"]
+    ]
+  },
+  "invoke": {
+    "ipa": "/ɪnˈvəʊk/",
+    "senses": [
+      ["v", "gọi thực thi (hàm/công cụ)"]
+    ]
+  },
+  "isolate": {
+    "ipa": "/ˈaɪ.sə.leɪt/",
+    "senses": [
+      ["v", "cô lập, tách biệt"]
+    ]
+  },
+  "iterate": {
+    "ipa": "/ˈɪt.ə.reɪt/",
+    "senses": [
+      ["v", "lặp lại, cải tiến qua từng vòng"]
+    ]
+  },
+  "lock": {
+    "ipa": "/lɒk/",
+    "senses": [
+      ["v", "khóa lại"],
+      ["n", "ổ khóa, cơ chế khóa đồng bộ"]
+    ]
+  },
+  "lookup": {
+    "ipa": "/ˈlʊk.ʌp/",
+    "senses": [
+      ["n", "sự tra cứu"]
+    ]
+  },
+  "manage": {
+    "ipa": "/ˈmæn.ɪdʒ/",
+    "senses": [
+      ["v", "quản lý, xoay xở"]
+    ]
+  },
+  "mark": {
+    "ipa": "/mɑːk/",
+    "senses": [
+      ["v", "đánh dấu"],
+      ["n", "dấu hiệu, điểm số"]
+    ]
+  },
+  "mask": {
+    "ipa": "/mɑːsk/",
+    "senses": [
+      ["n", "mặt nạ, lớp che dữ liệu"],
+      ["v", "che giấu"]
+    ]
+  },
+  "monitor": {
+    "ipa": "/ˈmɒn.ɪ.tər/",
+    "senses": [
+      ["v", "giám sát, theo dõi"],
+      ["n", "màn hình; bộ giám sát"]
+    ]
+  },
+  "mutate": {
+    "ipa": "/mjuːˈteɪt/",
+    "senses": [
+      ["v", "biến đổi, thay đổi trạng thái trực tiếp"]
+    ]
+  },
+  "normalize": {
+    "ipa": "/ˈnɔː.mə.laɪz/",
+    "senses": [
+      ["v", "chuẩn hóa dữ liệu"]
+    ]
+  },
+  "observe": {
+    "ipa": "/əbˈzɜːv/",
+    "senses": [
+      ["v", "quan sát, theo dõi"]
+    ]
+  },
+  "optimize": {
+    "ipa": "/ˈɒp.tɪ.maɪz/",
+    "senses": [
+      ["v", "tối ưu hóa"]
+    ]
+  },
+  "persist": {
+    "ipa": "/pəˈsɪst/",
+    "senses": [
+      ["v", "lưu trữ bền vững; kiên trì"]
+    ]
+  },
+  "pin": {
+    "ipa": "/pɪn/",
+    "senses": [
+      ["v", "ghim lại, cố định phiên bản"],
+      ["n", "cái ghim"]
+    ]
+  },
+  "poll": {
+    "ipa": "/pəʊl/",
+    "senses": [
+      ["v", "thăm dò định kỳ; lấy ý kiến"],
+      ["n", "cuộc thăm dò"]
+    ]
+  },
+  "profile": {
+    "ipa": "/ˈprəʊ.faɪl/",
+    "senses": [
+      ["n", "hồ sơ, thông số hiệu năng"],
+      ["v", "đo đạc hiệu năng"]
+    ]
+  },
+  "prune": {
+    "ipa": "/pruːn/",
+    "senses": [
+      ["v", "cắt tỉa (nhánh/dữ liệu thừa)"]
+    ]
+  },
+  "publish-subscribe": {
+    "ipa": "/ˈpʌb.lɪʃ.səbˈskraɪb/",
+    "senses": [
+      ["n", "mô hình phát hành - đăng ký nhận tin"]
+    ]
+  },
+  "purge": {
+    "ipa": "/pɜːdʒ/",
+    "senses": [
+      ["v", "dọn sạch hoàn toàn"]
+    ]
+  },
+  "reduce": {
+    "ipa": "/rɪˈdʒuːs/",
+    "senses": [
+      ["v", "giảm bớt, gộp dữ liệu"]
+    ]
+  },
+  "refactor": {
+    "ipa": "/ˌriːˈfæk.tər/",
+    "senses": [
+      ["v", "tái cấu trúc mã nguồn"]
+    ]
+  },
+  "refresh": {
+    "ipa": "/rɪˈfreʃ/",
+    "senses": [
+      ["v", "làm mới"]
+    ]
+  },
+  "register": {
+    "ipa": "/ˈredʒ.ɪ.stər/",
+    "senses": [
+      ["v", "đăng ký"],
+      ["n", "thanh ghi; sổ đăng ký"]
+    ]
+  },
+  "reload": {
+    "ipa": "/ˌriːˈləʊd/",
+    "senses": [
+      ["v", "tải lại"]
+    ]
+  },
+  "remove": {
+    "ipa": "/rɪˈmuːv/",
+    "senses": [
+      ["v", "loại bỏ, gỡ bỏ"]
+    ]
+  },
+  "replace": {
+    "ipa": "/rɪˈpleɪs/",
+    "senses": [
+      ["v", "thay thế"]
+    ]
+  },
+  "report": {
+    "ipa": "/rɪˈpɔːt/",
+    "senses": [
+      ["n", "báo cáo"],
+      ["v", "báo cáo, thông báo"]
+    ]
+  },
+  "reset": {
+    "ipa": "/ˌriːˈset/",
+    "senses": [
+      ["v", "đặt lại trạng thái ban đầu"]
+    ]
+  },
+  "retry-logic": {
+    "ipa": "/ˈriː.traɪ/",
+    "senses": [
+      ["n", "cơ chế thử lại khi lỗi"]
+    ]
+  },
+  "scan": {
+    "ipa": "/skæn/",
+    "senses": [
+      ["v", "quét, rà soát"],
+      ["n", "lượt quét"]
+    ]
+  },
+  "schedule": {
+    "ipa": "/ˈʃedʒ.uːl/",
+    "senses": [
+      ["n", "lịch trình"],
+      ["v", "lên lịch"]
+    ]
+  },
+  "select": {
+    "ipa": "/sɪˈlekt/",
+    "senses": [
+      ["v", "lựa chọn, truy vấn chọn lọc"]
+    ]
+  },
+  "sort": {
+    "ipa": "/sɔːt/",
+    "senses": [
+      ["v", "sắp xếp"],
+      ["n", "loại, kiểu"]
+    ]
+  },
+  "store": {
+    "ipa": "/stɔːr/",
+    "senses": [
+      ["v", "lưu trữ"],
+      ["n", "kho lưu trữ; cửa hàng"]
+    ]
+  },
+  "submit": {
+    "ipa": "/səbˈmɪt/",
+    "senses": [
+      ["v", "gửi đi, nộp"]
+    ]
+  },
+  "switch": {
+    "ipa": "/swɪtʃ/",
+    "senses": [
+      ["v", "chuyển đổi"],
+      ["n", "công tắc; bộ chuyển mạch"]
+    ]
+  },
+  "tag": {
+    "ipa": "/tæɡ/",
+    "senses": [
+      ["n", "thẻ gắn nhãn"],
+      ["v", "gắn thẻ"]
+    ]
+  },
+  "track": {
+    "ipa": "/træk/",
+    "senses": [
+      ["v", "theo dõi, bám sát"],
+      ["n", "đường ray, dấu vết"]
+    ]
+  },
+  "transform": {
+    "ipa": "/trænsˈfɔːm/",
+    "senses": [
+      ["v", "biến đổi, chuyển hóa"]
+    ]
+  },
+  "trim": {
+    "ipa": "/trɪm/",
+    "senses": [
+      ["v", "cắt tỉa, xóa khoảng trắng thừa"]
+    ]
+  },
+  "upload": {
+    "ipa": "/ʌpˈləʊd/",
+    "senses": [
+      ["v", "tải lên"]
+    ]
+  },
+  "download": {
+    "ipa": "/ˈdaʊn.ləʊd/",
+    "senses": [
+      ["v", "tải xuống"]
+    ]
+  },
+  "wrap": {
+    "ipa": "/ræp/",
+    "senses": [
+      ["v", "bọc lại, gói gọn"]
+    ]
+  }
+}

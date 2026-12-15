@@ -1,4 +1,5 @@
 import { localDateKey } from './lib/daily.js';
+import { createDictionaryService, isSingleEnglishWord } from './lib/dictionary.js';
 import { releasePolicy } from './lib/release-policy.js';
 import { initializeInstallation, readPreferences } from './lib/storage.js';
 import { createTranslatorService } from './lib/translator.js';
@@ -8,6 +9,15 @@ export const CONTEXT_MENU_ID = 'freshmind-translate-selection';
 export const DYNAMIC_SCRIPT_ID = 'freshmind-translate';
 
 const defaultTranslator = createTranslatorService();
+const defaultDictionary = createDictionaryService();
+let cachedSettings = null;
+
+/**
+ * Clears the in-memory settings cache so the next request reloads from storage.
+ */
+export function resetSettingsCache() {
+  cachedSettings = null;
+}
 
 /**
  * Checks whether a tab URL can safely receive injected content scripts.
@@ -89,10 +99,56 @@ export async function handleTranslateMessage(message, deps = {}) {
 
   const readSettingsFn = deps.readSettings
     ?? (async () => {
+      if (cachedSettings !== null) return cachedSettings;
       const uiLang = globalThis.chrome?.i18n?.getUILanguage?.() || 'en';
       const prefs = await readPreferences(uiLang, releasePolicy.rotationScope);
-      return prefs.settings;
+      cachedSettings = prefs.settings;
+      return cachedSettings;
     });
+
+  if (type === 'TRANSLATE_PREWARM') {
+    try {
+      const settings = await readSettingsFn();
+      const cfg = settings?.translate ?? {};
+      if (cfg.enabled === false || (cfg.provider ?? 'chrome-builtin') !== 'chrome-builtin') {
+        return { ok: false, skipped: true };
+      }
+
+      const translator = deps.translator ?? defaultTranslator;
+      const targetLang = message.targetLang ?? cfg.targetLang ?? 'vi';
+      const sourceLang = message.sourceLang ?? 'auto';
+      const mainText = typeof message.text === 'string' ? message.text.trim() : '';
+
+      if (mainText) {
+        const tasks = [
+          translator.translate({
+            text: message.text,
+            sourceLang,
+            targetLang,
+            provider: 'chrome-builtin'
+          })
+        ];
+        const contextText = typeof message.contextSentence === 'string' ? message.contextSentence.trim() : '';
+        if (contextText && contextText !== mainText) {
+          tasks.push(
+            translator.translate({
+              text: message.contextSentence,
+              sourceLang,
+              targetLang,
+              provider: 'chrome-builtin'
+            })
+          );
+        }
+        await Promise.allSettled(tasks);
+        return { ok: true };
+      }
+
+      await translator.prewarm?.({ targetLang });
+      return { ok: true };
+    } catch {
+      return { ok: false, skipped: true };
+    }
+  }
 
   if (type === 'TRANSLATE_REQUEST') {
     try {
@@ -103,14 +159,92 @@ export async function handleTranslateMessage(message, deps = {}) {
       }
 
       const translator = deps.translator ?? defaultTranslator;
-      const result = await translator.translate({
+      const sourceLang = message.sourceLang ?? 'auto';
+      const targetLang = message.targetLang ?? cfg.targetLang ?? 'vi';
+      const provider = cfg.provider ?? 'chrome-builtin';
+      const endpoint = cfg.customEndpoint ?? '';
+      const contextSentence = typeof message.contextSentence === 'string' ? message.contextSentence.trim() : '';
+      const trimmedText = typeof message.text === 'string' ? message.text.trim() : '';
+
+      // Tier-1: instant offline EN->VI dictionary lookup for single English words
+      if (targetLang === 'vi' && isSingleEnglishWord(trimmedText)) {
+        const dict = deps.dictionary ?? defaultDictionary;
+        const hit = await dict.lookup(trimmedText).catch(() => null);
+        if (hit) {
+          let contextTranslation = '';
+          if (contextSentence && contextSentence !== trimmedText) {
+            try {
+              const ctxRes = await translator.translate({
+                text: contextSentence,
+                sourceLang,
+                targetLang,
+                provider,
+                endpoint
+              });
+              contextTranslation = String(ctxRes?.translatedText ?? '');
+            } catch {
+              // Dictionary lookup must never fail when translator is unavailable
+              contextTranslation = '';
+            }
+          }
+
+          return {
+            ok: true,
+            result: {
+              translatedText: hit.primaryTranslation,
+              detectedSourceLang: 'en',
+              cached: true,
+              source: 'dictionary',
+              lemma: hit.lemma,
+              ipa: hit.ipa,
+              senses: hit.senses,
+              contextTranslation
+            }
+          };
+        }
+      }
+
+      // Tier-2: fallback to Chrome Translator API / custom HTTP provider
+      const mainPromise = translator.translate({
         text: message.text,
-        sourceLang: message.sourceLang ?? 'auto',
-        targetLang: message.targetLang ?? cfg.targetLang ?? 'vi',
-        provider: cfg.provider ?? 'chrome-builtin',
-        endpoint: cfg.customEndpoint ?? ''
+        sourceLang,
+        targetLang,
+        provider,
+        endpoint
       });
-      return { ok: true, result };
+
+      const hasDistinctContext = Boolean(contextSentence && contextSentence !== trimmedText);
+
+      if (!hasDistinctContext) {
+        const result = await mainPromise;
+        return { ok: true, result: { ...result, source: 'translator', contextTranslation: '' } };
+      }
+
+      const contextPromise = translator.translate({
+        text: message.contextSentence,
+        sourceLang,
+        targetLang,
+        provider,
+        endpoint
+      });
+
+      const [mainSettled, contextSettled] = await Promise.allSettled([mainPromise, contextPromise]);
+      if (mainSettled.status === 'rejected') {
+        throw mainSettled.reason;
+      }
+
+      const contextTranslation = contextSettled.status === 'fulfilled'
+        ? String(contextSettled.value?.translatedText ?? '')
+        : '';
+
+      return {
+        ok: true,
+        result: {
+          ...mainSettled.value,
+          source: 'translator',
+          contextTranslation
+        }
+      };
     } catch (error) {
       return { ok: false, errorCode: error?.code || 'TRANSLATE_ERROR' };
     }
@@ -158,8 +292,14 @@ if (globalThis.chrome?.runtime?.onInstalled) {
     void handleCommand(command, tab);
   });
 
+  chrome.storage?.onChanged?.addListener((changes, areaName) => {
+    if (areaName === 'local' && changes?.settings) {
+      cachedSettings = null;
+    }
+  });
+
   chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
-    if (!message || !['TRANSLATE_PING', 'TRANSLATE_REQUEST', 'VOCAB_SAVE', 'VOCAB_CHECK'].includes(message.type)) {
+    if (!message || !['TRANSLATE_PING', 'TRANSLATE_PREWARM', 'TRANSLATE_REQUEST', 'VOCAB_SAVE', 'VOCAB_CHECK'].includes(message.type)) {
       return false;
     }
     void handleTranslateMessage(message).then(sendResponse);

@@ -1,5 +1,5 @@
 import { render } from 'preact';
-import { useCallback, useEffect, useState } from 'preact/hooks';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import {
   clampPopoverPosition,
   extractContextSentence,
@@ -65,17 +65,42 @@ function TranslateOverlay() {
   const [trigger, setTrigger] = useState(null);
   const [popover, setPopover] = useState(null);
   const [copied, setCopied] = useState(false);
+  const prewarmTimerRef = useRef(null);
+  const popoverRef = useRef(null);
+
+  useLayoutEffect(() => {
+    const el = popoverRef.current;
+    if (!el || !popover) return;
+    const rect = el.getBoundingClientRect();
+    const clamped = clampPopoverPosition(
+      popover.anchorRect || { left: popover.pos.x, top: popover.pos.y, bottom: popover.pos.y },
+      { width: rect.width, height: rect.height },
+      { width: window.innerWidth, height: window.innerHeight }
+    );
+    if (clamped.x !== popover.pos.x || clamped.y !== popover.pos.y) {
+      setPopover(prev => (prev ? { ...prev, pos: clamped } : null));
+    }
+  }, [popover]);
+
+  const clearPrewarmTimer = useCallback(() => {
+    if (prewarmTimerRef.current) {
+      clearTimeout(prewarmTimerRef.current);
+      prewarmTimerRef.current = null;
+    }
+  }, []);
 
   const closeAll = useCallback(() => {
+    clearPrewarmTimer();
     setTrigger(null);
     setPopover(null);
     setCopied(false);
-  }, []);
+  }, [clearPrewarmTimer]);
 
   const openAndTranslate = useCallback(async ({ text, rect, contextSentence = '' }) => {
     const cleanText = typeof text === 'string' ? text.trim() : '';
     if (!cleanText) return;
 
+    clearPrewarmTimer();
     setTrigger(null);
     setCopied(false);
 
@@ -89,9 +114,15 @@ function TranslateOverlay() {
       setPopover({
         text: cleanText,
         contextSentence,
+        contextTranslation: '',
+        anchorRect: rect || { left: 24, top: 24, bottom: 48 },
         pos,
         loading: false,
         translation: '',
+        ipa: '',
+        senses: [],
+        selectedPos: '',
+        editableMeaning: '',
         error: msg('translateTooLong', 'Selection exceeds 1,000 characters.'),
         saved: false
       });
@@ -101,9 +132,15 @@ function TranslateOverlay() {
     setPopover({
       text: cleanText,
       contextSentence,
+      contextTranslation: '',
+      anchorRect: rect || { left: 24, top: 24, bottom: 48 },
       pos,
       loading: true,
       translation: '',
+      ipa: '',
+      senses: [],
+      selectedPos: '',
+      editableMeaning: '',
       error: '',
       saved: false
     });
@@ -111,7 +148,8 @@ function TranslateOverlay() {
     try {
       const response = await chrome.runtime.sendMessage({
         type: 'TRANSLATE_REQUEST',
-        text: cleanText
+        text: cleanText,
+        contextSentence
       });
 
       if (!response?.ok) {
@@ -136,10 +174,18 @@ function TranslateOverlay() {
         }
       }
 
+      const senses = Array.isArray(response.result?.senses) ? response.result.senses : [];
+      const translatedText = response.result?.translatedText || '';
+
       setPopover(prev => (prev ? {
         ...prev,
         loading: false,
-        translation: response.result?.translatedText || '',
+        translation: translatedText,
+        ipa: response.result?.ipa || '',
+        senses,
+        selectedPos: senses[0] ? senses[0][0] : '',
+        editableMeaning: translatedText,
+        contextTranslation: response.result?.contextTranslation || '',
         detectedSourceLang: response.result?.detectedSourceLang || 'en',
         saved: alreadySaved
       } : null));
@@ -150,7 +196,7 @@ function TranslateOverlay() {
         error: msg('translateError', 'Could not translate this selection.')
       } : null));
     }
-  }, []);
+  }, [clearPrewarmTimer]);
 
   useEffect(() => {
     const handleMessage = message => {
@@ -225,11 +271,12 @@ function TranslateOverlay() {
     window.addEventListener('pointerdown', handlePointerDown);
     window.addEventListener('mouseup', handleMouseUp);
     return () => {
+      clearPrewarmTimer();
       window.removeEventListener('keydown', handleKeyDown);
       window.removeEventListener('pointerdown', handlePointerDown);
       window.removeEventListener('mouseup', handleMouseUp);
     };
-  }, [closeAll, openAndTranslate]);
+  }, [clearPrewarmTimer, closeAll, openAndTranslate]);
 
   async function handleCopy() {
     if (!popover?.translation) return;
@@ -248,7 +295,9 @@ function TranslateOverlay() {
         type: 'VOCAB_SAVE',
         entry: {
           word: popover.text,
-          translation: popover.translation,
+          translation: (popover.editableMeaning || popover.translation).trim(),
+          ipa: popover.ipa || '',
+          pos: popover.selectedPos || '',
           contextSentence: popover.contextSentence || '',
           sourceTitle: document.title || '',
           sourceUrl: window.location.href || '',
@@ -270,6 +319,22 @@ function TranslateOverlay() {
           type="button"
           class="fm-trigger"
           style={{ left: `${trigger.pos.x}px`, top: `${trigger.pos.y}px` }}
+          onMouseEnter={() => {
+            clearPrewarmTimer();
+            prewarmTimerRef.current = setTimeout(() => {
+              prewarmTimerRef.current = null;
+              try {
+                void chrome.runtime.sendMessage({
+                  type: 'TRANSLATE_PREWARM',
+                  text: trigger.text,
+                  contextSentence: trigger.contextSentence
+                })?.catch?.(() => {});
+              } catch {
+                // Ignore prewarm errors when context is invalidated.
+              }
+            }, 120);
+          }}
+          onMouseLeave={clearPrewarmTimer}
           onClick={() => void openAndTranslate(trigger)}
         >
           {msg('translateTitle', 'Translate')}
@@ -278,6 +343,7 @@ function TranslateOverlay() {
 
       {popover && (
         <section
+          ref={popoverRef}
           class="fm-popover"
           role="dialog"
           aria-label={msg('translateTitle', 'FreshMind Translate')}
@@ -297,6 +363,7 @@ function TranslateOverlay() {
 
           <div class="fm-source-row">
             <p class="fm-source">{popover.text}</p>
+            {popover.ipa && <span class="fm-ipa">{popover.ipa}</span>}
           </div>
 
           {popover.loading && (
@@ -311,8 +378,52 @@ function TranslateOverlay() {
             <p class="fm-translation">{popover.translation}</p>
           )}
 
+          {popover.senses?.length > 0 && (
+            <div class="fm-senses" role="group" aria-label={msg('translateDictBadge', 'Dictionary')}>
+              {popover.senses.map(([pos, meaning], idx) => {
+                const isActive = popover.selectedPos === pos && popover.editableMeaning === meaning;
+                return (
+                  <button
+                    key={`${pos}-${idx}`}
+                    type="button"
+                    class={`fm-sense-btn${isActive ? ' is-active' : ''}`}
+                    aria-pressed={isActive}
+                    onClick={() => setPopover(prev => (prev ? {
+                      ...prev,
+                      editableMeaning: meaning,
+                      selectedPos: pos
+                    } : null))}
+                  >
+                    ({pos}) {meaning}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+
+          {popover.translation && isVocabularyCandidate(popover.text) && (
+            <input
+              type="text"
+              class="fm-edit-meaning"
+              aria-label={msg('translateEditMeaning', 'Meaning to save')}
+              value={popover.editableMeaning}
+              onInput={event => {
+                const value = event.currentTarget.value;
+                setPopover(prev => (prev ? { ...prev, editableMeaning: value } : null));
+              }}
+            />
+          )}
+
           {popover.contextSentence && (
-            <p class="fm-context">“{popover.contextSentence}”</p>
+            <div class="fm-context-box">
+              <p class="fm-context">“{popover.contextSentence}”</p>
+              {popover.contextTranslation && (
+                <p class="fm-context-translation">
+                  <span class="fm-context-label">{msg('translateContextLabel', 'In context')}:</span>{' '}
+                  {popover.contextTranslation}
+                </p>
+              )}
+            </div>
           )}
 
           <div class="fm-actions">

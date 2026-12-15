@@ -64,6 +64,8 @@ export function createVocabEntry(input, todayKey, nowIso = new Date().toISOStrin
     sourceUrl: sanitizeHttpUrl(input?.sourceUrl),
     sourceLang: typeof input?.sourceLang === 'string' && input.sourceLang ? input.sourceLang : 'en',
     targetLang: typeof input?.targetLang === 'string' && input.targetLang ? input.targetLang : 'vi',
+    ipa: typeof input?.ipa === 'string' ? input.ipa.trim().slice(0, 80) : '',
+    pos: typeof input?.pos === 'string' ? input.pos.trim().slice(0, 20) : '',
     box: 1,
     nextReviewDate: todayKey,
     createdAt: nowIso,
@@ -89,7 +91,9 @@ export function upsertVocabList(list, input, todayKey, nowIso = new Date().toISO
       sourceTitle: fresh.sourceTitle || existing.sourceTitle || '',
       sourceUrl: fresh.sourceUrl || existing.sourceUrl || '',
       sourceLang: fresh.sourceLang,
-      targetLang: fresh.targetLang
+      targetLang: fresh.targetLang,
+      ipa: fresh.ipa || existing.ipa || '',
+      pos: fresh.pos || existing.pos || ''
     };
     const nextList = [updated, ...current.filter((_, idx) => idx !== index)].slice(0, MAX_VOCAB_ITEMS);
     return { list: nextList, entry: updated, isNew: false };

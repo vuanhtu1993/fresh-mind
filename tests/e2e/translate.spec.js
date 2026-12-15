@@ -22,7 +22,7 @@ test('Quick Web Translate: Shadow DOM popover, clamping, Escape, textarea guard,
               </style>
             </head>
             <body>
-              <p class="edge">Learning English requires stillness and daily curiosity.</p>
+              <p class="edge">Learning English requires stillness and daily curiosity. Read each sentence carefully.</p>
               <textarea id="editor">Editable text</textarea>
             </body>
           </html>`
@@ -43,6 +43,7 @@ test('Quick Web Translate: Shadow DOM popover, clamping, Escape, textarea guard,
   // Stub chrome.runtime.sendMessage and chrome.storage.local in the page context before injecting the Shadow DOM bundle.
   await page.evaluate(() => {
     window.__savedVocabCalls = [];
+    window.__prewarmCalls = [];
     window.chrome = window.chrome || {};
     window.chrome.i18n = { getMessage: key => key };
     window.chrome.storage = {
@@ -57,8 +58,40 @@ test('Quick Web Translate: Shadow DOM popover, clamping, Escape, textarea guard,
         removeListener() {}
       },
       async sendMessage(msg) {
+        if (msg.type === 'TRANSLATE_PREWARM') {
+          window.__prewarmCalls.push({ text: msg.text, contextSentence: msg.contextSentence });
+          return { ok: true };
+        }
         if (msg.type === 'TRANSLATE_REQUEST') {
-          return { ok: true, result: { translatedText: 'Sự tĩnh tại', detectedSourceLang: 'en', cached: false } };
+          if (msg.text === 'sentence') {
+            return {
+              ok: true,
+              result: {
+                translatedText: 'câu (ngữ pháp); bản án',
+                ipa: '/ˈsen.təns/',
+                senses: [
+                  ['n', 'câu (ngữ pháp); bản án'],
+                  ['v', 'kết án, tuyên án']
+                ],
+                contextTranslation: msg.contextSentence
+                  ? 'Hãy đọc từng câu thật cẩn thận.'
+                  : '',
+                detectedSourceLang: 'en',
+                cached: false
+              }
+            };
+          }
+          return {
+            ok: true,
+            result: {
+              translatedText: 'Sự tĩnh tại',
+              contextTranslation: msg.contextSentence
+                ? 'Học tiếng Anh đòi hỏi sự tĩnh tại và tò mò mỗi ngày.'
+                : '',
+              detectedSourceLang: 'en',
+              cached: false
+            }
+          };
         }
         if (msg.type === 'VOCAB_CHECK') {
           return { ok: true, saved: false };
@@ -108,10 +141,12 @@ test('Quick Web Translate: Shadow DOM popover, clamping, Escape, textarea guard,
   const popoverMetrics = await page.evaluate(() => {
     const root = document.getElementById('freshmind-translate-root');
     const popover = root.shadowRoot.querySelector('.fm-popover');
+    const contextTranslationEl = root.shadowRoot.querySelector('.fm-context-translation');
     const rect = popover.getBoundingClientRect();
     return {
       hasShadowRoot: Boolean(root.shadowRoot),
       text: popover.textContent,
+      contextTranslationText: contextTranslationEl?.textContent || '',
       right: rect.right,
       bottom: rect.bottom,
       vw: window.innerWidth,
@@ -122,6 +157,7 @@ test('Quick Web Translate: Shadow DOM popover, clamping, Escape, textarea guard,
   expect(popoverMetrics.hasShadowRoot).toBe(true);
   expect(popoverMetrics.text).toContain('Sự tĩnh tại');
   expect(popoverMetrics.text).toContain('Learning English requires stillness and daily curiosity.');
+  expect(popoverMetrics.contextTranslationText).toContain('Học tiếng Anh đòi hỏi sự tĩnh tại và tò mò mỗi ngày.');
   expect(popoverMetrics.right).toBeLessThanOrEqual(popoverMetrics.vw);
   expect(popoverMetrics.bottom).toBeLessThanOrEqual(popoverMetrics.vh);
 
@@ -132,10 +168,63 @@ test('Quick Web Translate: Shadow DOM popover, clamping, Escape, textarea guard,
   ));
   expect(openPopoversAfterEsc).toBe(0);
 
+  // Selecting text in selection-icon mode and hovering .fm-trigger triggers TRANSLATE_PREWARM after ~120ms.
+  await page.evaluate(() => {
+    const p = document.querySelector('.edge');
+    const range = document.createRange();
+    const textNode = p.firstChild;
+    const idx = textNode.textContent.indexOf('stillness');
+    range.setStart(textNode, idx);
+    range.setEnd(textNode, idx + 'stillness'.length);
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    p.dispatchEvent(new MouseEvent('mouseup', { bubbles: true }));
+  });
+
+  const triggerBtn = page.locator('.fm-trigger');
+  await expect(triggerBtn).toBeVisible();
+  await triggerBtn.hover();
+  await expect.poll(() => page.evaluate(() => window.__prewarmCalls.length)).toBeGreaterThan(0);
+
   // Verify zero auto-persistence: translating alone never wrote the word to chrome.storage.local.
   const storageSnapshot = await newtab.evaluate(() => chrome.storage.local.get(null));
   expect(JSON.stringify(storageSnapshot)).not.toContain('Sự tĩnh tại');
   expect(JSON.stringify(storageSnapshot)).not.toContain('stillness');
+
+  // Open popover for a multi-sense dictionary word ('sentence'), pick a sense, edit meaning, and save.
+  await page.evaluate(() => {
+    const p = document.querySelector('.edge');
+    const range = document.createRange();
+    const textNode = p.firstChild;
+    const idx = textNode.textContent.indexOf('sentence');
+    range.setStart(textNode, idx);
+    range.setEnd(textNode, idx + 'sentence'.length);
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    window.__dispatchTranslateMessage({ type: 'OPEN_TRANSLATE_POPOVER', text: 'sentence' });
+  });
+
+  await expect(page.locator('.fm-ipa')).toHaveText('/ˈsen.təns/');
+  const senseButtons = page.locator('.fm-sense-btn');
+  await expect(senseButtons).toHaveCount(2);
+  await senseButtons.nth(0).click();
+  await expect(senseButtons.nth(0)).toHaveClass(/is-active/);
+
+  const meaningInput = page.locator('.fm-edit-meaning');
+  await expect(meaningInput).toHaveValue('câu (ngữ pháp); bản án');
+  await meaningInput.fill('câu (ngữ pháp)');
+
+  await page.locator('.fm-btn-primary').click();
+  await expect.poll(() => page.evaluate(() => window.__savedVocabCalls.length)).toBe(1);
+  const savedCalls = await page.evaluate(() => window.__savedVocabCalls);
+  expect(savedCalls[0]).toMatchObject({
+    word: 'sentence',
+    translation: 'câu (ngữ pháp)',
+    ipa: '/ˈsen.təns/',
+    pos: 'n'
+  });
 });
 
 test('Vocabulary Learning Loop: save word, review on New Tab with Leitner, and manage in Vocab Dialog (WCAG AA)', async ({
@@ -153,6 +242,8 @@ test('Vocabulary Learning Loop: save word, review on New Tab with Leitner, and m
         id: 'serendipity',
         word: 'serendipity',
         translation: 'Sự tình cờ may mắn',
+        ipa: '/ˌser.ənˈdɪp.ə.ti/',
+        pos: 'n',
         contextSentence: 'Finding that article was pure serendipity.',
         sourceTitle: 'Native Blog',
         sourceUrl: 'https://example.com/blog',
@@ -170,7 +261,14 @@ test('Vocabulary Learning Loop: save word, review on New Tab with Leitner, and m
   const card = reviewTab.locator('#vocab-review-card');
   await expect(card).toBeVisible();
   await expect(reviewTab.locator('#vocab-current-word')).toHaveText('serendipity');
+  await expect(card.locator('.vocab-ipa')).toHaveText('/ˌser.ənˈdɪp.ə.ti/');
+  await expect(card.locator('.vocab-pos')).toHaveText('n');
   await expect(reviewTab.locator('#vocab-due-badge')).toContainText('1');
+
+  const cardScan = await new AxeBuilder({ page: reviewTab })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+    .analyze();
+  expect(cardScan.violations).toEqual([]);
 
   await reviewTab.locator('#vocab-reveal-btn').click();
   await expect(reviewTab.locator('#vocab-current-meaning')).toHaveText('Sự tình cờ may mắn');

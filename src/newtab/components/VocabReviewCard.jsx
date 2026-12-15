@@ -57,7 +57,11 @@ export function VocabReviewCard({ vocab, todayKey, onReview, onOpenManager, t })
       {current ? (
         <div class="vocab-card-body">
           <div class="vocab-word-row">
-            <strong id="vocab-current-word" class="vocab-word">{current.word}</strong>
+            <div class="vocab-word-main">
+              <strong id="vocab-current-word" class="vocab-word">{current.word}</strong>
+              {current.ipa && <span class="vocab-ipa">{current.ipa}</span>}
+              {current.pos && <span class="vocab-pos">{current.pos}</span>}
+            </div>
             <div class="vocab-word-meta">
               <span class="vocab-box-pill">{t('vocabBoxLabel')} {current.box || 1}/5</span>
               <button

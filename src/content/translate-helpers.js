@@ -38,7 +38,8 @@ export function clampPopoverPosition(rect, box, viewport, margin = 12) {
 }
 
 /**
- * Extracts the enclosing sentence containing selectedText from a surrounding text block.
+ * Extracts the enclosing clause or sentence containing selectedText from a surrounding text block.
+ * Splits at sentence terminators (. ! ?) and clause punctuation (, ;) when followed by whitespace.
  */
 export function extractContextSentence(blockText, selectedText, maxLength = 320) {
   if (typeof blockText !== 'string' || typeof selectedText !== 'string') return '';
@@ -49,9 +50,13 @@ export function extractContextSentence(blockText, selectedText, maxLength = 320)
   const idx = haystack.toLowerCase().indexOf(needle.toLowerCase());
   if (idx === -1) return '';
 
+  const isBoundary = i => (
+    /[.!?,;]/.test(haystack[i]) && (i + 1 >= haystack.length || /\s/.test(haystack[i + 1]))
+  );
+
   let start = 0;
   for (let i = idx - 1; i >= 0; i--) {
-    if (/[.!?]/.test(haystack[i]) && (i + 1 >= haystack.length || /\s/.test(haystack[i + 1]))) {
+    if (isBoundary(i)) {
       start = i + 1;
       break;
     }
@@ -59,8 +64,8 @@ export function extractContextSentence(blockText, selectedText, maxLength = 320)
 
   let end = haystack.length;
   for (let i = idx + needle.length; i < haystack.length; i++) {
-    if (/[.!?]/.test(haystack[i])) {
-      end = i + 1;
+    if (isBoundary(i)) {
+      end = /[,;]/.test(haystack[i]) ? i : i + 1;
       break;
     }
   }

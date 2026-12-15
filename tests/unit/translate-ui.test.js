@@ -32,3 +32,11 @@ it('extracts enclosing context sentence and identifies vocabulary candidates', (
   expect(isVocabularyCandidate('one two three four five six seven')).toBe(false);
 });
 
+it('trims long comma-separated sentences to the concise enclosing clause without splitting numbers', () => {
+  const longSentence =
+    "Now we're sharing the next step: Brain2Qwerty v2, the highest-performing pipeline capable of real-time sentence decoding from 1,000 brain recordings, approaching high accuracy.";
+  expect(extractContextSentence(longSentence, 'sentence')).toBe(
+    'the highest-performing pipeline capable of real-time sentence decoding from 1,000 brain recordings'
+  );
+});
+
