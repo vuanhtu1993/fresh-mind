@@ -36,6 +36,7 @@
   "breathIn": { "message": "Hít vào" },
   "breathOut": { "message": "Thở ra" },
   "copyQuote": { "message": "Sao chép" },
+  "nextQuote": { "message": "Câu tiếp theo" },
   "copySuccess": { "message": "Đã sao chép" },
   "copyError": { "message": "Không thể sao chép. Vui lòng thử lại." },
   "fallbackQuote": { "message": "Hãy dành một chút thời gian để cảm nhận mình đang ở đây." },

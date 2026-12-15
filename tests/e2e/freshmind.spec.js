@@ -40,7 +40,7 @@ test.describe('Preview policy', () => {
     const requests = await blockExternalRequests(context);
     const setup = await openNewTab();
     const dialog = await openSettings(setup);
-    await expect(dialog.locator('option[value="both"]:enabled')).toHaveCount(0);
+    await expect(dialog.locator('option[value="both"]:enabled')).toHaveCount(1);
     await expect(dialog.locator('#setting-search')).toBeDisabled();
     await dialog.locator('#setting-language').selectOption('vi');
     await dialog.locator('#settings-save').click();
@@ -328,4 +328,22 @@ test('AC-05.1 and AC-07.1: copies the visible signal and lists the previous day'
   const history = next.locator('#history-list li');
   await expect(history).toHaveCount(1);
   await expect(history.first()).toContainText(text);
+});
+
+test('Next quote button advances quotes and Both languages alternates vi/en', async ({ openNewTab }) => {
+  const page = await openNewTab({ now: beforeMidnight });
+  const firstText = await quoteText(page).innerText();
+
+  await page.locator('#next-quote-button').click();
+  await expect(quoteText(page)).not.toHaveText(firstText);
+
+  const dialog = await openSettings(page);
+  await dialog.locator('#setting-language').selectOption('both');
+  await dialog.locator('#settings-save').click();
+  await expect(dialog).toBeHidden();
+
+  const lang0 = await quoteText(page).getAttribute('lang');
+  await page.locator('#next-quote-button').click();
+  const lang1 = await quoteText(page).getAttribute('lang');
+  expect(new Set([lang0, lang1])).toEqual(new Set(['vi', 'en']));
 });

@@ -36,6 +36,7 @@
   "breathIn": { "message": "Breathe in" },
   "breathOut": { "message": "Breathe out" },
   "copyQuote": { "message": "Copy quote" },
+  "nextQuote": { "message": "Next quote" },
   "copySuccess": { "message": "Quote copied." },
   "copyError": { "message": "Couldn’t copy the quote. Try again." },
   "fallbackQuote": { "message": "Take a moment to notice where you are." },

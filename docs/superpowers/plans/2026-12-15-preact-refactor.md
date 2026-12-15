@@ -336,3 +336,4 @@ git commit -m "feat: refactor New Tab UI to Preact with widget registry"
 ---
 
 Made by Anh Tu - Share to be share
+

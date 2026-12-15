@@ -46,4 +46,15 @@ describe('daily signal', () => {
     expect(select('a', personal, fixture, { sources: ['CA_DAO'] })).toEqual([]);
     expect(select('a', { ...personal, bothMode: null })).toEqual([]);
   });
+
+  it('advances to the next quote when an offset is provided and alternates languages in both mode', () => {
+    const settings = { ...defaultSettings('en'), language: 'both' };
+    const first = selectSignals(fixture, settings, '2026-12-11', 'a', personal, 0);
+    const second = selectSignals(fixture, settings, '2026-12-11', 'a', personal, 1);
+    const third = selectSignals(fixture, settings, '2026-12-11', 'a', personal, 2);
+    expect(second[0].id).not.toBe(first[0].id);
+    expect(second[0].lang).not.toBe(first[0].lang);
+    expect(third[0].lang).toBe(first[0].lang);
+    expect(third[0].id).not.toBe(first[0].id);
+  });
 });

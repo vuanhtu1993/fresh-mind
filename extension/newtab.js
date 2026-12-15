@@ -27,6 +27,8 @@ const fallback = { text: t('fallbackQuote'), source: t('fallbackAttribution') };
 let settings = defaultSettings(browserLanguage);
 let entries = [];
 let signals = [fallback];
+let installId = null;
+let quoteOffset = 0;
 let toastTimer;
 let calmStarted = null;
 let calmTimer;
@@ -66,9 +68,13 @@ function renderQuote(selected) {
   meaning.lang = signal.lang ?? browserLanguage;
   meaning.hidden = !signal.meaning;
 
+  for (const existing of document.querySelectorAll('[data-secondary-quote]')) {
+    existing.remove();
+  }
   if (additional) {
     const secondary = document.createElement('p');
     secondary.className = 'meaning';
+    secondary.dataset.secondaryQuote = 'true';
     secondary.lang = additional.lang;
     secondary.textContent = `“${additional.text}” — ${attribution(additional)}`;
     meaning.after(secondary);
@@ -123,7 +129,10 @@ settingsForm.addEventListener('submit', async event => {
   try {
     await chrome.storage.local.set({ settings: next });
     settings = next;
+    quoteOffset = 0;
     settingsDialog.close();
+    applySettings();
+    renderQuote(selectSignals(entries, settings, today, installId, releasePolicy, quoteOffset));
   } catch {
     warning.textContent = t('settingsSaveError');
     warning.hidden = false;
@@ -191,6 +200,11 @@ get('copy-button').addEventListener('click', async () => {
   }
 });
 
+get('next-quote-button').addEventListener('click', () => {
+  quoteOffset += 1;
+  renderQuote(selectSignals(entries, settings, today, installId, releasePolicy, quoteOffset));
+});
+
 function finishCalm(completed) {
   if (calmStarted === null) return;
   calmStarted = null;
@@ -254,9 +268,10 @@ try {
   ]);
   entries = data;
   settings = prefs.settings;
+  installId = prefs.installId;
   applySettings();
   get('calm-done').hidden = prefs.calmDone !== today;
-  const chosen = selectSignals(entries, settings, today, prefs.installId, releasePolicy);
+  const chosen = selectSignals(entries, settings, today, installId, releasePolicy, quoteOffset);
   renderQuote(chosen);
   if (chosen.length) {
     void recordSignal(today, chosen[0].id).catch(() => {});

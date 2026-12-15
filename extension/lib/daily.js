@@ -31,8 +31,8 @@ export function availableSignals(entries, settings, language) {
   return entries.filter(entry => entry.lang === language && settings.sources.includes(entry.type));
 }
 
-export function selectSignals(entries, settings, date, installId, policy) {
-  const index = dayNumber(date);
+export function selectSignals(entries, settings, date, installId, policy, offset = 0) {
+  const index = dayNumber(date) + offset;
   const scope = policy.rotationScope === 'installation' ? installId : 'shared';
   const seed = [scope, settings.language, ...settings.sources].join('/');
   const pick = (language, position) => cyclicSignal(

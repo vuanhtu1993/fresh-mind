@@ -2,7 +2,7 @@
 export const releasePolicy = Object.freeze({
   datasetApproved: false,
   rotationScope: null, // 'installation' or 'shared'
-  bothMode: null, // 'alternating' or 'parallel'
+  bothMode: 'alternating', // 'alternating' or 'parallel'
   searchApproved: false,
   brandingApproved: false,
   licensingApproved: false
