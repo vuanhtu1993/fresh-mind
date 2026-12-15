@@ -67,6 +67,7 @@ Mỗi bản ghi (signal) trong `extension/data/quotes.json` phải đáp ứng �
 | Ngày | Đợt nhập (Batch) | Số lượng thêm | Bỏ qua trùng lặp | Tổng sau gộp (`vi` / `en`) | Trạng thái |
 | :--- | :--- | :---: | :---: | :---: | :--- |
 | 2026-12-11 | Seed ban đầu (`TN-0001`) | 1 | 0 | 1 (`1` / `0`) | Đã kiểm duyệt (`--preview`) |
+| 2026-12-15 | Đợt biên tập tiếng Việt (`TUC_NGU`: 70, `CA_DAO`: 66, `QUOTE`: 72) | 208 | 0 | 209 (`209` / `0`) | Đã kiểm duyệt (`--preview`, đạt ngưỡng `vi >= 200`) |
 
 ---
 

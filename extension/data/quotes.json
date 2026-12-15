@@ -8,6 +8,2920 @@
     "source": "Tục ngữ Việt Nam",
     "meaning": "Kiên trì thì sẽ thành công.",
     "license": "public-domain",
-    "tags": ["kiên trì"]
+    "tags": [
+      "kiên trì"
+    ]
+  },
+  {
+    "type": "TUC_NGU",
+    "lang": "vi",
+    "text": "Một điều nhịn, chín điều lành.",
+    "author": null,
+    "source": "Tục ngữ Việt Nam",
+    "meaning": "Giữ tâm bình tĩnh và biết nhường nhịn giúp hóa giải xung đột, bảo toàn sự an yên.",
+    "license": "public-domain",
+    "tags": [
+      "nhẫn nại",
+      "tĩnh tâm"
+    ],
+    "id": "TN-0002"
+  },
+  {
+    "type": "TUC_NGU",
+    "lang": "vi",
+    "text": "Dục tốc bất đạt.",
+    "author": null,
+    "source": "Tục ngữ Việt Nam",
+    "meaning": "Nóng vội chỉ làm rối trí và dễ sai sót; làm việc từng bước tĩnh tại mới bền vững.",
+    "license": "public-domain",
+    "tags": [
+      "tĩnh tâm",
+      "kiên trì"
+    ],
+    "id": "TN-0003"
+  },
+  {
+    "type": "TUC_NGU",
+    "lang": "vi",
+    "text": "Chậm mà chắc.",
+    "author": null,
+    "source": "Tục ngữ Việt Nam",
+    "meaning": "Bước đi khoan thai giúp ta giữ trọn chánh niệm trong từng hành động nhỏ.",
+    "license": "public-domain",
+    "tags": [
+      "chánh niệm",
+      "nhẫn nại"
+    ],
+    "id": "TN-0004"
+  },
+  {
+    "type": "TUC_NGU",
+    "lang": "vi",
+    "text": "Khéo ăn thì no, khéo co thì ấm.",
+    "author": null,
+    "source": "Tục ngữ Việt Nam",
+    "meaning": "Biết đủ và điều độ với những gì mình có là gốc rễ của sự bình an.",
+    "license": "public-domain",
+    "tags": [
+      "biết đủ",
+      "an nhiên"
+    ],
+    "id": "TN-0005"
+  },
+  {
+    "type": "TUC_NGU",
+    "lang": "vi",
+    "text": "Lửa thử vàng, gian nan thử sức.",
+    "author": null,
+    "source": "Tục ngữ Việt Nam",
+    "meaning": "Nghịch cảnh là phép thử giúp ta rèn nội lực vững vàng và không dao động.",
+    "license": "public-domain",
+    "tags": [
+      "bản lĩnh",
+      "nhẫn nại"
+    ],
+    "id": "TN-0006"
+  },
+  {
+    "type": "TUC_NGU",
+    "lang": "vi",
+    "text": "Nước chảy đá mòn.",
+    "author": null,
+    "source": "Tục ngữ Việt Nam",
+    "meaning": "Sự bền bỉ nhẹ nhàng nhưng đều đặn mỗi ngày sẽ chuyển hóa được những trở ngại cứng rắn nhất.",
+    "license": "public-domain",
+    "tags": [
+      "kiên trì",
+      "nhẫn nại"
+    ],
+    "id": "TN-0007"
+  },
+  {
+    "type": "TUC_NGU",
+    "lang": "vi",
+    "text": "Chớ thấy sóng cả mà ngã tay chèo.",
+    "author": null,
+    "source": "Tục ngữ Việt Nam",
+    "meaning": "Giữa biến động bên ngoài, giữ tay lái tâm trí vững vàng giúp ta không hoảng loạn.",
+    "license": "public-domain",
+    "tags": [
+      "tĩnh tâm",
+      "bản lĩnh"
+    ],
+    "id": "TN-0008"
+  },
+  {
+    "type": "TUC_NGU",
+    "lang": "vi",
+    "text": "Thắng không kiêu, bại không nản.",
+    "author": null,
+    "source": "Tục ngữ Việt Nam",
+    "meaning": "Không tự mãn khi thuận lợi và không sụp đổ khi trắc trở giúp tâm luôn cân bằng.",
+    "license": "public-domain",
+    "tags": [
+      "tĩnh tâm",
+      "khiêm nhường"
+    ],
+    "id": "TN-0009"
+  },
+  {
+    "type": "TUC_NGU",
+    "lang": "vi",
+    "text": "Tốt gỗ hơn tốt nước sơn.",
+    "author": null,
+    "source": "Tục ngữ Việt Nam",
+    "meaning": "Chăm bồi phẩm chất bên trong đáng quý hơn chạy theo vẻ hào nhoáng bên ngoài.",
+    "license": "public-domain",
+    "tags": [
+      "tu thân",
+      "chân thật"
+    ],
+    "id": "TN-0010"
+  },
+  {
+    "type": "TUC_NGU",
+    "lang": "vi",
+    "text": "Cái nết đánh chết cái đẹp.",
+    "author": null,
+    "source": "Tục ngữ Việt Nam",
+    "meaning": "Đức hạnh và sự điềm đạm từ nội tâm tạo nên giá trị lâu bền hơn hình thức.",
+    "license": "public-domain",
+    "tags": [
+      "tu thân",
+      "khiêm nhường"
+    ],
+    "id": "TN-0011"
+  },
+  {
+    "type": "TUC_NGU",
+    "lang": "vi",
+    "text": "Giấy rách phải giữ lấy lề.",
+    "author": null,
+    "source": "Tục ngữ Việt Nam",
+    "meaning": "Dù hoàn cảnh thiếu thốn vẫn giữ vững liêm sỉ và nguyên tắc sống thanh sạch.",
+    "license": "public-domain",
+    "tags": [
+      "chính trực",
+      "giữ tâm"
+    ],
+    "id": "TN-0012"
+  },
+  {
+    "type": "TUC_NGU",
+    "lang": "vi",
+    "text": "Đói cho sạch, rách cho thơm.",
+    "author": null,
+    "source": "Tục ngữ Việt Nam",
+    "meaning": "Giữ tâm trong sạch giữa gian khó giúp ta sống thanh thản, không thẹn với lòng.",
+    "license": "public-domain",
+    "tags": [
+      "chính trực",
+      "giữ tâm"
+    ],
+    "id": "TN-0013"
+  },
+  {
+    "type": "TUC_NGU",
+    "lang": "vi",
+    "text": "Ở hiền gặp lành.",
+    "author": null,
+    "source": "Tục ngữ Việt Nam",
+    "meaning": "Sống lương thiện, không hại người là nền tảng cho tâm hồn nhẹ nhàng và bình an.",
+    "license": "public-domain",
+    "tags": [
+      "nhân quả",
+      "từ bi"
+    ],
+    "id": "TN-0014"
+  },
+  {
+    "type": "TUC_NGU",
+    "lang": "vi",
+    "text": "Gieo gió gặp bão.",
+    "author": null,
+    "source": "Tục ngữ Việt Nam",
+    "meaning": "Tỉnh thức trước từng ý nghĩ và hành vi để không gieo nhân bất thiện cho mai sau.",
+    "license": "public-domain",
+    "tags": [
+      "nhân quả",
+      "tỉnh thức"
+    ],
+    "id": "TN-0015"
+  },
+  {
+    "type": "TUC_NGU",
+    "lang": "vi",
+    "text": "Có chí thì nên.",
+    "author": null,
+    "source": "Tục ngữ Việt Nam",
+    "meaning": "Ý chí tĩnh định và bền lòng là điểm tựa để vượt qua sự chần chừ.",
+    "license": "public-domain",
+    "tags": [
+      "kiên trì",
+      "bản lĩnh"
+    ],
+    "id": "TN-0016"
+  },
+  {
+    "type": "TUC_NGU",
+    "lang": "vi",
+    "text": "Thất bại là mẹ thành công.",
+    "author": null,
+    "source": "Tục ngữ Việt Nam",
+    "meaning": "Nhìn sai lầm như bài học tỉnh thức thay vì tự trách giúp ta nhẹ lòng bước tiếp.",
+    "license": "public-domain",
+    "tags": [
+      "buông bỏ",
+      "kiên trì"
+    ],
+    "id": "TN-0017"
+  },
+  {
+    "type": "TUC_NGU",
+    "lang": "vi",
+    "text": "Đi một ngày đàng, học một sàng khôn.",
+    "author": null,
+    "source": "Tục ngữ Việt Nam",
+    "meaning": "Quan sát đời sống bằng tâm thế cởi mở giúp mỗi trải nghiệm trở thành một bài học.",
+    "license": "public-domain",
+    "tags": [
+      "tỉnh thức",
+      "khiêm nhường"
+    ],
+    "id": "TN-0018"
+  },
+  {
+    "type": "TUC_NGU",
+    "lang": "vi",
+    "text": "Học ăn, học nói, học gói, học mở.",
+    "author": null,
+    "source": "Tục ngữ Việt Nam",
+    "meaning": "Chánh niệm bắt đầu từ những sinh hoạt bình dị nhất mỗi ngày.",
+    "license": "public-domain",
+    "tags": [
+      "chánh niệm",
+      "tu thân"
+    ],
+    "id": "TN-0019"
+  },
+  {
+    "type": "TUC_NGU",
+    "lang": "vi",
+    "text": "Uốn lưỡi bảy lần trước khi nói.",
+    "author": null,
+    "source": "Tục ngữ Việt Nam",
+    "meaning": "Khoảng dừng tĩnh lặng trước khi cất lời giúp ta tránh tổn thương người và mình.",
+    "license": "public-domain",
+    "tags": [
+      "chánh niệm",
+      "nhẫn nại"
+    ],
+    "id": "TN-0020"
+  },
+  {
+    "type": "TUC_NGU",
+    "lang": "vi",
+    "text": "Nói lời phải giữ lấy lời.",
+    "author": null,
+    "source": "Tục ngữ Việt Nam",
+    "meaning": "Sự nhất quán giữa lời nói và việc làm tạo nên sự thanh thản trong nội tâm.",
+    "license": "public-domain",
+    "tags": [
+      "chính trực",
+      "tu thân"
+    ],
+    "id": "TN-0021"
+  },
+  {
+    "type": "TUC_NGU",
+    "lang": "vi",
+    "text": "Ăn quả nhớ kẻ trồng cây.",
+    "author": null,
+    "source": "Tục ngữ Việt Nam",
+    "meaning": "Lòng biết ơn giúp ta nhận ra sự nương tựa lẫn nhau và bớt đòi hỏi.",
+    "license": "public-domain",
+    "tags": [
+      "biết ơn",
+      "khiêm nhường"
+    ],
+    "id": "TN-0022"
+  },
+  {
+    "type": "TUC_NGU",
+    "lang": "vi",
+    "text": "Uống nước nhớ nguồn.",
+    "author": null,
+    "source": "Tục ngữ Việt Nam",
+    "meaning": "Nhớ về cội nguồn nuôi dưỡng lòng khiêm hạ và sự trân trọng hiện tại.",
+    "license": "public-domain",
+    "tags": [
+      "biết ơn",
+      "khiêm nhường"
+    ],
+    "id": "TN-0023"
+  },
+  {
+    "type": "TUC_NGU",
+    "lang": "vi",
+    "text": "Tiên học lễ, hậu học văn.",
+    "author": null,
+    "source": "Tục ngữ Việt Nam",
+    "meaning": "Rèn nhân cách và sự cung kính trước khi tích lũy tri thức giúp trí tuệ không thành kiêu mạn.",
+    "license": "public-domain",
+    "tags": [
+      "khiêm nhường",
+      "tu thân"
+    ],
+    "id": "TN-0024"
+  },
+  {
+    "type": "TUC_NGU",
+    "lang": "vi",
+    "text": "Kính trên nhường dưới.",
+    "author": null,
+    "source": "Tục ngữ Việt Nam",
+    "meaning": "Giữ thái độ ôn hòa, biết tôn trọng và nhường nhịn giúp các mối quan hệ nhẹ nhàng.",
+    "license": "public-domain",
+    "tags": [
+      "khiêm nhường",
+      "từ bi"
+    ],
+    "id": "TN-0025"
+  },
+  {
+    "type": "TUC_NGU",
+    "lang": "vi",
+    "text": "Lá lành đùm lá rách.",
+    "author": null,
+    "source": "Tục ngữ Việt Nam",
+    "meaning": "Sẻ chia với người gặp khó là cách mở rộng lòng từ bi và bớt bám chấp vào cái tôi.",
+    "license": "public-domain",
+    "tags": [
+      "từ bi",
+      "bao dung"
+    ],
+    "id": "TN-0026"
+  },
+  {
+    "type": "TUC_NGU",
+    "lang": "vi",
+    "text": "Thương người như thể thương thân.",
+    "author": null,
+    "source": "Tục ngữ Việt Nam",
+    "meaning": "Thấy nỗi khổ của người khác như của chính mình giúp xóa dần ranh giới ích kỷ.",
+    "license": "public-domain",
+    "tags": [
+      "từ bi",
+      "bao dung"
+    ],
+    "id": "TN-0027"
+  },
+  {
+    "type": "TUC_NGU",
+    "lang": "vi",
+    "text": "Một con ngựa đau, cả tàu bỏ cỏ.",
+    "author": null,
+    "source": "Tục ngữ Việt Nam",
+    "meaning": "Sự đồng cảm chân thành nhắc ta sống chậm lại để quan tâm đến người quanh mình.",
+    "license": "public-domain",
+    "tags": [
+      "từ bi",
+      "chánh niệm"
+    ],
+    "id": "TN-0028"
+  },
+  {
+    "type": "TUC_NGU",
+    "lang": "vi",
+    "text": "Tích tiểu thành đại.",
+    "author": null,
+    "source": "Tục ngữ Việt Nam",
+    "meaning": "Trân trọng từng việc thiện nhỏ và từng phút tĩnh tâm góp thành chuyển hóa lớn.",
+    "license": "public-domain",
+    "tags": [
+      "kiên trì",
+      "chánh niệm"
+    ],
+    "id": "TN-0029"
+  },
+  {
+    "type": "TUC_NGU",
+    "lang": "vi",
+    "text": "Kiến tha lâu cũng đầy tổ.",
+    "author": null,
+    "source": "Tục ngữ Việt Nam",
+    "meaning": "Không cần vội vã đốt cháy giai đoạn; chỉ cần kiên trì làm tốt việc hôm nay.",
+    "license": "public-domain",
+    "tags": [
+      "kiên trì",
+      "nhẫn nại"
+    ],
+    "id": "TN-0030"
+  },
+  {
+    "type": "TUC_NGU",
+    "lang": "vi",
+    "text": "Năng nhặt chặt bị.",
+    "author": null,
+    "source": "Tục ngữ Việt Nam",
+    "meaning": "Biết quý trọng những điều nhỏ bé hằng ngày giúp đời sống đủ đầy mà không tham cầu.",
+    "license": "public-domain",
+    "tags": [
+      "biết đủ",
+      "kiên trì"
+    ],
+    "id": "TN-0031"
+  },
+  {
+    "type": "TUC_NGU",
+    "lang": "vi",
+    "text": "Trăm hay không bằng tay quen.",
+    "author": null,
+    "source": "Tục ngữ Việt Nam",
+    "meaning": "Sự tĩnh tại không đến từ lý thuyết suông mà từ việc thực hành đều đặn mỗi ngày.",
+    "license": "public-domain",
+    "tags": [
+      "chánh niệm",
+      "kiên trì"
+    ],
+    "id": "TN-0032"
+  },
+  {
+    "type": "TUC_NGU",
+    "lang": "vi",
+    "text": "Học đi đôi với hành.",
+    "author": null,
+    "source": "Tục ngữ Việt Nam",
+    "meaning": "Đưa điều đã ngộ vào cách ứng xử hằng ngày mới tạo nên chuyển hóa thực sự.",
+    "license": "public-domain",
+    "tags": [
+      "tỉnh thức",
+      "tu thân"
+    ],
+    "id": "TN-0033"
+  },
+  {
+    "type": "TUC_NGU",
+    "lang": "vi",
+    "text": "Cần cù bù thông minh.",
+    "author": null,
+    "source": "Tục ngữ Việt Nam",
+    "meaning": "Bớt so sánh tài năng với người khác, chuyên tâm rèn luyện trong tĩnh lặng sẽ tiến xa.",
+    "license": "public-domain",
+    "tags": [
+      "kiên trì",
+      "khiêm nhường"
+    ],
+    "id": "TN-0034"
+  },
+  {
+    "type": "TUC_NGU",
+    "lang": "vi",
+    "text": "Đừng đứng núi này trông núi nọ.",
+    "author": null,
+    "source": "Tục ngữ Việt Nam",
+    "meaning": "Tâm chạy theo so sánh và mong cầu bên ngoài sẽ đánh mất sự an ổn ngay hiện tại.",
+    "license": "public-domain",
+    "tags": [
+      "biết đủ",
+      "chánh niệm"
+    ],
+    "id": "TN-0035"
+  },
+  {
+    "type": "TUC_NGU",
+    "lang": "vi",
+    "text": "Tham thì thâm.",
+    "author": null,
+    "source": "Tục ngữ Việt Nam",
+    "meaning": "Lòng tham che mờ sáng suốt; buông bớt tham cầu giúp tâm được tự do.",
+    "license": "public-domain",
+    "tags": [
+      "buông bỏ",
+      "biết đủ"
+    ],
+    "id": "TN-0036"
+  },
+  {
+    "type": "TUC_NGU",
+    "lang": "vi",
+    "text": "Của đi thay người.",
+    "author": null,
+    "source": "Tục ngữ Việt Nam",
+    "meaning": "Học cách buông nhẹ trước mất mát vật chất để giữ gìn sự bình an cho thân tâm.",
+    "license": "public-domain",
+    "tags": [
+      "buông bỏ",
+      "an nhiên"
+    ],
+    "id": "TN-0037"
+  },
+  {
+    "type": "TUC_NGU",
+    "lang": "vi",
+    "text": "Của bền tại người.",
+    "author": null,
+    "source": "Tục ngữ Việt Nam",
+    "meaning": "Chú tâm giữ gìn và trân trọng những gì đang có là biểu hiện của lối sống tỉnh thức.",
+    "license": "public-domain",
+    "tags": [
+      "chánh niệm",
+      "biết đủ"
+    ],
+    "id": "TN-0038"
+  },
+  {
+    "type": "TUC_NGU",
+    "lang": "vi",
+    "text": "Thuốc đắng dã tật, sự thật mất lòng.",
+    "author": null,
+    "source": "Tục ngữ Việt Nam",
+    "meaning": "Lắng nghe lời góp ý thẳng thắn bằng tâm khiêm tốn giúp ta nhìn rõ khuyết điểm của mình.",
+    "license": "public-domain",
+    "tags": [
+      "khiêm nhường",
+      "tỉnh thức"
+    ],
+    "id": "TN-0039"
+  },
+  {
+    "type": "TUC_NGU",
+    "lang": "vi",
+    "text": "Mất lòng trước, được lòng sau.",
+    "author": null,
+    "source": "Tục ngữ Việt Nam",
+    "meaning": "Rõ ràng và chân thật ngay từ đầu giúp tránh những hiểu lầm âm ỉ về sau.",
+    "license": "public-domain",
+    "tags": [
+      "chính trực",
+      "an nhiên"
+    ],
+    "id": "TN-0040"
+  },
+  {
+    "type": "TUC_NGU",
+    "lang": "vi",
+    "text": "Chín bỏ làm mười.",
+    "author": null,
+    "source": "Tục ngữ Việt Nam",
+    "meaning": "Rộng lượng bỏ qua lỗi nhỏ của người khác cũng là cách giải phóng lòng mình khỏi bực dọc.",
+    "license": "public-domain",
+    "tags": [
+      "bao dung",
+      "buông bỏ"
+    ],
+    "id": "TN-0041"
+  },
+  {
+    "type": "TUC_NGU",
+    "lang": "vi",
+    "text": "Đánh kẻ chạy đi, không ai đánh người chạy lại.",
+    "author": null,
+    "source": "Tục ngữ Việt Nam",
+    "meaning": "Lòng bao dung mở lối cho sự sửa sai và mang lại bình an cho cả hai phía.",
+    "license": "public-domain",
+    "tags": [
+      "bao dung",
+      "từ bi"
+    ],
+    "id": "TN-0042"
+  },
+  {
+    "type": "TUC_NGU",
+    "lang": "vi",
+    "text": "Dĩ hòa vi quý.",
+    "author": null,
+    "source": "Tục ngữ Việt Nam",
+    "meaning": "Chọn sự hòa nhã thay vì tranh thắng thua giúp giữ tâm trí êm ả trong mọi giao tiếp.",
+    "license": "public-domain",
+    "tags": [
+      "tĩnh tâm",
+      "bao dung"
+    ],
+    "id": "TN-0043"
+  },
+  {
+    "type": "TUC_NGU",
+    "lang": "vi",
+    "text": "Cây ngay không sợ chết đứng.",
+    "author": null,
+    "source": "Tục ngữ Việt Nam",
+    "meaning": "Khi lòng ngay thẳng và không dối trá, ta không còn bất an trước lời đồn thổi.",
+    "license": "public-domain",
+    "tags": [
+      "chính trực",
+      "tĩnh tâm"
+    ],
+    "id": "TN-0044"
+  },
+  {
+    "type": "TUC_NGU",
+    "lang": "vi",
+    "text": "Vàng thật không sợ lửa.",
+    "author": null,
+    "source": "Tục ngữ Việt Nam",
+    "meaning": "Sự chân thật và nội lực vững vàng không bị lung lay bởi thử thách hay nghi ngờ.",
+    "license": "public-domain",
+    "tags": [
+      "chính trực",
+      "bản lĩnh"
+    ],
+    "id": "TN-0045"
+  },
+  {
+    "type": "TUC_NGU",
+    "lang": "vi",
+    "text": "Thùng rỗng kêu to.",
+    "author": null,
+    "source": "Tục ngữ Việt Nam",
+    "meaning": "Người hiểu sâu thường kiệm lời và tĩnh lặng thay vì phô trương ồn ào.",
+    "license": "public-domain",
+    "tags": [
+      "khiêm nhường",
+      "tĩnh tâm"
+    ],
+    "id": "TN-0046"
+  },
+  {
+    "type": "TUC_NGU",
+    "lang": "vi",
+    "text": "Biết thì thưa thốt, không biết thì dựa cột mà nghe.",
+    "author": null,
+    "source": "Tục ngữ Việt Nam",
+    "meaning": "Nhận biết giới hạn hiểu biết của bản thân giúp ta giữ sự tĩnh lặng và học hỏi sâu hơn.",
+    "license": "public-domain",
+    "tags": [
+      "khiêm nhường",
+      "tỉnh thức"
+    ],
+    "id": "TN-0047"
+  },
+  {
+    "type": "TUC_NGU",
+    "lang": "vi",
+    "text": "Cười người hôm trước, hôm sau người cười.",
+    "author": null,
+    "source": "Tục ngữ Việt Nam",
+    "meaning": "Hoàn cảnh luôn biến đổi vô thường, giữ tâm khiêm hạ giúp ta không kiêu ngạo trước ai.",
+    "license": "public-domain",
+    "tags": [
+      "vô thường",
+      "khiêm nhường"
+    ],
+    "id": "TN-0048"
+  },
+  {
+    "type": "TUC_NGU",
+    "lang": "vi",
+    "text": "Tiên trách kỷ, hậu trách nhân.",
+    "author": null,
+    "source": "Tục ngữ Việt Nam",
+    "meaning": "Quay vào soi lại mình trước khi đổ lỗi bên ngoài là cửa ngõ của sự tỉnh thức.",
+    "license": "public-domain",
+    "tags": [
+      "tỉnh thức",
+      "tu thân"
+    ],
+    "id": "TN-0049"
+  },
+  {
+    "type": "TUC_NGU",
+    "lang": "vi",
+    "text": "Trăm nghe không bằng một thấy.",
+    "author": null,
+    "source": "Tục ngữ Việt Nam",
+    "meaning": "Quan sát trực tiếp bằng tâm không định kiến giúp ta thấy rõ sự thật hơn lời đồn.",
+    "license": "public-domain",
+    "tags": [
+      "tỉnh thức",
+      "chánh niệm"
+    ],
+    "id": "TN-0050"
+  },
+  {
+    "type": "TUC_NGU",
+    "lang": "vi",
+    "text": "Nhất tự vi sư, bán tự vi sư.",
+    "author": null,
+    "source": "Tục ngữ Việt Nam",
+    "meaning": "Giữ tâm tri ân với mọi người truyền trao trí tuệ giúp ta nuôi dưỡng sự khiêm cung.",
+    "license": "public-domain",
+    "tags": [
+      "biết ơn",
+      "khiêm nhường"
+    ],
+    "id": "TN-0051"
+  },
+  {
+    "type": "TUC_NGU",
+    "lang": "vi",
+    "text": "Học thầy không tày học bạn.",
+    "author": null,
+    "source": "Tục ngữ Việt Nam",
+    "meaning": "Mở lòng lắng nghe người đồng hành giúp ta gọt giũa cái tôi và học được nhiều điều thực tế.",
+    "license": "public-domain",
+    "tags": [
+      "khiêm nhường",
+      "tỉnh thức"
+    ],
+    "id": "TN-0052"
+  },
+  {
+    "type": "TUC_NGU",
+    "lang": "vi",
+    "text": "Gần mực thì đen, gần đèn thì rạng.",
+    "author": null,
+    "source": "Tục ngữ Việt Nam",
+    "meaning": "Chọn môi trường và người đồng hành lành mạnh giúp tâm trí dễ giữ được sự sáng trong.",
+    "license": "public-domain",
+    "tags": [
+      "tỉnh thức",
+      "tu thân"
+    ],
+    "id": "TN-0053"
+  },
+  {
+    "type": "TUC_NGU",
+    "lang": "vi",
+    "text": "Chọn bạn mà chơi, chọn nơi mà ở.",
+    "author": null,
+    "source": "Tục ngữ Việt Nam",
+    "meaning": "Chủ động giữ gìn không gian sống thanh tịnh giúp bảo vệ sự bình yên của nội tâm.",
+    "license": "public-domain",
+    "tags": [
+      "tỉnh thức",
+      "an nhiên"
+    ],
+    "id": "TN-0054"
+  },
+  {
+    "type": "TUC_NGU",
+    "lang": "vi",
+    "text": "Làm khi lành, để dành khi đau.",
+    "author": null,
+    "source": "Tục ngữ Việt Nam",
+    "meaning": "Sống chừng mực và chuẩn bị bình thản khi thuận lợi giúp ta không hoảng hốt lúc biến cố.",
+    "license": "public-domain",
+    "tags": [
+      "vô thường",
+      "biết đủ"
+    ],
+    "id": "TN-0055"
+  },
+  {
+    "type": "TUC_NGU",
+    "lang": "vi",
+    "text": "Một miếng khi đói bằng một gói khi no.",
+    "author": null,
+    "source": "Tục ngữ Việt Nam",
+    "meaning": "Sự giúp đỡ đúng lúc dù nhỏ bé cũng mang lại hơi ấm lớn lao cho người đang khốn khó.",
+    "license": "public-domain",
+    "tags": [
+      "từ bi",
+      "biết ơn"
+    ],
+    "id": "TN-0056"
+  },
+  {
+    "type": "TUC_NGU",
+    "lang": "vi",
+    "text": "Môi hở răng lạnh.",
+    "author": null,
+    "source": "Tục ngữ Việt Nam",
+    "meaning": "Nhìn thấy sự gắn kết giữa mình và cộng đồng giúp giảm bớt sự cô độc và cố chấp.",
+    "license": "public-domain",
+    "tags": [
+      "từ bi",
+      "tỉnh thức"
+    ],
+    "id": "TN-0057"
+  },
+  {
+    "type": "TUC_NGU",
+    "lang": "vi",
+    "text": "An cư lạc nghiệp.",
+    "author": null,
+    "source": "Tục ngữ Việt Nam",
+    "meaning": "Khi chỗ đứng và tâm thế ổn định, công việc tự nhiên trở nên nhẹ nhàng và sáng suốt.",
+    "license": "public-domain",
+    "tags": [
+      "an nhiên",
+      "tĩnh tâm"
+    ],
+    "id": "TN-0058"
+  },
+  {
+    "type": "TUC_NGU",
+    "lang": "vi",
+    "text": "Nhân vô thập toàn.",
+    "author": null,
+    "source": "Tục ngữ Việt Nam",
+    "meaning": "Chấp nhận sự bất toàn của bản thân và người khác giúp ta buông bỏ cầu toàn mệt mỏi.",
+    "license": "public-domain",
+    "tags": [
+      "bao dung",
+      "buông bỏ"
+    ],
+    "id": "TN-0059"
+  },
+  {
+    "type": "TUC_NGU",
+    "lang": "vi",
+    "text": "Trong cái rủi có cái may.",
+    "author": null,
+    "source": "Tục ngữ Việt Nam",
+    "meaning": "Giữ cái nhìn điềm tĩnh trước biến cố giúp ta nhận ra cơ hội chuyển hóa ẩn bên trong.",
+    "license": "public-domain",
+    "tags": [
+      "tĩnh tâm",
+      "an nhiên"
+    ],
+    "id": "TN-0060"
+  },
+  {
+    "type": "TUC_NGU",
+    "lang": "vi",
+    "text": "Cẩn tắc vô áy náy.",
+    "author": null,
+    "source": "Tục ngữ Việt Nam",
+    "meaning": "Làm việc cẩn trọng trong chánh niệm giúp tâm không bị dằn vặt hay hối tiếc về sau.",
+    "license": "public-domain",
+    "tags": [
+      "chánh niệm",
+      "tỉnh thức"
+    ],
+    "id": "TN-0061"
+  },
+  {
+    "type": "TUC_NGU",
+    "lang": "vi",
+    "text": "Ăn có nhai, nói có nghĩ.",
+    "author": null,
+    "source": "Tục ngữ Việt Nam",
+    "meaning": "Chậm rãi trong từng miếng ăn và lời nói là cách thực tập chánh niệm rất tự nhiên.",
+    "license": "public-domain",
+    "tags": [
+      "chánh niệm",
+      "tĩnh tâm"
+    ],
+    "id": "TN-0062"
+  },
+  {
+    "type": "TUC_NGU",
+    "lang": "vi",
+    "text": "Họa từ miệng mà ra.",
+    "author": null,
+    "source": "Tục ngữ Việt Nam",
+    "meaning": "Canh giữ lời nói trong lúc nóng giận giúp bảo toàn sự bình yên cho mình và người.",
+    "license": "public-domain",
+    "tags": [
+      "tỉnh thức",
+      "nhẫn nại"
+    ],
+    "id": "TN-0063"
+  },
+  {
+    "type": "TUC_NGU",
+    "lang": "vi",
+    "text": "Có đức mặc sức mà ăn.",
+    "author": null,
+    "source": "Tục ngữ Việt Nam",
+    "meaning": "Nuôi dưỡng đức hạnh là nguồn phước bền lâu hơn mọi của cải dễ mất đi.",
+    "license": "public-domain",
+    "tags": [
+      "nhân quả",
+      "tu thân"
+    ],
+    "id": "TN-0064"
+  },
+  {
+    "type": "TUC_NGU",
+    "lang": "vi",
+    "text": "Vạn sự khởi đầu nan.",
+    "author": null,
+    "source": "Tục ngữ Việt Nam",
+    "meaning": "Hiểu rằng mọi khởi đầu đều có thử thách giúp ta bình thản đi qua những bước đầu gập ghềnh.",
+    "license": "public-domain",
+    "tags": [
+      "nhẫn nại",
+      "kiên trì"
+    ],
+    "id": "TN-0065"
+  },
+  {
+    "type": "TUC_NGU",
+    "lang": "vi",
+    "text": "Sông có khúc, người có lúc.",
+    "author": null,
+    "source": "Tục ngữ Việt Nam",
+    "meaning": "Đời người có lúc thăng lúc trầm; chấp nhận quy luật vô thường giúp tâm không tuyệt vọng hay kiêu căng.",
+    "license": "public-domain",
+    "tags": [
+      "vô thường",
+      "an nhiên"
+    ],
+    "id": "TN-0066"
+  },
+  {
+    "type": "TUC_NGU",
+    "lang": "vi",
+    "text": "Không ai nắm tay từ sáng đến tối.",
+    "author": null,
+    "source": "Tục ngữ Việt Nam",
+    "meaning": "Mọi hoàn cảnh đều đổi thay, nên giữ sự khiêm tốn khi thuận lợi và hy vọng lúc khó khăn.",
+    "license": "public-domain",
+    "tags": [
+      "vô thường",
+      "khiêm nhường"
+    ],
+    "id": "TN-0067"
+  },
+  {
+    "type": "TUC_NGU",
+    "lang": "vi",
+    "text": "Cây có cội, nước có nguồn.",
+    "author": null,
+    "source": "Tục ngữ Việt Nam",
+    "meaning": "Quay về gắn kết với gốc rễ gia đình và giá trị cốt lõi giúp tâm trí có điểm tựa vững vàng.",
+    "license": "public-domain",
+    "tags": [
+      "biết ơn",
+      "tỉnh thức"
+    ],
+    "id": "TN-0068"
+  },
+  {
+    "type": "TUC_NGU",
+    "lang": "vi",
+    "text": "Cái kim trong bọc lâu ngày cũng lòi ra.",
+    "author": null,
+    "source": "Tục ngữ Việt Nam",
+    "meaning": "Sống chân thật ngay từ đầu giúp ta khỏi mệt mỏi vì phải che giấu hay lo âu.",
+    "license": "public-domain",
+    "tags": [
+      "chính trực",
+      "tỉnh thức"
+    ],
+    "id": "TN-0069"
+  },
+  {
+    "type": "TUC_NGU",
+    "lang": "vi",
+    "text": "Hữu xạ tự nhiên hương.",
+    "author": null,
+    "source": "Tục ngữ Việt Nam",
+    "meaning": "Khi tự thân có giá trị thực và tâm an tĩnh, không cần vội vã phô bày mà vẫn tỏa sáng.",
+    "license": "public-domain",
+    "tags": [
+      "khiêm nhường",
+      "tu thân"
+    ],
+    "id": "TN-0070"
+  },
+  {
+    "type": "TUC_NGU",
+    "lang": "vi",
+    "text": "Mưu sự tại nhân, thành sự tại thiên.",
+    "author": null,
+    "source": "Tục ngữ Việt Nam",
+    "meaning": "Làm hết sức mình trong chánh niệm rồi học cách buông nhẹ sự chấp trước vào kết quả.",
+    "license": "public-domain",
+    "tags": [
+      "buông bỏ",
+      "an nhiên"
+    ],
+    "id": "TN-0071"
+  },
+  {
+    "type": "CA_DAO",
+    "lang": "vi",
+    "text": "Bầu ơi thương lấy bí cùng, tuy rằng khác giống nhưng chung một giàn.",
+    "author": null,
+    "source": "Ca dao Việt Nam",
+    "meaning": "Nhìn thấy điểm chung giữa mọi người giúp ta sống bao dung và giảm bớt phân biệt.",
+    "license": "public-domain",
+    "tags": [
+      "từ bi",
+      "bao dung"
+    ],
+    "id": "CD-0001"
+  },
+  {
+    "type": "CA_DAO",
+    "lang": "vi",
+    "text": "Nhiễu điều phủ lấy giá gương, người trong một nước phải thương nhau cùng.",
+    "author": null,
+    "source": "Ca dao Việt Nam",
+    "meaning": "Tình thương và sự nâng đỡ lẫn nhau sưởi ấm lòng người giữa những ngày giông bão.",
+    "license": "public-domain",
+    "tags": [
+      "từ bi",
+      "bao dung"
+    ],
+    "id": "CD-0002"
+  },
+  {
+    "type": "CA_DAO",
+    "lang": "vi",
+    "text": "Lời nói chẳng mất tiền mua, lựa lời mà nói cho vừa lòng nhau.",
+    "author": null,
+    "source": "Ca dao Việt Nam",
+    "meaning": "Nói năng ôn hòa, tỉnh thức không tốn chi phí nhưng mang lại bình an cho cả người nghe lẫn người nói.",
+    "license": "public-domain",
+    "tags": [
+      "chánh niệm",
+      "từ bi"
+    ],
+    "id": "CD-0003"
+  },
+  {
+    "type": "CA_DAO",
+    "lang": "vi",
+    "text": "Một cây làm chẳng nên non, ba cây chụm lại nên hòn núi cao.",
+    "author": null,
+    "source": "Ca dao Việt Nam",
+    "meaning": "Buông cái tôi riêng lẻ để hòa hợp cùng tập thể tạo nên sức mạnh vững chãi.",
+    "license": "public-domain",
+    "tags": [
+      "khiêm nhường",
+      "hòa hợp"
+    ],
+    "id": "CD-0004"
+  },
+  {
+    "type": "CA_DAO",
+    "lang": "vi",
+    "text": "Dù ai nói ngả nói nghiêng, lòng ta vẫn vững như kiềng ba chân.",
+    "author": null,
+    "source": "Ca dao Việt Nam",
+    "meaning": "Khi nội tâm định tĩnh và rõ điều đúng đắn, lời khen chê bên ngoài khó làm ta chao đảo.",
+    "license": "public-domain",
+    "tags": [
+      "tĩnh tâm",
+      "bản lĩnh"
+    ],
+    "id": "CD-0005"
+  },
+  {
+    "type": "CA_DAO",
+    "lang": "vi",
+    "text": "Trong đầm gì đẹp bằng sen, lá xanh bông trắng lại chen nhị vàng; nhị vàng bông trắng lá xanh, gần bùn mà chẳng hôi tanh mùi bùn.",
+    "author": null,
+    "source": "Ca dao Việt Nam",
+    "meaning": "Giữa ồn ào và cám dỗ đời thường, người biết giữ tâm vẫn giữ được nét thanh khiết an nhiên.",
+    "license": "public-domain",
+    "tags": [
+      "giữ tâm",
+      "tĩnh tâm"
+    ],
+    "id": "CD-0006"
+  },
+  {
+    "type": "CA_DAO",
+    "lang": "vi",
+    "text": "Công cha như núi Thái Sơn, nghĩa mẹ như nước trong nguồn chảy ra.",
+    "author": null,
+    "source": "Ca dao Việt Nam",
+    "meaning": "Nhớ về ân nghĩa sinh thành giúp tâm mềm mại lại, biết trân trọng những người thân đang hiện diện.",
+    "license": "public-domain",
+    "tags": [
+      "biết ơn",
+      "hiếu đạo"
+    ],
+    "id": "CD-0007"
+  },
+  {
+    "type": "CA_DAO",
+    "lang": "vi",
+    "text": "Ai ơi bưng bát cơm đầy, dẻo thơm một hạt đắng cay muôn phần.",
+    "author": null,
+    "source": "Ca dao Việt Nam",
+    "meaning": "Ăn cơm trong chánh niệm là nhận ra công sức muôn người kết tinh trong từng hạt gạo.",
+    "license": "public-domain",
+    "tags": [
+      "chánh niệm",
+      "biết ơn"
+    ],
+    "id": "CD-0008"
+  },
+  {
+    "type": "CA_DAO",
+    "lang": "vi",
+    "text": "Ai ơi giữ chí cho bền, dù ai xoay hướng đổi nền mặc ai.",
+    "author": null,
+    "source": "Ca dao Việt Nam",
+    "meaning": "Không chạy theo xu thế nhất thời giúp tâm trí giữ được sự tĩnh tại và nhất quán.",
+    "license": "public-domain",
+    "tags": [
+      "bản lĩnh",
+      "giữ tâm"
+    ],
+    "id": "CD-0009"
+  },
+  {
+    "type": "CA_DAO",
+    "lang": "vi",
+    "text": "Khôn ngoan đối đáp người ngoài, gà cùng một mẹ chớ hoài đá nhau.",
+    "author": null,
+    "source": "Ca dao Việt Nam",
+    "meaning": "Nhường nhịn người thân và tránh hơn thua trong nhà giữ cho tổ ấm được bình yên.",
+    "license": "public-domain",
+    "tags": [
+      "hòa hợp",
+      "nhẫn nại"
+    ],
+    "id": "CD-0010"
+  },
+  {
+    "type": "CA_DAO",
+    "lang": "vi",
+    "text": "Chim khôn kêu tiếng rảnh rang, người khôn nói tiếng dịu dàng dễ nghe.",
+    "author": null,
+    "source": "Ca dao Việt Nam",
+    "meaning": "Giọng nói nhẹ nhàng phản ánh một nội tâm điềm đạm và biết tôn trọng người đối diện.",
+    "license": "public-domain",
+    "tags": [
+      "tĩnh tâm",
+      "chánh niệm"
+    ],
+    "id": "CD-0011"
+  },
+  {
+    "type": "CA_DAO",
+    "lang": "vi",
+    "text": "Đất tốt trồng cây rườm rà, những người thanh lịch nói ra dịu dàng.",
+    "author": null,
+    "source": "Ca dao Việt Nam",
+    "meaning": "Nuôi dưỡng mảnh đất tâm lành thì lời nói và cử chỉ tự nhiên toát lên vẻ thanh nhã.",
+    "license": "public-domain",
+    "tags": [
+      "tu thân",
+      "tĩnh tâm"
+    ],
+    "id": "CD-0012"
+  },
+  {
+    "type": "CA_DAO",
+    "lang": "vi",
+    "text": "Ở hiền thì lại gặp hiền, người ngay thì gặp người tiên độ trì.",
+    "author": null,
+    "source": "Ca dao Việt Nam",
+    "meaning": "Sống thiện lương và ngay thẳng tự tạo ra sự bình an nội tại ngay trong đời sống hiện tại.",
+    "license": "public-domain",
+    "tags": [
+      "nhân quả",
+      "chính trực"
+    ],
+    "id": "CD-0013"
+  },
+  {
+    "type": "CA_DAO",
+    "lang": "vi",
+    "text": "Dò sông dò biển dễ dò, nào ai lấy thước mà đo lòng người.",
+    "author": null,
+    "source": "Ca dao Việt Nam",
+    "meaning": "Biết lòng người khó lường giúp ta sống tỉnh táo, không kỳ vọng quá mức rồi tự làm mình tổn thương.",
+    "license": "public-domain",
+    "tags": [
+      "tỉnh thức",
+      "buông bỏ"
+    ],
+    "id": "CD-0014"
+  },
+  {
+    "type": "CA_DAO",
+    "lang": "vi",
+    "text": "Đừng than phận khó ai ơi, còn da lông mọc còn chồi nảy cây.",
+    "author": null,
+    "source": "Ca dao Việt Nam",
+    "meaning": "Bớt than vãn trước nghịch cảnh và tin vào sức hồi sinh tự nhiên giúp lòng nhẹ nhàng bước tiếp.",
+    "license": "public-domain",
+    "tags": [
+      "an nhiên",
+      "kiên trì"
+    ],
+    "id": "CD-0015"
+  },
+  {
+    "type": "CA_DAO",
+    "lang": "vi",
+    "text": "Trăm năm bia đá thì mòn, ngàn năm bia miệng vẫn còn trơ trơ.",
+    "author": null,
+    "source": "Ca dao Việt Nam",
+    "meaning": "Nhắc mình cẩn trọng trong từng hành động vì nhân quả và dấu ấn để lại luôn bền lâu.",
+    "license": "public-domain",
+    "tags": [
+      "tỉnh thức",
+      "nhân quả"
+    ],
+    "id": "CD-0016"
+  },
+  {
+    "type": "CA_DAO",
+    "lang": "vi",
+    "text": "Nước lã mà vã nên hồ, tay không mà nổi cơ đồ mới ngoan.",
+    "author": null,
+    "source": "Ca dao Việt Nam",
+    "meaning": "Đi lên từ bàn tay trắng bằng sự bền bỉ rèn cho ta nội lực bình thản trước mọi thiếu thốn.",
+    "license": "public-domain",
+    "tags": [
+      "kiên trì",
+      "bản lĩnh"
+    ],
+    "id": "CD-0017"
+  },
+  {
+    "type": "CA_DAO",
+    "lang": "vi",
+    "text": "Anh em như thể tay chân, rách lành đùm bọc dở hay đỡ đần.",
+    "author": null,
+    "source": "Ca dao Việt Nam",
+    "meaning": "Chấp nhận cả lúc dở lúc hay của người thân giúp giữ trọn tình nghĩa trong gia đình.",
+    "license": "public-domain",
+    "tags": [
+      "bao dung",
+      "từ bi"
+    ],
+    "id": "CD-0018"
+  },
+  {
+    "type": "CA_DAO",
+    "lang": "vi",
+    "text": "Con người có tổ có tông, như cây có cội như sông có nguồn.",
+    "author": null,
+    "source": "Ca dao Việt Nam",
+    "meaning": "Ý thức mình là một nhánh nhỏ trong dòng chảy tổ tiên giúp buông bớt kiêu ngạo cá nhân.",
+    "license": "public-domain",
+    "tags": [
+      "biết ơn",
+      "khiêm nhường"
+    ],
+    "id": "CD-0019"
+  },
+  {
+    "type": "CA_DAO",
+    "lang": "vi",
+    "text": "Muốn sang thì bắc cầu kiều, muốn con hay chữ thì yêu lấy thầy.",
+    "author": null,
+    "source": "Ca dao Việt Nam",
+    "meaning": "Giữ lòng cung kính với người dẫn đường giúp việc học và tu tập có nền tảng vững chắc.",
+    "license": "public-domain",
+    "tags": [
+      "biết ơn",
+      "khiêm nhường"
+    ],
+    "id": "CD-0020"
+  },
+  {
+    "type": "CA_DAO",
+    "lang": "vi",
+    "text": "Cây khô đâu dễ mọc chồi, mẹ già đâu dễ ở đời với ta.",
+    "author": null,
+    "source": "Ca dao Việt Nam",
+    "meaning": "Nhận ra tính vô thường của thời gian nhắc ta yêu thương người thân ngay hôm nay.",
+    "license": "public-domain",
+    "tags": [
+      "vô thường",
+      "hiếu đạo"
+    ],
+    "id": "CD-0021"
+  },
+  {
+    "type": "CA_DAO",
+    "lang": "vi",
+    "text": "Ngó lên nuộc lạt mái nhà, bao nhiêu nuộc lạt nhớ ông bà bấy nhiêu.",
+    "author": null,
+    "source": "Ca dao Việt Nam",
+    "meaning": "Nhìn mái nhà đơn sơ với tâm tri ân khiến không gian sống thường nhật trở nên ấm áp.",
+    "license": "public-domain",
+    "tags": [
+      "biết ơn",
+      "chánh niệm"
+    ],
+    "id": "CD-0022"
+  },
+  {
+    "type": "CA_DAO",
+    "lang": "vi",
+    "text": "Gió đưa cành trúc la đà, tiếng chuông Trấn Vũ, canh gà Thọ Xương.",
+    "author": null,
+    "source": "Ca dao Việt Nam",
+    "meaning": "Lắng nghe tiếng gió, tiếng chuông buổi sớm đưa tâm trở về khoảnh khắc tĩnh lặng hiện tiền.",
+    "license": "public-domain",
+    "tags": [
+      "tĩnh tâm",
+      "chánh niệm"
+    ],
+    "id": "CD-0023"
+  },
+  {
+    "type": "CA_DAO",
+    "lang": "vi",
+    "text": "Trên đồng cạn dưới đồng sâu, chồng cày vợ cấy con trâu đi bừa.",
+    "author": null,
+    "source": "Ca dao Việt Nam",
+    "meaning": "Sự hòa hợp giản dị trong lao động hằng ngày nuôi dưỡng niềm vui an nhiên mộc mạc.",
+    "license": "public-domain",
+    "tags": [
+      "an nhiên",
+      "chánh niệm"
+    ],
+    "id": "CD-0024"
+  },
+  {
+    "type": "CA_DAO",
+    "lang": "vi",
+    "text": "Rủ nhau đi cấy đi cày, bây giờ khó nhọc có ngày phong lưu.",
+    "author": null,
+    "source": "Ca dao Việt Nam",
+    "meaning": "Bằng lòng chịu khó ở hiện tại với tâm thái vững vàng sẽ gặt hái sự thảnh thơi về sau.",
+    "license": "public-domain",
+    "tags": [
+      "kiên trì",
+      "nhẫn nại"
+    ],
+    "id": "CD-0025"
+  },
+  {
+    "type": "CA_DAO",
+    "lang": "vi",
+    "text": "Cày đồng đang buổi ban trưa, mồ hôi thánh thót như mưa ruộng cày.",
+    "author": null,
+    "source": "Ca dao Việt Nam",
+    "meaning": "Thấy giọt mồ hôi của người lao động giúp ta biết đủ và không lãng phí thành quả.",
+    "license": "public-domain",
+    "tags": [
+      "biết ơn",
+      "biết đủ"
+    ],
+    "id": "CD-0026"
+  },
+  {
+    "type": "CA_DAO",
+    "lang": "vi",
+    "text": "Ơn trời mưa nắng phải thì, nơi thì bừa cạn nơi thì cày sâu.",
+    "author": null,
+    "source": "Ca dao Việt Nam",
+    "meaning": "Sống thuận theo nhịp điệu tự nhiên và biết ơn trời đất giúp lòng thanh thản.",
+    "license": "public-domain",
+    "tags": [
+      "thuận tự nhiên",
+      "biết ơn"
+    ],
+    "id": "CD-0027"
+  },
+  {
+    "type": "CA_DAO",
+    "lang": "vi",
+    "text": "Ai ơi chớ bỏ ruộng hoang, bao nhiêu tấc đất tấc vàng bấy nhiêu.",
+    "author": null,
+    "source": "Ca dao Việt Nam",
+    "meaning": "Chăm chút từng khoảnh khắc hiện tại thay vì bỏ phí thời gian vào lo âu vô ích.",
+    "license": "public-domain",
+    "tags": [
+      "chánh niệm",
+      "biết đủ"
+    ],
+    "id": "CD-0028"
+  },
+  {
+    "type": "CA_DAO",
+    "lang": "vi",
+    "text": "Thân em như hạt mưa sa, hạt vào đài các hạt ra ruộng cày.",
+    "author": null,
+    "source": "Ca dao Việt Nam",
+    "meaning": "Nhìn sự ngẫu nhiên của số phận bằng tâm điềm tĩnh giúp ta chấp nhận và làm chủ hiện tại.",
+    "license": "public-domain",
+    "tags": [
+      "vô thường",
+      "an nhiên"
+    ],
+    "id": "CD-0029"
+  },
+  {
+    "type": "CA_DAO",
+    "lang": "vi",
+    "text": "Nước non lận đận một mình, thân cò lên thác xuống ghềnh bấy nay.",
+    "author": null,
+    "source": "Ca dao Việt Nam",
+    "meaning": "Nhận diện nỗi nhọc nhằn của phận người giúp đánh thức lòng trắc ẩn với mình và người khác.",
+    "license": "public-domain",
+    "tags": [
+      "từ bi",
+      "tỉnh thức"
+    ],
+    "id": "CD-0030"
+  },
+  {
+    "type": "CA_DAO",
+    "lang": "vi",
+    "text": "Con cò mà đi ăn đêm, đậu phải cành mềm lộn cổ xuống ao.",
+    "author": null,
+    "source": "Ca dao Việt Nam",
+    "meaning": "Thận trọng quan sát trước khi đặt niềm tin hay hành động giúp tránh vấp ngã vội vàng.",
+    "license": "public-domain",
+    "tags": [
+      "tỉnh thức",
+      "chánh niệm"
+    ],
+    "id": "CD-0031"
+  },
+  {
+    "type": "CA_DAO",
+    "lang": "vi",
+    "text": "Chớ nghe lời phỉnh tiếng phờ, thò tay vào lờ mắc nạn như chơi.",
+    "author": null,
+    "source": "Ca dao Việt Nam",
+    "meaning": "Giữ tâm sáng trước lời đường mật và ham muốn nhất thời giúp bảo toàn sự tự do.",
+    "license": "public-domain",
+    "tags": [
+      "tỉnh thức",
+      "buông bỏ"
+    ],
+    "id": "CD-0032"
+  },
+  {
+    "type": "CA_DAO",
+    "lang": "vi",
+    "text": "Chớ thấy áo rách mà cười, những giống gà nòi lông nó xác xơ.",
+    "author": null,
+    "source": "Ca dao Việt Nam",
+    "meaning": "Buông cái nhìn phán xét qua vẻ bề ngoài để tiếp xúc với giá trị thật bên trong mỗi người.",
+    "license": "public-domain",
+    "tags": [
+      "khiêm nhường",
+      "tỉnh thức"
+    ],
+    "id": "CD-0033"
+  },
+  {
+    "type": "CA_DAO",
+    "lang": "vi",
+    "text": "Chuông khánh còn chẳng ăn ai, nữa là mảnh chĩnh vứt ngoài bờ tre.",
+    "author": null,
+    "source": "Ca dao Việt Nam",
+    "meaning": "Biết mình nhỏ bé trước cõi đời giúp ta giữ sự khiêm nhường và bớt tự phụ.",
+    "license": "public-domain",
+    "tags": [
+      "khiêm nhường",
+      "tỉnh thức"
+    ],
+    "id": "CD-0034"
+  },
+  {
+    "type": "CA_DAO",
+    "lang": "vi",
+    "text": "Dù xây chín bậc phù đồ, không bằng làm phúc cứu cho một người.",
+    "author": null,
+    "source": "Ca dao Việt Nam",
+    "meaning": "Lòng từ bi thực tế giúp đỡ người đang khổ quý giá hơn mọi hình thức cầu kỳ.",
+    "license": "public-domain",
+    "tags": [
+      "từ bi",
+      "tu thân"
+    ],
+    "id": "CD-0035"
+  },
+  {
+    "type": "CA_DAO",
+    "lang": "vi",
+    "text": "Cá không ăn muối cá ươn, con cãi cha mẹ trăm đường con hư.",
+    "author": null,
+    "source": "Ca dao Việt Nam",
+    "meaning": "Lắng nghe lời khuyên từ người đi trước bằng tâm khiêm tốn giúp ta tránh nhiều lầm lạc.",
+    "license": "public-domain",
+    "tags": [
+      "khiêm nhường",
+      "hiếu đạo"
+    ],
+    "id": "CD-0036"
+  },
+  {
+    "type": "CA_DAO",
+    "lang": "vi",
+    "text": "Mỗi đêm mỗi thắp đèn trời, cầu cho cha mẹ sống đời với con.",
+    "author": null,
+    "source": "Ca dao Việt Nam",
+    "meaning": "Hướng tâm về sự bình an của người thân nuôi dưỡng tình thương sâu lắng mỗi ngày.",
+    "license": "public-domain",
+    "tags": [
+      "hiếu đạo",
+      "từ bi"
+    ],
+    "id": "CD-0037"
+  },
+  {
+    "type": "CA_DAO",
+    "lang": "vi",
+    "text": "Giàu thì lắm kẻ đón mời, khó thì chẳng thấy một người hỏi thăm.",
+    "author": null,
+    "source": "Ca dao Việt Nam",
+    "meaning": "Hiểu thói đời nóng lạnh giúp ta không quá say mê khi được khen hay buồn tủi lúc bị quên.",
+    "license": "public-domain",
+    "tags": [
+      "tỉnh thức",
+      "buông bỏ"
+    ],
+    "id": "CD-0038"
+  },
+  {
+    "type": "CA_DAO",
+    "lang": "vi",
+    "text": "Vàng thì thử lửa thử than, chuông kêu thử tiếng, người ngoan thử lời.",
+    "author": null,
+    "source": "Ca dao Việt Nam",
+    "meaning": "Cách ứng xử bình tĩnh qua lời nói bộc lộ chiều sâu tu dưỡng của mỗi con người.",
+    "license": "public-domain",
+    "tags": [
+      "tu thân",
+      "tĩnh tâm"
+    ],
+    "id": "CD-0039"
+  },
+  {
+    "type": "CA_DAO",
+    "lang": "vi",
+    "text": "Ở sao cho vừa lòng người, ở rộng người cười ở hẹp người chê.",
+    "author": null,
+    "source": "Ca dao Việt Nam",
+    "meaning": "Buông áp lực phải làm hài lòng tất cả để sống chân thật và nhẹ nhõm với chính mình.",
+    "license": "public-domain",
+    "tags": [
+      "buông bỏ",
+      "an nhiên"
+    ],
+    "id": "CD-0040"
+  },
+  {
+    "type": "CA_DAO",
+    "lang": "vi",
+    "text": "Chân mình thì lấm mê mê, lại cầm bó đuốc đi rê chân người.",
+    "author": null,
+    "source": "Ca dao Việt Nam",
+    "meaning": "Quay lại nhìn lỗi của bản thân trước khi soi mói người khác giúp tâm bớt phán xét.",
+    "license": "public-domain",
+    "tags": [
+      "tỉnh thức",
+      "khiêm nhường"
+    ],
+    "id": "CD-0041"
+  },
+  {
+    "type": "CA_DAO",
+    "lang": "vi",
+    "text": "Lên non mới biết non cao, lội sông mới biết lạch nào cạn sâu.",
+    "author": null,
+    "source": "Ca dao Việt Nam",
+    "meaning": "Trải nghiệm trực tiếp dạy ta sự khiêm tốn trước những điều rộng lớn hơn mình tưởng.",
+    "license": "public-domain",
+    "tags": [
+      "khiêm nhường",
+      "tỉnh thức"
+    ],
+    "id": "CD-0042"
+  },
+  {
+    "type": "CA_DAO",
+    "lang": "vi",
+    "text": "Có đi mới biết đường dài, ở nhà với mẹ biết ngày nào khôn.",
+    "author": null,
+    "source": "Ca dao Việt Nam",
+    "meaning": "Bước ra khỏi vùng an toàn bằng tâm thế học hỏi giúp nội tâm thêm trưởng thành và vững vàng.",
+    "license": "public-domain",
+    "tags": [
+      "tỉnh thức",
+      "bản lĩnh"
+    ],
+    "id": "CD-0043"
+  },
+  {
+    "type": "CA_DAO",
+    "lang": "vi",
+    "text": "Chiều chiều ra đứng ngõ sau, trông về quê mẹ ruột đau chín chiều.",
+    "author": null,
+    "source": "Ca dao Việt Nam",
+    "meaning": "Nhìn nhận nỗi nhớ thương một cách dịu dàng giúp ta trân quý cội nguồn và gia đình.",
+    "license": "public-domain",
+    "tags": [
+      "hiếu đạo",
+      "chánh niệm"
+    ],
+    "id": "CD-0044"
+  },
+  {
+    "type": "CA_DAO",
+    "lang": "vi",
+    "text": "Cây xanh thì lá cũng xanh, cha mẹ hiền lành để đức cho con.",
+    "author": null,
+    "source": "Ca dao Việt Nam",
+    "meaning": "Sống lương thiện hôm nay là cách lặng lẽ gieo hạt lành cho thế hệ mai sau.",
+    "license": "public-domain",
+    "tags": [
+      "nhân quả",
+      "tu thân"
+    ],
+    "id": "CD-0045"
+  },
+  {
+    "type": "CA_DAO",
+    "lang": "vi",
+    "text": "Chẳng thơm cũng thể hoa nhài, dẫu không thanh lịch cũng người Tràng An.",
+    "author": null,
+    "source": "Ca dao Việt Nam",
+    "meaning": "Giữ cốt cách điềm đạm và lòng tự trọng tự nhiên dù ở trong hoàn cảnh nào.",
+    "license": "public-domain",
+    "tags": [
+      "giữ tâm",
+      "tu thân"
+    ],
+    "id": "CD-0046"
+  },
+  {
+    "type": "CA_DAO",
+    "lang": "vi",
+    "text": "Mẹ già ở túp lều tranh, sớm thăm tối viếng mới đành dạ con.",
+    "author": null,
+    "source": "Ca dao Việt Nam",
+    "meaning": "Sự hiện diện ân cần bên người thân quan trọng hơn mọi vật chất xa hoa.",
+    "license": "public-domain",
+    "tags": [
+      "hiếu đạo",
+      "chánh niệm"
+    ],
+    "id": "CD-0047"
+  },
+  {
+    "type": "CA_DAO",
+    "lang": "vi",
+    "text": "Ai ơi đã quyết thì hành, đã đan thì lận tròn vành mới thôi.",
+    "author": null,
+    "source": "Ca dao Việt Nam",
+    "meaning": "Làm việc gì cũng trọn vẹn đến cùng với sự chú tâm sẽ đem lại bình yên nội tại.",
+    "license": "public-domain",
+    "tags": [
+      "kiên trì",
+      "chánh niệm"
+    ],
+    "id": "CD-0048"
+  },
+  {
+    "type": "CA_DAO",
+    "lang": "vi",
+    "text": "Thứ nhất là tu tại gia, thứ hai tu chợ, thứ ba tu chùa.",
+    "author": null,
+    "source": "Ca dao Việt Nam",
+    "meaning": "Thực hành tĩnh tâm và nhẫn nại ngay giữa gia đình và chợ đời là phép tu thiết thực nhất.",
+    "license": "public-domain",
+    "tags": [
+      "chánh niệm",
+      "tu thân"
+    ],
+    "id": "CD-0049"
+  },
+  {
+    "type": "CA_DAO",
+    "lang": "vi",
+    "text": "Trông cho chân cứng đá mềm, trời yên biển lặng mới yên tấm lòng.",
+    "author": null,
+    "source": "Ca dao Việt Nam",
+    "meaning": "Gửi gắm bình an cho người thân và giữ niềm tin vững chãi qua những ngày giông gió.",
+    "license": "public-domain",
+    "tags": [
+      "từ bi",
+      "tĩnh tâm"
+    ],
+    "id": "CD-0050"
+  },
+  {
+    "type": "CA_DAO",
+    "lang": "vi",
+    "text": "Đèn khoe đèn tỏ hơn trăng, đèn ra trước gió còn chăng hỡi đèn.",
+    "author": null,
+    "source": "Ca dao Việt Nam",
+    "meaning": "Nhắc ta buông bỏ tự mãn nhất thời vì mọi ánh sáng vay mượn đều mong manh trước gió.",
+    "license": "public-domain",
+    "tags": [
+      "khiêm nhường",
+      "vô thường"
+    ],
+    "id": "CD-0051"
+  },
+  {
+    "type": "CA_DAO",
+    "lang": "vi",
+    "text": "Trăng khoe trăng tỏ hơn đèn, cớ sao trăng phải chịu luồn đám mây.",
+    "author": null,
+    "source": "Ca dao Việt Nam",
+    "meaning": "Ai cũng có giới hạn riêng; thấy được điều đó giúp ta bớt kiêu ngạo và biết cảm thông.",
+    "license": "public-domain",
+    "tags": [
+      "khiêm nhường",
+      "tỉnh thức"
+    ],
+    "id": "CD-0052"
+  },
+  {
+    "type": "CA_DAO",
+    "lang": "vi",
+    "text": "Đá mòn nhưng dạ chẳng mòn, tào khê nước chảy hãy còn trơ trơ.",
+    "author": null,
+    "source": "Ca dao Việt Nam",
+    "meaning": "Thời gian bào mòn nhiều thứ bên ngoài, chỉ có tấm lòng chân thành và định tĩnh ở lại.",
+    "license": "public-domain",
+    "tags": [
+      "vô thường",
+      "giữ tâm"
+    ],
+    "id": "CD-0053"
+  },
+  {
+    "type": "CA_DAO",
+    "lang": "vi",
+    "text": "Chuồn chuồn bay thấp thì mưa, bay cao thì nắng, bay vừa thì râm.",
+    "author": null,
+    "source": "Ca dao Việt Nam",
+    "meaning": "Quan sát tinh tế những tín hiệu quanh mình giúp ta sống hòa nhịp với tự nhiên.",
+    "license": "public-domain",
+    "tags": [
+      "chánh niệm",
+      "thuận tự nhiên"
+    ],
+    "id": "CD-0054"
+  },
+  {
+    "type": "CA_DAO",
+    "lang": "vi",
+    "text": "Đêm tháng năm chưa nằm đã sáng, ngày tháng mười chưa cười đã tối.",
+    "author": null,
+    "source": "Ca dao Việt Nam",
+    "meaning": "Thời gian trôi nhanh không chờ đợi, nhắc ta trân trọng từng khoảnh khắc tỉnh thức.",
+    "license": "public-domain",
+    "tags": [
+      "vô thường",
+      "chánh niệm"
+    ],
+    "id": "CD-0055"
+  },
+  {
+    "type": "CA_DAO",
+    "lang": "vi",
+    "text": "Mẹ già như chuối chín cây, gió lay mẹ rụng con phải mồ côi.",
+    "author": null,
+    "source": "Ca dao Việt Nam",
+    "meaning": "Ý thức sâu về vô thường đánh thức lòng hiếu thảo và sự trân quý hiện tại.",
+    "license": "public-domain",
+    "tags": [
+      "vô thường",
+      "hiếu đạo"
+    ],
+    "id": "CD-0056"
+  },
+  {
+    "type": "CA_DAO",
+    "lang": "vi",
+    "text": "Tay bưng đĩa muối chấm gừng, gừng cay muối mặn xin đừng quên nhau.",
+    "author": null,
+    "source": "Ca dao Việt Nam",
+    "meaning": "Giữ trọn nghĩa tình dù trong bữa cơm đạm bạc là biểu hiện của tâm biết đủ và thủy chung.",
+    "license": "public-domain",
+    "tags": [
+      "biết đủ",
+      "biết ơn"
+    ],
+    "id": "CD-0057"
+  },
+  {
+    "type": "CA_DAO",
+    "lang": "vi",
+    "text": "Sáng trăng trải chiếu hai hàng, bên anh đọc sách bên nàng quay tơ.",
+    "author": null,
+    "source": "Ca dao Việt Nam",
+    "meaning": "Niềm vui sâu lắng có thể tìm thấy ngay trong khung cảnh lao động và học tập thanh bình.",
+    "license": "public-domain",
+    "tags": [
+      "an nhiên",
+      "tĩnh tâm"
+    ],
+    "id": "CD-0058"
+  },
+  {
+    "type": "CA_DAO",
+    "lang": "vi",
+    "text": "Anh đi anh nhớ quê nhà, nhớ canh rau muống nhớ cà dầm tương.",
+    "author": null,
+    "source": "Ca dao Việt Nam",
+    "meaning": "Những món ăn bình dị nhất lại neo giữ tâm hồn sâu sắc nhất khi ta sống biết đủ.",
+    "license": "public-domain",
+    "tags": [
+      "biết đủ",
+      "an nhiên"
+    ],
+    "id": "CD-0059"
+  },
+  {
+    "type": "CA_DAO",
+    "lang": "vi",
+    "text": "Ta về ta tắm ao ta, dù trong dù đục ao nhà vẫn hơn.",
+    "author": null,
+    "source": "Ca dao Việt Nam",
+    "meaning": "Quay về trân trọng những gì thuộc về mình giúp chấm dứt thói quen đứng núi này trông núi nọ.",
+    "license": "public-domain",
+    "tags": [
+      "biết đủ",
+      "an nhiên"
+    ],
+    "id": "CD-0060"
+  },
+  {
+    "type": "CA_DAO",
+    "lang": "vi",
+    "text": "Chẳng tham ruộng cả ao liền, chỉ tham cái bút cái nghiên anh đồ.",
+    "author": null,
+    "source": "Ca dao Việt Nam",
+    "meaning": "Đặt tri thức và nhân cách lên trên tài sản vật chất giúp tâm hồn thanh cao hơn.",
+    "license": "public-domain",
+    "tags": [
+      "buông bỏ",
+      "tu thân"
+    ],
+    "id": "CD-0061"
+  },
+  {
+    "type": "CA_DAO",
+    "lang": "vi",
+    "text": "Chẳng tham nhà ngói bức bàn, chỉ tham một nỗi anh chàng thật thà.",
+    "author": null,
+    "source": "Ca dao Việt Nam",
+    "meaning": "Sự chân thật giản dị mang lại cảm giác an toàn sâu sắc hơn mọi tiện nghi hào nhoáng.",
+    "license": "public-domain",
+    "tags": [
+      "chân thật",
+      "biết đủ"
+    ],
+    "id": "CD-0062"
+  },
+  {
+    "type": "CA_DAO",
+    "lang": "vi",
+    "text": "Làm người phải đắn phải đo, phải cân nặng nhẹ phải dò nông sâu.",
+    "author": null,
+    "source": "Ca dao Việt Nam",
+    "meaning": "Dừng lại quan sát và suy xét thấu đáo trước khi hành động là nền tảng của trí tuệ tỉnh thức.",
+    "license": "public-domain",
+    "tags": [
+      "tỉnh thức",
+      "chánh niệm"
+    ],
+    "id": "CD-0063"
+  },
+  {
+    "type": "CA_DAO",
+    "lang": "vi",
+    "text": "Cầm vàng mà lội qua sông, vàng rơi không tiếc tiếc công cầm vàng.",
+    "author": null,
+    "source": "Ca dao Việt Nam",
+    "meaning": "Học cách buông nhẹ những thứ đã rơi rụng thay vì ôm khư khư nỗi tiếc nuối trong lòng.",
+    "license": "public-domain",
+    "tags": [
+      "buông bỏ",
+      "an nhiên"
+    ],
+    "id": "CD-0064"
+  },
+  {
+    "type": "CA_DAO",
+    "lang": "vi",
+    "text": "Đói thì ăn ráy ăn khoai, chớ thấy lúa trổ tháng hai mà mừng.",
+    "author": null,
+    "source": "Ca dao Việt Nam",
+    "meaning": "Không vội mừng trước kết quả chưa chín muồi giúp tâm trí giữ được sự điềm đạm.",
+    "license": "public-domain",
+    "tags": [
+      "tĩnh tâm",
+      "nhẫn nại"
+    ],
+    "id": "CD-0065"
+  },
+  {
+    "type": "CA_DAO",
+    "lang": "vi",
+    "text": "Ăn được ngủ được là tiên, không ăn không ngủ mất tiền thêm lo.",
+    "author": null,
+    "source": "Ca dao Việt Nam",
+    "meaning": "Thân khỏe, tâm an và giấc ngủ bình yên chính là hạnh phúc lớn nhất của đời người.",
+    "license": "public-domain",
+    "tags": [
+      "an nhiên",
+      "biết đủ"
+    ],
+    "id": "CD-0066"
+  },
+  {
+    "type": "QUOTE",
+    "lang": "vi",
+    "text": "Ở đời vui đạo hãy tùy duyên, đói cứ ăn no, mệt ngủ yên.",
+    "author": "Trần Nhân Tông",
+    "source": "Cư Trần Lạc Đạo Phú",
+    "meaning": "Thực hành thiền ngay giữa sinh hoạt thường nhật: sống thuận duyên và trọn vẹn với từng nhu cầu giản dị.",
+    "license": "public-domain",
+    "tags": [
+      "thiền",
+      "an nhiên"
+    ],
+    "id": "QT-0001"
+  },
+  {
+    "type": "QUOTE",
+    "lang": "vi",
+    "text": "Trong nhà có báu thôi tìm kiếm, đối cảnh vô tâm chớ hỏi thiền.",
+    "author": "Trần Nhân Tông",
+    "source": "Cư Trần Lạc Đạo Phú",
+    "meaning": "Sự bình yên vốn sẵn trong tâm; giữ lòng không vướng mắc trước ngoại cảnh chính là thiền.",
+    "license": "public-domain",
+    "tags": [
+      "thiền",
+      "tĩnh tâm"
+    ],
+    "id": "QT-0002"
+  },
+  {
+    "type": "QUOTE",
+    "lang": "vi",
+    "text": "Mình ngồi thành thị, nết dùng sơn lâm.",
+    "author": "Trần Nhân Tông",
+    "source": "Cư Trần Lạc Đạo Phú",
+    "meaning": "Dù sống giữa chốn phồn hoa náo nhiệt vẫn giữ được nếp tâm thanh tịnh như nơi núi rừng.",
+    "license": "public-domain",
+    "tags": [
+      "thiền",
+      "giữ tâm"
+    ],
+    "id": "QT-0003"
+  },
+  {
+    "type": "QUOTE",
+    "lang": "vi",
+    "text": "Bụt ở trong nhà, chẳng phải tìm xa; đến cốc hay chỉn Bụt là ta.",
+    "author": "Trần Nhân Tông",
+    "source": "Cư Trần Lạc Đạo Phú",
+    "meaning": "Quay về thấu hiểu và chăm sóc tâm mình thay vì tìm kiếm sự cứu rỗi từ bên ngoài.",
+    "license": "public-domain",
+    "tags": [
+      "thiền",
+      "tỉnh thức"
+    ],
+    "id": "QT-0004"
+  },
+  {
+    "type": "QUOTE",
+    "lang": "vi",
+    "text": "Tịnh độ là lòng trong sạch, chớ còn ngờ hỏi đến Tây phương.",
+    "author": "Trần Nhân Tông",
+    "source": "Cư Trần Lạc Đạo Phú",
+    "meaning": "Cõi bình yên nằm ngay ở tâm trí trong sáng hiện tại chứ không ở một nơi xa xôi nào.",
+    "license": "public-domain",
+    "tags": [
+      "thiền",
+      "tĩnh tâm"
+    ],
+    "id": "QT-0005"
+  },
+  {
+    "type": "QUOTE",
+    "lang": "vi",
+    "text": "Di Đà là tính sáng soi, mựa phải nhọc nhằn tìm cực lạc.",
+    "author": "Trần Nhân Tông",
+    "source": "Cư Trần Lạc Đạo Phú",
+    "meaning": "Sự sáng suốt tự nhiên nơi mỗi người là nguồn an lạc sẵn có, không cần nhọc công truy cầu.",
+    "license": "public-domain",
+    "tags": [
+      "thiền",
+      "buông bỏ"
+    ],
+    "id": "QT-0006"
+  },
+  {
+    "type": "QUOTE",
+    "lang": "vi",
+    "text": "Tham ái nguồn dừng, chẳng còn nhớ đến câu danh lợi; thị phi tiếng lặng, được nhàn mà rỗi đến tai nghe.",
+    "author": "Trần Nhân Tông",
+    "source": "Cư Trần Lạc Đạo Phú",
+    "meaning": "Khi tham cầu danh lợi và bận tâm thị phi lắng xuống, tự nhiên sự thanh thản hiện diện.",
+    "license": "public-domain",
+    "tags": [
+      "buông bỏ",
+      "tĩnh tâm"
+    ],
+    "id": "QT-0007"
+  },
+  {
+    "type": "QUOTE",
+    "lang": "vi",
+    "text": "Dứt trừ nhân ngã thì hết kiêu căng, giữ được từ bi ấy là công đức.",
+    "author": "Trần Nhân Tông",
+    "source": "Cư Trần Lạc Đạo Phú",
+    "meaning": "Buông bớt chấp ngã phân biệt mình-người để lòng tự nhiên mở rộng với tình thương.",
+    "license": "public-domain",
+    "tags": [
+      "buông bỏ",
+      "từ bi"
+    ],
+    "id": "QT-0008"
+  },
+  {
+    "type": "QUOTE",
+    "lang": "vi",
+    "text": "Chớ bảo xuân tàn hoa rụng hết, đêm qua sân trước một nhành mai.",
+    "author": "Mãn Giác Thiền Sư",
+    "source": "Cáo Tật Thị Chúng",
+    "meaning": "Giữa vòng sinh diệt vô thường vẫn luôn có sức sống tĩnh lặng không mất đi nếu ta biết nhìn sâu.",
+    "license": "public-domain",
+    "tags": [
+      "thiền",
+      "vô thường"
+    ],
+    "id": "QT-0009"
+  },
+  {
+    "type": "QUOTE",
+    "lang": "vi",
+    "text": "Ta dại, ta tìm nơi vắng vẻ; người khôn, người đến chốn lao xao.",
+    "author": "Nguyễn Bỉnh Khiêm",
+    "source": "Bạch Vân Quốc Ngữ Thi",
+    "meaning": "Chủ động chọn sự tĩnh lặng giản dị thay vì chạy theo chen chúc hơn thua giúp tâm hồn tự do.",
+    "license": "public-domain",
+    "tags": [
+      "an nhiên",
+      "buông bỏ"
+    ],
+    "id": "QT-0010"
+  },
+  {
+    "type": "QUOTE",
+    "lang": "vi",
+    "text": "Thu ăn măng trúc, đông ăn giá; xuân tắm hồ sen, hạ tắm ao.",
+    "author": "Nguyễn Bỉnh Khiêm",
+    "source": "Bạch Vân Quốc Ngữ Thi",
+    "meaning": "Sống thuận theo bốn mùa với những thức ăn giản dị là bí quyết của tâm biết đủ.",
+    "license": "public-domain",
+    "tags": [
+      "biết đủ",
+      "thuận tự nhiên"
+    ],
+    "id": "QT-0011"
+  },
+  {
+    "type": "QUOTE",
+    "lang": "vi",
+    "text": "Một mai, một cuốc, một cần câu; thơ thẩn dầu ai vui thú nào.",
+    "author": "Nguyễn Bỉnh Khiêm",
+    "source": "Bạch Vân Quốc Ngữ Thi",
+    "meaning": "Không so bì với thú vui của người đời giúp ta giữ được nhịp sống thong dong của riêng mình.",
+    "license": "public-domain",
+    "tags": [
+      "an nhiên",
+      "tĩnh tâm"
+    ],
+    "id": "QT-0012"
+  },
+  {
+    "type": "QUOTE",
+    "lang": "vi",
+    "text": "Rượu, đến cội cây, ta sẽ uống; nhìn xem phú quý tựa chiêm bao.",
+    "author": "Nguyễn Bỉnh Khiêm",
+    "source": "Bạch Vân Quốc Ngữ Thi",
+    "meaning": "Nhận ra danh lợi rồi cũng qua như giấc mộng giúp ta nhẹ lòng không còn bám chấp.",
+    "license": "public-domain",
+    "tags": [
+      "buông bỏ",
+      "vô thường"
+    ],
+    "id": "QT-0013"
+  },
+  {
+    "type": "QUOTE",
+    "lang": "vi",
+    "text": "Còn bạc, còn tiền, còn đệ tử; hết cơm, hết rượu, hết ông tôi.",
+    "author": "Nguyễn Bỉnh Khiêm",
+    "source": "Bạch Vân Quốc Ngữ Thi",
+    "meaning": "Thấy rõ tính đổi thay của thói đời để không đặt hạnh phúc của mình vào sự tung hô bên ngoài.",
+    "license": "public-domain",
+    "tags": [
+      "tỉnh thức",
+      "buông bỏ"
+    ],
+    "id": "QT-0014"
+  },
+  {
+    "type": "QUOTE",
+    "lang": "vi",
+    "text": "Miệng thế nhọn hơn chông mác nhọn, lòng người quanh nữa nước non quanh.",
+    "author": "Nguyễn Bỉnh Khiêm",
+    "source": "Bạch Vân Quốc Ngữ Thi",
+    "meaning": "Quán chiếu sự phức tạp của đời để giữ lòng điềm tĩnh, bớt tổn thương trước lời ra tiếng vào.",
+    "license": "public-domain",
+    "tags": [
+      "tỉnh thức",
+      "tĩnh tâm"
+    ],
+    "id": "QT-0015"
+  },
+  {
+    "type": "QUOTE",
+    "lang": "vi",
+    "text": "Am trúc hiên mai ngày tháng qua, thị phi nào đến cõi yên hà.",
+    "author": "Nguyễn Trãi",
+    "source": "Quốc Âm Thi Tập",
+    "meaning": "Giữ không gian sống giản dị và tâm không vướng chuyện hơn thua giúp lòng nhẹ nhõm.",
+    "license": "public-domain",
+    "tags": [
+      "an nhiên",
+      "tĩnh tâm"
+    ],
+    "id": "QT-0016"
+  },
+  {
+    "type": "QUOTE",
+    "lang": "vi",
+    "text": "Ao cạn vớt bèo cấy muống, đìa thanh phát cỏ ương sen.",
+    "author": "Nguyễn Trãi",
+    "source": "Quốc Âm Thi Tập",
+    "meaning": "Chăm chút từng công việc đồng áng bình dị với tâm thảnh thơi mang lại niềm vui chân thực.",
+    "license": "public-domain",
+    "tags": [
+      "an nhiên",
+      "chánh niệm"
+    ],
+    "id": "QT-0017"
+  },
+  {
+    "type": "QUOTE",
+    "lang": "vi",
+    "text": "Kho thu phong nguyệt đầy qua nóc, thuyền chở yên hà nặng vạy then.",
+    "author": "Nguyễn Trãi",
+    "source": "Quốc Âm Thi Tập",
+    "meaning": "Khi biết thưởng thức gió mát trăng thanh, người không có nhiều của cải vẫn giàu có vô cùng.",
+    "license": "public-domain",
+    "tags": [
+      "biết đủ",
+      "an nhiên"
+    ],
+    "id": "QT-0018"
+  },
+  {
+    "type": "QUOTE",
+    "lang": "vi",
+    "text": "Nước biếc non xanh thuyền gối bãi, đêm thanh nguyệt bạc khách lên lầu.",
+    "author": "Nguyễn Trãi",
+    "source": "Quốc Âm Thi Tập",
+    "meaning": "Dừng lại chiêm ngưỡng vẻ tĩnh lặng của thiên nhiên giúp rửa sạch mỏi mệt của tâm trí.",
+    "license": "public-domain",
+    "tags": [
+      "tĩnh tâm",
+      "thuận tự nhiên"
+    ],
+    "id": "QT-0019"
+  },
+  {
+    "type": "QUOTE",
+    "lang": "vi",
+    "text": "Quét trúc bước qua lòng suối, thưởng mai về đạp bóng trăng.",
+    "author": "Nguyễn Trãi",
+    "source": "Quốc Âm Thi Tập",
+    "meaning": "Mỗi bước chân chậm rãi hòa cùng cây cỏ là một cách trở về với chánh niệm.",
+    "license": "public-domain",
+    "tags": [
+      "chánh niệm",
+      "an nhiên"
+    ],
+    "id": "QT-0020"
+  },
+  {
+    "type": "QUOTE",
+    "lang": "vi",
+    "text": "Việc nhân nghĩa cốt ở yên dân.",
+    "author": "Nguyễn Trãi",
+    "source": "Bình Ngô Đại Cáo",
+    "meaning": "Mọi hành động có giá trị đều hướng đến sự an ổn và bớt khổ cho cộng đồng.",
+    "license": "public-domain",
+    "tags": [
+      "từ bi",
+      "chính trực"
+    ],
+    "id": "QT-0021"
+  },
+  {
+    "type": "QUOTE",
+    "lang": "vi",
+    "text": "Đem đại nghĩa để thắng hung tàn, lấy chí nhân để thay cường bạo.",
+    "author": "Nguyễn Trãi",
+    "source": "Bình Ngô Đại Cáo",
+    "meaning": "Lấy sự công chính và lòng nhân ái làm sức mạnh thay cho bạo lực giúp giữ tâm không hận thù.",
+    "license": "public-domain",
+    "tags": [
+      "từ bi",
+      "chính trực"
+    ],
+    "id": "QT-0022"
+  },
+  {
+    "type": "QUOTE",
+    "lang": "vi",
+    "text": "Thiện căn ở tại lòng ta, chữ tâm kia mới bằng ba chữ tài.",
+    "author": "Nguyễn Du",
+    "source": "Truyện Kiều",
+    "meaning": "Gốc rễ an lạc nằm ở sự tu dưỡng tâm thiện hơn là phô diễn tài năng bên ngoài.",
+    "license": "public-domain",
+    "tags": [
+      "tu thân",
+      "giữ tâm"
+    ],
+    "id": "QT-0023"
+  },
+  {
+    "type": "QUOTE",
+    "lang": "vi",
+    "text": "Đã mang lấy nghiệp vào thân, cũng đừng trách lẫn trời gần trời xa.",
+    "author": "Nguyễn Du",
+    "source": "Truyện Kiều",
+    "meaning": "Nhận trách nhiệm về phần mình và ngừng oán trách giúp ta lấy lại sự bình thản.",
+    "license": "public-domain",
+    "tags": [
+      "nhân quả",
+      "buông bỏ"
+    ],
+    "id": "QT-0024"
+  },
+  {
+    "type": "QUOTE",
+    "lang": "vi",
+    "text": "Cảnh nào cảnh chẳng đeo sầu, người buồn cảnh có vui đâu bao giờ.",
+    "author": "Nguyễn Du",
+    "source": "Truyện Kiều",
+    "meaning": "Cách ta cảm nhận thế giới phản chiếu chính trạng thái nội tâm của ta lúc ấy.",
+    "license": "public-domain",
+    "tags": [
+      "tỉnh thức",
+      "giữ tâm"
+    ],
+    "id": "QT-0025"
+  },
+  {
+    "type": "QUOTE",
+    "lang": "vi",
+    "text": "Bắt phong trần phải phong trần, cho thanh cao mới được phần thanh cao.",
+    "author": "Nguyễn Du",
+    "source": "Truyện Kiều",
+    "meaning": "Hiểu lẽ vận hành cuộc đời giúp ta giữ phẩm chất bình tĩnh dù gặp cảnh thăng trầm.",
+    "license": "public-domain",
+    "tags": [
+      "an nhiên",
+      "nhẫn nại"
+    ],
+    "id": "QT-0026"
+  },
+  {
+    "type": "QUOTE",
+    "lang": "vi",
+    "text": "Tri túc tiện túc, đãi túc hà thời túc; tri nhàn tiện nhàn, đãi nhàn hà thời nhàn.",
+    "author": "Nguyễn Công Trứ",
+    "source": "Thơ Nguyễn Công Trứ",
+    "meaning": "Biết đủ thì ngay lúc này đã đủ, biết nhàn thì giữa bận rộn tâm vẫn có thể thảnh thơi.",
+    "license": "public-domain",
+    "tags": [
+      "biết đủ",
+      "an nhiên"
+    ],
+    "id": "QT-0027"
+  },
+  {
+    "type": "QUOTE",
+    "lang": "vi",
+    "text": "Ao thu lạnh lẽo nước trong veo, một chiếc thuyền câu bé tẻo teo.",
+    "author": "Nguyễn Khuyến",
+    "source": "Thu Điếu",
+    "meaning": "Vẻ đẹp tĩnh lặng của một mặt ao thu giúp ta cảm nhận sự lắng dịu của tâm trí.",
+    "license": "public-domain",
+    "tags": [
+      "tĩnh tâm",
+      "an nhiên"
+    ],
+    "id": "QT-0028"
+  },
+  {
+    "type": "QUOTE",
+    "lang": "vi",
+    "text": "Đường đi khó, không khó vì ngăn sông cách núi, mà khó vì lòng người ngại núi e sông.",
+    "author": "Nguyễn Bá Học",
+    "source": "Lời khuyên học trò",
+    "meaning": "Trở ngại lớn nhất thường nằm ở nỗi sợ trong tâm trí hơn là hoàn cảnh bên ngoài.",
+    "license": "public-domain",
+    "tags": [
+      "tỉnh thức",
+      "bản lĩnh"
+    ],
+    "id": "QT-0029"
+  },
+  {
+    "type": "QUOTE",
+    "lang": "vi",
+    "text": "Đạo có thể nói ra không phải là Đạo thường hằng; tên có thể gọi ra không phải là tên vĩnh cửu.",
+    "author": "Lão Tử",
+    "source": "Đạo Đức Kinh",
+    "meaning": "Không chấp chặt vào ngôn từ khái niệm giúp ta trực cảm chân lý bằng sự tĩnh lặng.",
+    "license": "public-domain",
+    "tags": [
+      "tĩnh tâm",
+      "buông bỏ"
+    ],
+    "id": "QT-0030"
+  },
+  {
+    "type": "QUOTE",
+    "lang": "vi",
+    "text": "Bậc thượng thiện tựa như nước: làm lợi cho vạn vật mà chẳng tranh giành.",
+    "author": "Lão Tử",
+    "source": "Đạo Đức Kinh",
+    "meaning": "Sống mềm mại, khiêm hạ và hữu ích như dòng nước giúp tâm không còn đối kháng.",
+    "license": "public-domain",
+    "tags": [
+      "thuận tự nhiên",
+      "khiêm nhường"
+    ],
+    "id": "QT-0031"
+  },
+  {
+    "type": "QUOTE",
+    "lang": "vi",
+    "text": "Công thành thân thoái, ấy là đạo trời.",
+    "author": "Lão Tử",
+    "source": "Đạo Đức Kinh",
+    "meaning": "Làm xong việc mà không bám víu vào công trạng giúp lòng luôn nhẹ nhõm tự do.",
+    "license": "public-domain",
+    "tags": [
+      "buông bỏ",
+      "khiêm nhường"
+    ],
+    "id": "QT-0032"
+  },
+  {
+    "type": "QUOTE",
+    "lang": "vi",
+    "text": "Người biết lắng lòng tĩnh lặng, như nước đục để yên rồi tự trong.",
+    "author": "Lão Tử",
+    "source": "Đạo Đức Kinh",
+    "meaning": "Khi tâm đang rối, dừng lại không khuấy động thêm thì sự sáng suốt sẽ tự trở về.",
+    "license": "public-domain",
+    "tags": [
+      "tĩnh tâm",
+      "buông bỏ"
+    ],
+    "id": "QT-0033"
+  },
+  {
+    "type": "QUOTE",
+    "lang": "vi",
+    "text": "Giữ lòng hư tĩnh đến tột cùng, gìn tâm yên định một mực.",
+    "author": "Lão Tử",
+    "source": "Đạo Đức Kinh",
+    "meaning": "Làm rỗng tâm khỏi tạp niệm và giữ sự định tĩnh là cách hồi phục năng lượng tinh thần.",
+    "license": "public-domain",
+    "tags": [
+      "tĩnh tâm",
+      "thiền"
+    ],
+    "id": "QT-0034"
+  },
+  {
+    "type": "QUOTE",
+    "lang": "vi",
+    "text": "Người kiễng chân thì không đứng vững; người bước sải dài thì không đi xa.",
+    "author": "Lão Tử",
+    "source": "Đạo Đức Kinh",
+    "meaning": "Gồng mình quá sức chỉ làm ta mau kiệt quệ; bước đi vừa sức mới giữ được sự bền lâu.",
+    "license": "public-domain",
+    "tags": [
+      "thuận tự nhiên",
+      "biết đủ"
+    ],
+    "id": "QT-0035"
+  },
+  {
+    "type": "QUOTE",
+    "lang": "vi",
+    "text": "Biết người là trí, tự biết mình là sáng; thắng người là có sức, thắng được mình mới thật mạnh.",
+    "author": "Lão Tử",
+    "source": "Đạo Đức Kinh",
+    "meaning": "Quan sát và làm chủ cảm xúc của chính mình là sức mạnh sâu xa nhất.",
+    "license": "public-domain",
+    "tags": [
+      "tỉnh thức",
+      "tu thân"
+    ],
+    "id": "QT-0036"
+  },
+  {
+    "type": "QUOTE",
+    "lang": "vi",
+    "text": "Biết đủ là giàu, giữ chí bền là mạnh.",
+    "author": "Lão Tử",
+    "source": "Đạo Đức Kinh",
+    "meaning": "Sự giàu có thực sự bắt đầu từ khoảnh khắc ta thấy mình đã đủ.",
+    "license": "public-domain",
+    "tags": [
+      "biết đủ",
+      "an nhiên"
+    ],
+    "id": "QT-0037"
+  },
+  {
+    "type": "QUOTE",
+    "lang": "vi",
+    "text": "Biết đủ thì không nhục, biết dừng thì không nguy, có thể bền lâu.",
+    "author": "Lão Tử",
+    "source": "Đạo Đức Kinh",
+    "meaning": "Biết điểm dừng đúng lúc bảo vệ sự an toàn và thanh thản của đời sống.",
+    "license": "public-domain",
+    "tags": [
+      "biết đủ",
+      "tỉnh thức"
+    ],
+    "id": "QT-0038"
+  },
+  {
+    "type": "QUOTE",
+    "lang": "vi",
+    "text": "Không họa nào lớn hơn không biết đủ; không lỗi nào lớn hơn lòng tham muốn.",
+    "author": "Lão Tử",
+    "source": "Đạo Đức Kinh",
+    "meaning": "Phần lớn bất an xuất phát từ tâm tham không đáy; bớt muốn là thêm bình yên.",
+    "license": "public-domain",
+    "tags": [
+      "buông bỏ",
+      "biết đủ"
+    ],
+    "id": "QT-0039"
+  },
+  {
+    "type": "QUOTE",
+    "lang": "vi",
+    "text": "Việc khó trong thiên hạ đều khởi từ chỗ dễ; việc lớn trong thiên hạ đều khởi từ chỗ nhỏ.",
+    "author": "Lão Tử",
+    "source": "Đạo Đức Kinh",
+    "meaning": "Chú tâm xử lý tốt những việc nhỏ ngay từ lúc chưa phức tạp giúp tâm không bị quá tải.",
+    "license": "public-domain",
+    "tags": [
+      "chánh niệm",
+      "kiên trì"
+    ],
+    "id": "QT-0040"
+  },
+  {
+    "type": "QUOTE",
+    "lang": "vi",
+    "text": "Đường đi ngàn dặm bắt đầu từ một bước chân.",
+    "author": "Lão Tử",
+    "source": "Đạo Đức Kinh",
+    "meaning": "Đừng choáng ngợp trước chặng đường dài; hãy đặt trọn tâm trí vào bước chân ngay lúc này.",
+    "license": "public-domain",
+    "tags": [
+      "chánh niệm",
+      "kiên trì"
+    ],
+    "id": "QT-0041"
+  },
+  {
+    "type": "QUOTE",
+    "lang": "vi",
+    "text": "Cứng mạnh thuộc về cõi chết, mềm dẻo thuộc về sự sống.",
+    "author": "Lão Tử",
+    "source": "Đạo Đức Kinh",
+    "meaning": "Tâm linh hoạt và biết nương theo hoàn cảnh giúp ta không gãy đổ trước biến cố.",
+    "license": "public-domain",
+    "tags": [
+      "thuận tự nhiên",
+      "buông bỏ"
+    ],
+    "id": "QT-0042"
+  },
+  {
+    "type": "QUOTE",
+    "lang": "vi",
+    "text": "Lời chân thật không hoa mỹ, lời hoa mỹ không chân thật.",
+    "author": "Lão Tử",
+    "source": "Đạo Đức Kinh",
+    "meaning": "Trở về với sự mộc mạc chân thành giúp ta bớt bị đánh lừa bởi vẻ ngoài hào nhoáng.",
+    "license": "public-domain",
+    "tags": [
+      "chân thật",
+      "tỉnh thức"
+    ],
+    "id": "QT-0043"
+  },
+  {
+    "type": "QUOTE",
+    "lang": "vi",
+    "text": "Trời đất cùng ta sinh ra, vạn vật cùng ta là một.",
+    "author": "Trang Tử",
+    "source": "Nam Hoa Kinh",
+    "meaning": "Buông bỏ ranh giới tách biệt giữa ta và thế giới mở ra cảm giác hòa điệu sâu sắc.",
+    "license": "public-domain",
+    "tags": [
+      "thuận tự nhiên",
+      "tĩnh tâm"
+    ],
+    "id": "QT-0044"
+  },
+  {
+    "type": "QUOTE",
+    "lang": "vi",
+    "text": "Tình bạn của người quân tử nhạt mà trong như nước, tình giao của kẻ tiểu nhân ngọt như rượu mới.",
+    "author": "Trang Tử",
+    "source": "Nam Hoa Kinh",
+    "meaning": "Các mối quan hệ bền vững dựa trên sự chân thành giản dị chứ không phải lợi ích nồng nhiệt nhất thời.",
+    "license": "public-domain",
+    "tags": [
+      "an nhiên",
+      "chân thật"
+    ],
+    "id": "QT-0045"
+  },
+  {
+    "type": "QUOTE",
+    "lang": "vi",
+    "text": "Đời người có hạn mà tri thức thì vô hạn; lấy cái hữu hạn đuổi theo cái vô hạn thì mệt mỏi lắm thay.",
+    "author": "Trang Tử",
+    "source": "Nam Hoa Kinh",
+    "meaning": "Biết chọn lọc điều thực sự cần thiết giúp tâm trí thoát khỏi nỗi lo chạy theo mọi thông tin.",
+    "license": "public-domain",
+    "tags": [
+      "buông bỏ",
+      "biết đủ"
+    ],
+    "id": "QT-0046"
+  },
+  {
+    "type": "QUOTE",
+    "lang": "vi",
+    "text": "Thuyền không xuôi dòng, dù có đâm vào thuyền khác cũng chẳng khiến ai nổi giận.",
+    "author": "Trang Tử",
+    "source": "Nam Hoa Kinh",
+    "meaning": "Làm rỗng bản ngã kiêu căng giúp ta đi qua va chạm đời thường mà không gây thêm oán giận.",
+    "license": "public-domain",
+    "tags": [
+      "buông bỏ",
+      "nhẫn nại"
+    ],
+    "id": "QT-0047"
+  },
+  {
+    "type": "QUOTE",
+    "lang": "vi",
+    "text": "Đừng nghe bằng tai mà hãy nghe bằng tâm; đừng nghe bằng tâm mà hãy lắng nghe bằng khí thanh tịnh.",
+    "author": "Trang Tử",
+    "source": "Nam Hoa Kinh",
+    "meaning": "Lắng nghe trong trạng thái tâm rỗng lặng không phán xét giúp ta chạm vào bản chất sự việc.",
+    "license": "public-domain",
+    "tags": [
+      "tĩnh tâm",
+      "chánh niệm"
+    ],
+    "id": "QT-0048"
+  },
+  {
+    "type": "QUOTE",
+    "lang": "vi",
+    "text": "Lòng thánh nhân tĩnh lặng tựa mặt gương soi chiếu trời đất, như mặt nước phẳng lặng làm chuẩn mực.",
+    "author": "Trang Tử",
+    "source": "Nam Hoa Kinh",
+    "meaning": "Tâm lắng trong như mặt nước không gợn sóng có thể phản chiếu thực tại một cách trung thực.",
+    "license": "public-domain",
+    "tags": [
+      "tĩnh tâm",
+      "tỉnh thức"
+    ],
+    "id": "QT-0049"
+  },
+  {
+    "type": "QUOTE",
+    "lang": "vi",
+    "text": "Học mà không suy nghĩ thì mù mờ; suy nghĩ mà không học thì nghi hoặc.",
+    "author": "Khổng Tử",
+    "source": "Luận Ngữ",
+    "meaning": "Kết hợp lắng nghe tiếp thu với sự chiêm nghiệm tỉnh táo giúp trí tuệ vững vàng hơn.",
+    "license": "public-domain",
+    "tags": [
+      "tỉnh thức",
+      "tu thân"
+    ],
+    "id": "QT-0050"
+  },
+  {
+    "type": "QUOTE",
+    "lang": "vi",
+    "text": "Biết thì nói là biết, không biết thì nói là không biết, ấy mới thật là biết.",
+    "author": "Khổng Tử",
+    "source": "Luận Ngữ",
+    "meaning": "Thành thật nhận phần mình chưa biết là dấu hiệu của sự trưởng thành và tâm khiêm cung.",
+    "license": "public-domain",
+    "tags": [
+      "khiêm nhường",
+      "chân thật"
+    ],
+    "id": "QT-0051"
+  },
+  {
+    "type": "QUOTE",
+    "lang": "vi",
+    "text": "Điều mình không muốn, chớ làm cho người khác.",
+    "author": "Khổng Tử",
+    "source": "Luận Ngữ",
+    "meaning": "Đặt mình vào vị trí người khác trước khi hành động là nền tảng của lòng từ ái.",
+    "license": "public-domain",
+    "tags": [
+      "từ bi",
+      "bao dung"
+    ],
+    "id": "QT-0052"
+  },
+  {
+    "type": "QUOTE",
+    "lang": "vi",
+    "text": "Người quân tử cầu ở mình, kẻ tiểu nhân cầu ở người.",
+    "author": "Khổng Tử",
+    "source": "Luận Ngữ",
+    "meaning": "Quay về rèn sửa chính mình thay vì đòi hỏi người khác thay đổi mang lại sự tự chủ bình an.",
+    "license": "public-domain",
+    "tags": [
+      "tu thân",
+      "tỉnh thức"
+    ],
+    "id": "QT-0053"
+  },
+  {
+    "type": "QUOTE",
+    "lang": "vi",
+    "text": "Ba người cùng đi, tất có người làm thầy ta; chọn điều thiện của họ mà theo, thấy điều chưa thiện thì tự sửa mình.",
+    "author": "Khổng Tử",
+    "source": "Luận Ngữ",
+    "meaning": "Ai ta gặp cũng có thể là tấm gương giúp ta nhìn lại mình bằng thái độ khiêm tốn.",
+    "license": "public-domain",
+    "tags": [
+      "khiêm nhường",
+      "tỉnh thức"
+    ],
+    "id": "QT-0054"
+  },
+  {
+    "type": "QUOTE",
+    "lang": "vi",
+    "text": "Quân tử thản nhiên thanh thản, tiểu nhân thường lo âu buồn bực.",
+    "author": "Khổng Tử",
+    "source": "Luận Ngữ",
+    "meaning": "Sống ngay thẳng và không mưu tính vụ lợi giúp tâm hồn luôn rộng mở thanh thản.",
+    "license": "public-domain",
+    "tags": [
+      "an nhiên",
+      "chính trực"
+    ],
+    "id": "QT-0055"
+  },
+  {
+    "type": "QUOTE",
+    "lang": "vi",
+    "text": "Có lỗi mà không sửa, thế mới thực là có lỗi.",
+    "author": "Khổng Tử",
+    "source": "Luận Ngữ",
+    "meaning": "Can đảm nhận sai và nhẹ nhàng điều chỉnh tốt hơn nhiều so với cố chấp tự vệ.",
+    "license": "public-domain",
+    "tags": [
+      "tu thân",
+      "tỉnh thức"
+    ],
+    "id": "QT-0056"
+  },
+  {
+    "type": "QUOTE",
+    "lang": "vi",
+    "text": "Người trí không nghi hoặc, người nhân không lo âu, người dũng không sợ hãi.",
+    "author": "Khổng Tử",
+    "source": "Luận Ngữ",
+    "meaning": "Sáng suốt, nhân hậu và can đảm giải phóng tâm trí khỏi hoang mang và sợ hãi.",
+    "license": "public-domain",
+    "tags": [
+      "tĩnh tâm",
+      "bản lĩnh"
+    ],
+    "id": "QT-0057"
+  },
+  {
+    "type": "QUOTE",
+    "lang": "vi",
+    "text": "Không lo người không biết đến mình, chỉ lo mình không có tài đức gì đáng biết.",
+    "author": "Khổng Tử",
+    "source": "Luận Ngữ",
+    "meaning": "Thu tâm khỏi việc tìm kiếm sự công nhận bên ngoài để tập trung vun bồi giá trị thật.",
+    "license": "public-domain",
+    "tags": [
+      "khiêm nhường",
+      "tu thân"
+    ],
+    "id": "QT-0058"
+  },
+  {
+    "type": "QUOTE",
+    "lang": "vi",
+    "text": "Quân tử hòa mà không hùa theo, tiểu nhân hùa theo mà không hòa.",
+    "author": "Khổng Tử",
+    "source": "Luận Ngữ",
+    "meaning": "Giữ thái độ hòa nhã với mọi người nhưng vẫn giữ vững sự tỉnh táo bên trong.",
+    "license": "public-domain",
+    "tags": [
+      "hòa hợp",
+      "chính trực"
+    ],
+    "id": "QT-0059"
+  },
+  {
+    "type": "QUOTE",
+    "lang": "vi",
+    "text": "Giàu sang không thể làm mê hoặc, nghèo hèn không thể làm lay chuyển, uy vũ không thể khuất phục.",
+    "author": "Mạnh Tử",
+    "source": "Mạnh Tử",
+    "meaning": "Giữ tâm thế độc lập vững vàng trước cả cám dỗ lẫn áp lực của hoàn cảnh.",
+    "license": "public-domain",
+    "tags": [
+      "bản lĩnh",
+      "giữ tâm"
+    ],
+    "id": "QT-0060"
+  },
+  {
+    "type": "QUOTE",
+    "lang": "vi",
+    "text": "Làm việc không thành công, hãy quay lại xét nơi chính mình.",
+    "author": "Mạnh Tử",
+    "source": "Mạnh Tử",
+    "meaning": "Dừng phản ứng đổ lỗi và tự soi xét hành động của bản thân mở ra hướng sửa đổi thực tế.",
+    "license": "public-domain",
+    "tags": [
+      "tỉnh thức",
+      "tu thân"
+    ],
+    "id": "QT-0061"
+  },
+  {
+    "type": "QUOTE",
+    "lang": "vi",
+    "text": "Xưa nay vốn không một vật, nơi nào dính bụi trần.",
+    "author": "Huệ Năng",
+    "source": "Pháp Bảo Đàn Kinh",
+    "meaning": "Khi không bám chấp vào ý niệm đúng sai hơn thua, phiền não không có chỗ bám vào tâm.",
+    "license": "public-domain",
+    "tags": [
+      "thiền",
+      "buông bỏ"
+    ],
+    "id": "QT-0062"
+  },
+  {
+    "type": "QUOTE",
+    "lang": "vi",
+    "text": "Lòng mê thì kinh chuyển ta; lòng ngộ thì ta chuyển kinh.",
+    "author": "Huệ Năng",
+    "source": "Pháp Bảo Đàn Kinh",
+    "meaning": "Tri thức chỉ thực sự hữu ích khi ta dùng nó với sự tỉnh thức thay vì bám vào câu chữ máy móc.",
+    "license": "public-domain",
+    "tags": [
+      "thiền",
+      "tỉnh thức"
+    ],
+    "id": "QT-0063"
+  },
+  {
+    "type": "QUOTE",
+    "lang": "vi",
+    "text": "Phật pháp tại thế gian, chẳng lìa thế gian mà giác ngộ.",
+    "author": "Huệ Năng",
+    "source": "Pháp Bảo Đàn Kinh",
+    "meaning": "Sự tỉnh thức và an lạc không nằm ngoài cuộc sống thường ngày đầy thử thách này.",
+    "license": "public-domain",
+    "tags": [
+      "thiền",
+      "chánh niệm"
+    ],
+    "id": "QT-0064"
+  },
+  {
+    "type": "QUOTE",
+    "lang": "vi",
+    "text": "Tâm dẫn đầu các pháp, tâm làm chủ, tâm tạo tác.",
+    "author": "Đức Phật",
+    "source": "Kinh Pháp Cú",
+    "meaning": "Chăm sóc và giữ gìn từng ý niệm trong tâm là gốc rễ của bình an hay khổ đau.",
+    "license": "public-domain",
+    "tags": [
+      "tỉnh thức",
+      "giữ tâm"
+    ],
+    "id": "QT-0065"
+  },
+  {
+    "type": "QUOTE",
+    "lang": "vi",
+    "text": "Hận thù không thể diệt được hận thù; chỉ có tình thương mới diệt được hận thù, đó là định luật ngàn đời.",
+    "author": "Đức Phật",
+    "source": "Kinh Pháp Cú",
+    "meaning": "Đáp lại oán giận bằng lòng bao dung giúp cắt đứt vòng xoáy khổ đau cho chính mình trước tiên.",
+    "license": "public-domain",
+    "tags": [
+      "từ bi",
+      "buông bỏ"
+    ],
+    "id": "QT-0066"
+  },
+  {
+    "type": "QUOTE",
+    "lang": "vi",
+    "text": "Chiến thắng ngàn vạn quân thù không bằng tự chiến thắng chính mình; tự thắng mình là chiến công oanh liệt nhất.",
+    "author": "Đức Phật",
+    "source": "Kinh Pháp Cú",
+    "meaning": "Chuyển hóa được cơn giận, lòng tham và sự lười biếng của bản thân là thành tựu lớn nhất.",
+    "license": "public-domain",
+    "tags": [
+      "tu thân",
+      "tỉnh thức"
+    ],
+    "id": "QT-0067"
+  },
+  {
+    "type": "QUOTE",
+    "lang": "vi",
+    "text": "Không làm các điều ác, gắng làm các việc lành, giữ tâm ý trong sạch: đó là lời chư Phật dạy.",
+    "author": "Đức Phật",
+    "source": "Kinh Pháp Cú",
+    "meaning": "Con đường bình an gói gọn trong ba điều: tránh tổn hại, nuôi dưỡng thiện lành và gạn lọc tâm ý.",
+    "license": "public-domain",
+    "tags": [
+      "tu thân",
+      "giữ tâm"
+    ],
+    "id": "QT-0068"
+  },
+  {
+    "type": "QUOTE",
+    "lang": "vi",
+    "text": "Không có tài sản nào quý bằng sự biết đủ.",
+    "author": "Đức Phật",
+    "source": "Kinh Pháp Cú",
+    "meaning": "Người biết đủ với những gì mình có luôn giàu có và thảnh thơi hơn người mãi chạy theo sở hữu.",
+    "license": "public-domain",
+    "tags": [
+      "biết đủ",
+      "an nhiên"
+    ],
+    "id": "QT-0069"
+  },
+  {
+    "type": "QUOTE",
+    "lang": "vi",
+    "text": "Bậc trí giữa đời như tảng đá vững chãi, không lay động trước gió khen chê.",
+    "author": "Đức Phật",
+    "source": "Kinh Pháp Cú",
+    "meaning": "Tập giữ sự vững vàng trước lời tán dương hay chỉ trích giúp tâm không bị ngoại cảnh dẫn dắt.",
+    "license": "public-domain",
+    "tags": [
+      "tĩnh tâm",
+      "bản lĩnh"
+    ],
+    "id": "QT-0070"
+  },
+  {
+    "type": "QUOTE",
+    "lang": "vi",
+    "text": "Chớ xem thường điều thiện nhỏ mà cho rằng không đem lại phước báo; từng giọt nước rơi lâu ngày cũng đầy bình.",
+    "author": "Đức Phật",
+    "source": "Kinh Pháp Cú",
+    "meaning": "Mỗi cử chỉ tử tế và mỗi hơi thở chánh niệm nhỏ đều tích lũy thành sự bình an lớn.",
+    "license": "public-domain",
+    "tags": [
+      "kiên trì",
+      "nhân quả"
+    ],
+    "id": "QT-0071"
+  },
+  {
+    "type": "QUOTE",
+    "lang": "vi",
+    "text": "Tự mình là nơi nương tựa của chính mình, còn ai khác có thể là nơi nương tựa?",
+    "author": "Đức Phật",
+    "source": "Kinh Pháp Cú",
+    "meaning": "Quay về xây dựng sự vững chãi từ bên trong thay vì lệ thuộc hoàn toàn vào sự nâng đỡ bên ngoài.",
+    "license": "public-domain",
+    "tags": [
+      "tỉnh thức",
+      "bản lĩnh"
+    ],
+    "id": "QT-0072"
   }
 ]
