@@ -24,6 +24,9 @@ it('preserves valid values and canonicalizes the source order', () => {
       triggerMode: 'context-menu',
       provider: 'chrome-builtin',
       customEndpoint: ''
+    },
+    radar: {
+      feedUrl: ''
     }
   };
   expect(normalizeSettings(input, 'en')).toEqual({ ...input, sources: ['QUOTE', 'TUC_NGU'] });
@@ -63,4 +66,22 @@ it('normalizes quick translate preferences and rejects unsafe endpoints', () => 
     }
   }, 'en');
   expect(withSafeEndpoint.translate.customEndpoint).toBe('https://translate.example.com/api');
+});
+
+it('normalizes radar.feedUrl and allows https or localhost while rejecting unsafe URLs', () => {
+  expect(normalizeSettings({
+    radar: { feedUrl: 'https://aha-mind-agent.example.com/api/ai-radar/feed.json' }
+  }, 'en').radar.feedUrl).toBe('https://aha-mind-agent.example.com/api/ai-radar/feed.json');
+
+  expect(normalizeSettings({
+    radar: { feedUrl: 'http://localhost:8000/api/ai-radar/feed.json' }
+  }, 'en').radar.feedUrl).toBe('http://localhost:8000/api/ai-radar/feed.json');
+
+  expect(normalizeSettings({
+    radar: { feedUrl: 'javascript:alert(1)' }
+  }, 'en').radar.feedUrl).toBe('');
+
+  expect(normalizeSettings({
+    radar: { feedUrl: 'http://insecure.example.com/feed.json' }
+  }, 'en').radar.feedUrl).toBe('');
 });

@@ -1,13 +1,15 @@
-import { expect, it } from 'vitest';
+import { expect, it, vi } from 'vitest';
 import {
   AI_PROVIDERS,
   AI_TOPICS,
+  COMMUNITY_SOURCES,
   classifyAndScoreNews,
   filterNews,
   filterNewsByProvider,
   loadLocalAiNews,
   normalizeNewsItems,
-  parseFeedXml
+  parseFeedXml,
+  syncAiNewsFeeds
 } from '../../extension/lib/ai-news.js';
 
 it('exposes the 5 major AI providers and 4 technical topics', () => {
@@ -69,4 +71,99 @@ it('loads cached news first and falls back to local snapshot without external ne
   const cachedResult = await loadLocalAiNews(cachedStorage, async () => []);
   expect(cachedResult.source).toBe('cache');
   expect(cachedResult.items[0].id).toBe('c1');
+});
+
+it('normalizes v2 agent envelope with community sources, author, engagement, counterTake and filters by community/official', () => {
+  expect(COMMUNITY_SOURCES.map(s => s.id)).toContain('hn');
+  const items = normalizeNewsItems({
+    version: 2,
+    generatedAt: '2026-12-18T12:00:00Z',
+    items: [
+      {
+        id: 'hn:100',
+        sourceType: 'community',
+        source: 'hn',
+        provider: 'community',
+        author: 'simonw',
+        engagement: '412 pts · 189 comments',
+        topic: 'agent',
+        title: 'Production coding agents post-mortem',
+        whyItMatters: 'Context rot causes more failures than reasoning.',
+        counterTake: 'Scoped sub-15m tasks still work well.',
+        url: 'https://news.ycombinator.com/item?id=100',
+        publishedAt: '2026-12-18T08:00:00Z',
+        signalScore: 92
+      },
+      {
+        id: 'claude:200',
+        sourceType: 'official',
+        source: 'claude',
+        provider: 'claude',
+        author: 'Anthropic',
+        topic: 'dev',
+        title: 'Prompt caching update',
+        whyItMatters: 'Cuts repeated tool-schema cost.',
+        url: 'https://www.anthropic.com/news/prompt-caching-update',
+        publishedAt: '2026-12-18T06:00:00Z',
+        signalScore: 84
+      }
+    ]
+  });
+
+  expect(items).toHaveLength(2);
+  expect(items[0]).toMatchObject({
+    id: 'hn:100',
+    sourceType: 'community',
+    source: 'hn',
+    provider: 'community',
+    author: 'simonw',
+    engagement: '412 pts · 189 comments',
+    counterTake: 'Scoped sub-15m tasks still work well.'
+  });
+  expect(filterNewsByProvider(items, 'community').map(i => i.id)).toEqual(['hn:100']);
+  expect(filterNewsByProvider(items, 'official').map(i => i.id)).toEqual(['claude:200']);
+  expect(filterNews(items, { provider: 'community', topic: 'agent' }).map(i => i.id)).toEqual(['hn:100']);
+});
+
+it('syncAiNewsFeeds fetches custom aha-mind-agent v2 endpoint cleanly without diluting with snapshot', async () => {
+  const storageSet = vi.fn(async () => {});
+  const fetchMock = vi.fn(async () => ({
+    ok: true,
+    json: async () => ({
+      version: 2,
+      generatedAt: '2026-12-18T12:00:00Z',
+      items: [
+        {
+          id: 'reddit:abc',
+          sourceType: 'community',
+          source: 'reddit',
+          provider: 'community',
+          author: 'r/LocalLLaMA',
+          engagement: '310 upvotes',
+          topic: 'research',
+          title: 'Quantized 70B benchmark reality check',
+          whyItMatters: '4-bit AWQ holds up on coding tasks.',
+          counterTake: 'Long-context recall drops noticeably past 32k.',
+          url: 'https://www.reddit.com/r/LocalLLaMA/comments/abc',
+          publishedAt: '2026-12-18T10:00:00Z',
+          signalScore: 90
+        }
+      ]
+    })
+  }));
+  const loadSnapshot = vi.fn(async () => [
+    { id: 'old:1', provider: 'meta', title: 'Old Snapshot', url: 'https://ai.meta.com/blog/old', publishedAt: '2026-12-01T00:00:00Z' }
+  ]);
+
+  const res = await syncAiNewsFeeds(
+    { set: storageSet },
+    fetchMock,
+    loadSnapshot,
+    'https://aha-mind-agent.example.com/api/ai-radar/feed.json'
+  );
+
+  expect(fetchMock).toHaveBeenCalledWith('https://aha-mind-agent.example.com/api/ai-radar/feed.json');
+  expect(res.items.map(i => i.id)).toEqual(['reddit:abc']);
+  expect(loadSnapshot).not.toHaveBeenCalled();
+  expect(storageSet).toHaveBeenCalledTimes(1);
 });

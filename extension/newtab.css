@@ -81,6 +81,14 @@
   --badge-xai-fg: #ffffff;
   --badge-chatgpt-bg: #0d6e66;
   --badge-chatgpt-fg: #ffffff;
+  --badge-community-bg: #5b21b6;
+  --badge-community-fg: #ffffff;
+  --badge-hn-bg: #9a3412;
+  --badge-hn-fg: #ffffff;
+  --badge-reddit-bg: #991b1b;
+  --badge-reddit-fg: #ffffff;
+  --badge-youtube-bg: #881337;
+  --badge-youtube-fg: #ffffff;
 }
 
 :root[data-palette="1"] {
@@ -143,6 +151,14 @@
   --badge-xai-fg: #122a2a;
   --badge-chatgpt-bg: #6de0d4;
   --badge-chatgpt-fg: #0a2422;
+  --badge-community-bg: #ddd6fe;
+  --badge-community-fg: #1e1b4b;
+  --badge-hn-bg: #fed7aa;
+  --badge-hn-fg: #431407;
+  --badge-reddit-bg: #fecaca;
+  --badge-reddit-fg: #450a0a;
+  --badge-youtube-bg: #fecdd3;
+  --badge-youtube-fg: #4c0519;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -470,6 +486,36 @@ button:disabled {
 .ai-badge[data-provider="meta"] { background: var(--badge-meta-bg); color: var(--badge-meta-fg); }
 .ai-badge[data-provider="xai"] { background: var(--badge-xai-bg); color: var(--badge-xai-fg); }
 .ai-badge[data-provider="chatgpt"] { background: var(--badge-chatgpt-bg); color: var(--badge-chatgpt-fg); }
+.ai-badge[data-provider="hn"] { background: var(--badge-hn-bg); color: var(--badge-hn-fg); }
+.ai-badge[data-provider="reddit"] { background: var(--badge-reddit-bg); color: var(--badge-reddit-fg); }
+.ai-badge[data-provider="youtube"] { background: var(--badge-youtube-bg); color: var(--badge-youtube-fg); }
+.ai-badge[data-provider="x"],
+.ai-badge[data-provider="devto"],
+.ai-badge[data-provider="github"],
+.ai-badge[data-provider="polymarket"],
+.ai-badge[data-provider="community"] { background: var(--badge-community-bg); color: var(--badge-community-fg); }
+
+.ai-news-meta-line {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: .72rem;
+  color: var(--muted);
+}
+
+.ai-news-counter {
+  margin: 0;
+  padding: .3rem .5rem;
+  border-inline-start: 3px solid var(--accent);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: .8rem;
+}
+
+.ai-news-counter-label {
+  font-family: var(--mono);
+  font-weight: 700;
+  color: var(--accent-text);
+}
 
 .ai-news-date {
   font-family: var(--mono);

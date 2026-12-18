@@ -10,6 +10,15 @@ import translateCss from './translate.css';
 
 const ROOT_ID = 'freshmind-translate-root';
 const MAX_CHARS = 1000;
+let mountedHost = null;
+
+function ensureHostConnected() {
+  const host = mountedHost || document.getElementById(ROOT_ID);
+  if (host && !host.isConnected) {
+    (document.documentElement || document.body)?.appendChild(host);
+  }
+  return host;
+}
 
 function msg(key, fallback) {
   try {
@@ -66,6 +75,8 @@ function TranslateOverlay() {
   const [popover, setPopover] = useState(null);
   const [copied, setCopied] = useState(false);
   const prewarmTimerRef = useRef(null);
+  const selectionTimerRef = useRef(null);
+  const translateSettingsRef = useRef(null);
   const popoverRef = useRef(null);
 
   useLayoutEffect(() => {
@@ -89,18 +100,28 @@ function TranslateOverlay() {
     }
   }, []);
 
+  const clearSelectionTimer = useCallback(() => {
+    if (selectionTimerRef.current) {
+      clearTimeout(selectionTimerRef.current);
+      selectionTimerRef.current = null;
+    }
+  }, []);
+
   const closeAll = useCallback(() => {
     clearPrewarmTimer();
+    clearSelectionTimer();
     setTrigger(null);
     setPopover(null);
     setCopied(false);
-  }, [clearPrewarmTimer]);
+  }, [clearPrewarmTimer, clearSelectionTimer]);
 
   const openAndTranslate = useCallback(async ({ text, rect, contextSentence = '' }) => {
     const cleanText = typeof text === 'string' ? text.trim() : '';
     if (!cleanText) return;
 
+    ensureHostConnected();
     clearPrewarmTimer();
+    clearSelectionTimer();
     setTrigger(null);
     setCopied(false);
 
@@ -196,7 +217,7 @@ function TranslateOverlay() {
         error: msg('translateError', 'Could not translate this selection.')
       } : null));
     }
-  }, [clearPrewarmTimer]);
+  }, [clearPrewarmTimer, clearSelectionTimer]);
 
   useEffect(() => {
     const handleMessage = message => {
@@ -222,6 +243,47 @@ function TranslateOverlay() {
   }, [openAndTranslate]);
 
   useEffect(() => {
+    let active = true;
+    const loadSettings = async () => {
+      try {
+        const res = await chrome.storage?.local?.get?.('settings');
+        if (active && res?.settings?.translate) {
+          translateSettingsRef.current = res.settings.translate;
+        }
+      } catch {
+        // Ignore storage read errors when context is invalidated.
+      }
+    };
+    void loadSettings();
+
+    const handleStorageChange = (changes, areaName) => {
+      if (areaName === 'local' && changes?.settings) {
+        translateSettingsRef.current = changes.settings.newValue?.translate ?? null;
+      }
+    };
+    chrome.storage?.onChanged?.addListener?.(handleStorageChange);
+
+    return () => {
+      active = false;
+      chrome.storage?.onChanged?.removeListener?.(handleStorageChange);
+    };
+  }, []);
+
+  useEffect(() => {
+    const readTranslateSettings = async () => {
+      if (translateSettingsRef.current !== null) {
+        return translateSettingsRef.current;
+      }
+      try {
+        const res = await chrome.storage?.local?.get?.('settings');
+        const cfg = res?.settings?.translate ?? null;
+        translateSettingsRef.current = cfg;
+        return cfg;
+      } catch {
+        return null;
+      }
+    };
+
     const handleKeyDown = event => {
       if (event.key === 'Escape') {
         closeAll();
@@ -229,54 +291,71 @@ function TranslateOverlay() {
     };
 
     const handlePointerDown = event => {
-      const host = document.getElementById(ROOT_ID);
-      if (!host) return;
+      const host = document.getElementById(ROOT_ID) || mountedHost;
+      if (!host) {
+        clearSelectionTimer();
+        return;
+      }
       const path = event.composedPath?.() || [];
       if (!path.includes(host)) {
         closeAll();
       }
     };
 
-    const handleMouseUp = async event => {
-      const host = document.getElementById(ROOT_ID);
+    const handleSelectionEnd = async event => {
+      if (typeof event.button === 'number' && event.button !== 0) return;
+
+      const host = document.getElementById(ROOT_ID) || mountedHost;
       const path = event.composedPath?.() || [];
       if (host && path.includes(host)) return;
       if (isEditableTarget(event.target)) return;
 
-      const current = readCurrentSelection();
-      if (!current) return;
+      const processSelection = async () => {
+        const current = readCurrentSelection();
+        if (!current) return false;
 
-      if (event.altKey) {
-        void openAndTranslate(current);
-        return;
-      }
+        if (event.altKey) {
+          void openAndTranslate(current);
+          return true;
+        }
 
-      try {
-        const { settings } = await chrome.storage.local.get('settings');
-        if (settings?.translate?.enabled === false) return;
-        if (settings?.translate?.triggerMode !== 'selection-icon') return;
+        const translateCfg = await readTranslateSettings();
+        if (translateCfg?.enabled === false) return false;
+        if (translateCfg?.triggerMode !== 'selection-icon') return false;
 
+        ensureHostConnected();
         const pos = clampPopoverPosition(
           current.rect,
           { width: 92, height: 34 },
           { width: window.innerWidth, height: window.innerHeight }
         );
         setTrigger({ ...current, pos });
-      } catch {
-        // Ignore storage read errors when context is invalidated.
+        return true;
+      };
+
+      const handled = await processSelection();
+      if (!handled) {
+        clearSelectionTimer();
+        selectionTimerRef.current = setTimeout(() => {
+          selectionTimerRef.current = null;
+          void processSelection();
+        }, 0);
       }
     };
 
     window.addEventListener('keydown', handleKeyDown);
     window.addEventListener('pointerdown', handlePointerDown);
-    window.addEventListener('mouseup', handleMouseUp);
+    window.addEventListener('mouseup', handleSelectionEnd, { capture: true });
+    window.addEventListener('dblclick', handleSelectionEnd, { capture: true });
     return () => {
       clearPrewarmTimer();
+      clearSelectionTimer();
       window.removeEventListener('keydown', handleKeyDown);
       window.removeEventListener('pointerdown', handlePointerDown);
-      window.removeEventListener('mouseup', handleMouseUp);
+      window.removeEventListener('mouseup', handleSelectionEnd, { capture: true });
+      window.removeEventListener('dblclick', handleSelectionEnd, { capture: true });
     };
-  }, [clearPrewarmTimer, closeAll, openAndTranslate]);
+  }, [clearPrewarmTimer, clearSelectionTimer, closeAll, openAndTranslate]);
 
   async function handleCopy() {
     if (!popover?.translation) return;
@@ -465,15 +544,19 @@ function TranslateOverlay() {
 }
 
 function mountTranslateOverlay() {
-  if (window.__freshmindTranslateMounted) return;
+  if (window.__freshmindTranslateMounted) {
+    const existing = ensureHostConnected();
+    if (existing?.isConnected && existing.shadowRoot) return;
+  }
   window.__freshmindTranslateMounted = true;
 
   let host = document.getElementById(ROOT_ID);
   if (!host) {
     host = document.createElement('div');
     host.id = ROOT_ID;
-    (document.body || document.documentElement).appendChild(host);
+    (document.documentElement || document.body).appendChild(host);
   }
+  mountedHost = host;
   const shadow = host.shadowRoot || host.attachShadow({ mode: 'open' });
   const style = document.createElement('style');
   style.textContent = translateCss;

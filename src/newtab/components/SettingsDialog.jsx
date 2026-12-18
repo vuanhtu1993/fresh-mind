@@ -19,7 +19,8 @@ async function syncSelectionContentScript(triggerMode) {
       id: DYNAMIC_SCRIPT_ID,
       matches: ['<all_urls>'],
       js: ['content-translate.js'],
-      runAt: 'document_idle'
+      runAt: 'document_idle',
+      persistAcrossSessions: true
     }]);
     return true;
   }
@@ -52,6 +53,7 @@ export function SettingsDialog({
   const [translateMode, setTranslateMode] = useState(settings.translate?.triggerMode ?? 'context-menu');
   const [translateProvider, setTranslateProvider] = useState(settings.translate?.provider ?? 'chrome-builtin');
   const [customEndpoint, setCustomEndpoint] = useState(settings.translate?.customEndpoint ?? '');
+  const [radarFeedUrl, setRadarFeedUrl] = useState(settings.radar?.feedUrl ?? '');
   const [warning, setWarning] = useState('');
   const [saving, setSaving] = useState(false);
 
@@ -68,6 +70,7 @@ export function SettingsDialog({
       setTranslateMode(settings.translate?.triggerMode ?? 'context-menu');
       setTranslateProvider(settings.translate?.provider ?? 'chrome-builtin');
       setCustomEndpoint(settings.translate?.customEndpoint ?? '');
+      setRadarFeedUrl(settings.radar?.feedUrl ?? '');
       setWarning('');
       dialog.showModal();
     } else if (!open && dialog.open) {
@@ -119,6 +122,9 @@ export function SettingsDialog({
         triggerMode: translateMode,
         provider: translateProvider,
         customEndpoint
+      },
+      radar: {
+        feedUrl: radarFeedUrl
       }
     }, browserLanguage);
 
@@ -281,6 +287,21 @@ export function SettingsDialog({
               />
             </div>
           )}
+        </fieldset>
+
+        <fieldset id="settings-radar" class="sources">
+          <legend>{t('settingRadarTitle')}</legend>
+          <p class="setting-help">{t('settingRadarHelp')}</p>
+          <div class="setting">
+            <label for="setting-radar-feed-url">{t('settingRadarFeedUrl')}</label>
+            <input
+              id="setting-radar-feed-url"
+              type="url"
+              placeholder="https://aha-mind-agent.example.com/api/ai-radar/feed.json"
+              value={radarFeedUrl}
+              onInput={event => setRadarFeedUrl(event.currentTarget.value)}
+            />
+          </div>
         </fieldset>
 
         <div class="dialog-actions">

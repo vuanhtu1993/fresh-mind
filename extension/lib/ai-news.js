@@ -38,10 +38,22 @@ export const AI_TOPICS = Object.freeze([
   { id: 'research', label: 'RESEARCH' }
 ]);
 
+export const COMMUNITY_SOURCES = Object.freeze([
+  { id: 'hn', label: 'Hacker News', shortLabel: 'HN' },
+  { id: 'reddit', label: 'Reddit', shortLabel: 'REDDIT' },
+  { id: 'youtube', label: 'YouTube', shortLabel: 'YOUTUBE' },
+  { id: 'x', label: 'X / Twitter', shortLabel: 'X' },
+  { id: 'devto', label: 'Dev.to', shortLabel: 'DEV.TO' },
+  { id: 'github', label: 'GitHub', shortLabel: 'GITHUB' },
+  { id: 'polymarket', label: 'Polymarket', shortLabel: 'POLYMARKET' },
+  { id: 'community', label: 'Community', shortLabel: 'COMMUNITY' }
+]);
+
 export const DEFAULT_STATIC_FEED_URL =
   'https://raw.githubusercontent.com/anhtus/FreshMind/main/extension/data/ai-news.json';
 
 const PROVIDER_IDS = new Set(AI_PROVIDERS.map(provider => provider.id));
+const COMMUNITY_SOURCE_IDS = new Set(COMMUNITY_SOURCES.map(source => source.id));
 const TOPIC_IDS = new Set(AI_TOPICS.map(topic => topic.id));
 
 const TOPIC_WHY = Object.freeze({
@@ -121,25 +133,55 @@ export function classifyAndScoreNews(item) {
 }
 
 /**
- * Normalizes raw news items, drops invalid/unknown-provider entries, and sorts newest first.
+ * Normalizes raw news items (v1 array or v2 { version, items } envelope),
+ * drops invalid/unknown entries, and sorts newest first.
  */
-export function normalizeNewsItems(rawItems) {
+export function normalizeNewsItems(rawInput) {
+  const rawItems = Array.isArray(rawInput) ? rawInput : rawInput?.items;
   if (!Array.isArray(rawItems)) return [];
   const seen = new Set();
   const normalized = [];
 
   for (const item of rawItems) {
     if (!item || typeof item !== 'object') continue;
-    const provider = String(item.provider ?? '').toLowerCase();
+    const rawProvider = String(item.provider ?? '').toLowerCase().trim();
+    const rawSource = String(item.source ?? '').toLowerCase().trim();
+    const rawSourceType = String(item.sourceType ?? '').toLowerCase().trim();
+
+    let sourceType;
+    let provider;
+    let source;
+    if (PROVIDER_IDS.has(rawProvider) && rawSourceType !== 'community') {
+      sourceType = 'official';
+      provider = rawProvider;
+      source = PROVIDER_IDS.has(rawSource) ? rawSource : rawProvider;
+    } else if (
+      rawSourceType === 'community'
+      || rawProvider === 'community'
+      || COMMUNITY_SOURCE_IDS.has(rawSource)
+      || COMMUNITY_SOURCE_IDS.has(rawProvider)
+    ) {
+      sourceType = 'community';
+      provider = 'community';
+      source = COMMUNITY_SOURCE_IDS.has(rawSource)
+        ? rawSource
+        : (COMMUNITY_SOURCE_IDS.has(rawProvider) ? rawProvider : 'community');
+    } else {
+      continue;
+    }
+
     const title = stripTags(item.title);
     const url = String(item.url ?? '').trim();
-    if (!PROVIDER_IDS.has(provider) || !title || !url.startsWith('https://')) continue;
+    if (!title || !url.startsWith('https://')) continue;
 
-    const id = String(item.id || `${provider}:${url}`);
+    const id = String(item.id || `${source}:${url}`);
     if (seen.has(id)) continue;
     seen.add(id);
 
     const summary = stripTags(item.summary);
+    const author = stripTags(item.author).slice(0, 80);
+    const engagement = stripTags(item.engagement).slice(0, 80);
+    const counterTake = stripTags(item.counterTake).slice(0, 280);
     const { topic, signalScore, whyItMatters } = classifyAndScoreNews({
       ...item,
       title,
@@ -148,14 +190,19 @@ export function normalizeNewsItems(rawItems) {
 
     normalized.push({
       id,
+      sourceType,
+      source,
       provider,
+      author,
+      engagement,
       title,
       summary,
       url,
       publishedAt: safeTimestamp(item.publishedAt),
       topic,
       signalScore,
-      whyItMatters
+      whyItMatters,
+      counterTake
     });
   }
 
@@ -167,12 +214,18 @@ export function normalizeNewsItems(rawItems) {
 }
 
 /**
- * Filters normalized AI news items by provider id or returns all when provider is 'all'.
+ * Filters normalized AI news items by provider/sourceType ('all', 'community', 'official', or specific id).
  */
 export function filterNewsByProvider(items, provider = 'all') {
   if (!Array.isArray(items)) return [];
   if (!provider || provider === 'all') return items;
-  return items.filter(item => item.provider === provider);
+  if (provider === 'community') {
+    return items.filter(item => item.sourceType === 'community' || item.provider === 'community');
+  }
+  if (provider === 'official') {
+    return items.filter(item => item.sourceType !== 'community' && item.provider !== 'community');
+  }
+  return items.filter(item => item.provider === provider || item.source === provider);
 }
 
 /**
@@ -254,7 +307,7 @@ export async function loadLocalAiNews(storage, loadSnapshot) {
 }
 
 /**
- * Manually syncs static JSON feed (Option A) or falls back to RSS/Atom feeds when triggered by the user.
+ * Manually syncs a custom agent feed URL or static JSON feed, falling back to RSS/Atom feeds.
  */
 export async function syncAiNewsFeeds(
   storage,
@@ -262,17 +315,27 @@ export async function syncAiNewsFeeds(
   loadSnapshot = null,
   staticFeedUrl = DEFAULT_STATIC_FEED_URL
 ) {
-  let fetched = [];
+  const primaryUrl = (typeof staticFeedUrl === 'string' && staticFeedUrl.trim())
+    ? staticFeedUrl.trim()
+    : DEFAULT_STATIC_FEED_URL;
+  const isCustomFeed = primaryUrl !== DEFAULT_STATIC_FEED_URL;
 
-  if (staticFeedUrl) {
+  let fetched = [];
+  const candidateUrls = isCustomFeed
+    ? [primaryUrl, DEFAULT_STATIC_FEED_URL]
+    : [primaryUrl];
+
+  for (const url of candidateUrls) {
+    if (!url) continue;
     try {
-      const response = await fetchImpl(staticFeedUrl);
+      const response = await fetchImpl(url);
       if (response.ok) {
         const json = await response.json();
-        fetched = normalizeNewsItems(Array.isArray(json) ? json : json?.items);
+        fetched = normalizeNewsItems(json);
+        if (fetched.length) break;
       }
     } catch {
-      // Fall back to direct RSS feeds if static feed is unavailable.
+      // Try next fallback URL or direct RSS feeds.
     }
   }
 
@@ -295,7 +358,9 @@ export async function syncAiNewsFeeds(
     throw new Error('No AI news feeds could be synced.');
   }
 
-  const snapshot = typeof loadSnapshot === 'function' ? await loadSnapshot().catch(() => []) : [];
+  const snapshot = !isCustomFeed && typeof loadSnapshot === 'function'
+    ? await loadSnapshot().catch(() => [])
+    : [];
   const merged = normalizeNewsItems([...fetched, ...snapshot]).slice(0, 30);
   const updatedAt = new Date().toISOString();
 

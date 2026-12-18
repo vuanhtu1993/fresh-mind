@@ -1,6 +1,9 @@
-import { AI_PROVIDERS, AI_TOPICS, filterNews } from '../../../extension/lib/ai-news.js';
+import { AI_PROVIDERS, AI_TOPICS, COMMUNITY_SOURCES, filterNews } from '../../../extension/lib/ai-news.js';
 
-const PROVIDER_LABELS = new Map(AI_PROVIDERS.map(provider => [provider.id, provider.shortLabel]));
+const SOURCE_LABELS = new Map([
+  ...AI_PROVIDERS.map(provider => [provider.id, provider.shortLabel]),
+  ...COMMUNITY_SOURCES.map(source => [source.id, source.shortLabel])
+]);
 const TOPIC_LABELS = new Map(AI_TOPICS.map(topic => [topic.id, topic.label]));
 
 function formatNewsDate(isoString) {
@@ -51,6 +54,24 @@ export function AiNewsFeed({
         >
           {t('aiNewsAll')}
         </button>
+        <button
+          type="button"
+          class="ai-chip"
+          data-provider="community"
+          aria-pressed={activeProvider === 'community'}
+          onClick={() => onSelectProvider('community')}
+        >
+          {t('aiNewsCommunity')}
+        </button>
+        <button
+          type="button"
+          class="ai-chip"
+          data-provider="official"
+          aria-pressed={activeProvider === 'official'}
+          onClick={() => onSelectProvider('official')}
+        >
+          {t('aiNewsOfficial')}
+        </button>
         {AI_PROVIDERS.map(provider => (
           <button
             key={provider.id}
@@ -91,39 +112,59 @@ export function AiNewsFeed({
 
       {visibleItems.length ? (
         <ul class="ai-news-list">
-          {visibleItems.map(item => (
-            <li key={item.id} class="ai-news-item" data-provider={item.provider} data-topic={item.topic}>
-              <div class="ai-news-item-top">
-                <div class="ai-news-badges">
-                  <span class="ai-badge" data-provider={item.provider}>
-                    {PROVIDER_LABELS.get(item.provider) ?? item.provider}
-                  </span>
-                  {item.topic && (
-                    <span class="ai-topic-tag" data-topic={item.topic}>
-                      {TOPIC_LABELS.get(item.topic) ?? item.topic}
+          {visibleItems.map(item => {
+            const badgeKey = item.source || item.provider;
+            const metaLine = [item.author, item.engagement].filter(Boolean).join(' · ');
+            return (
+              <li
+                key={item.id}
+                class="ai-news-item"
+                data-provider={item.provider}
+                data-source-type={item.sourceType || 'official'}
+                data-source={badgeKey}
+                data-topic={item.topic}
+              >
+                <div class="ai-news-item-top">
+                  <div class="ai-news-badges">
+                    <span class="ai-badge" data-provider={badgeKey}>
+                      {SOURCE_LABELS.get(badgeKey) ?? badgeKey}
                     </span>
+                    {item.topic && (
+                      <span class="ai-topic-tag" data-topic={item.topic}>
+                        {TOPIC_LABELS.get(item.topic) ?? item.topic}
+                      </span>
+                    )}
+                  </div>
+                  {item.publishedAt && (
+                    <time class="ai-news-date" dateTime={item.publishedAt}>
+                      {formatNewsDate(item.publishedAt)}
+                    </time>
                   )}
                 </div>
-                {item.publishedAt && (
-                  <time class="ai-news-date" dateTime={item.publishedAt}>
-                    {formatNewsDate(item.publishedAt)}
-                  </time>
+                <a
+                  class="ai-news-link"
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {item.title}
+                </a>
+                {metaLine && (
+                  <p class="ai-news-meta-line">{metaLine}</p>
                 )}
-              </div>
-              <a
-                class="ai-news-link"
-                href={item.url}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {item.title}
-              </a>
-              {item.whyItMatters && (
-                <p class="ai-news-why">{item.whyItMatters}</p>
-              )}
-              {item.summary && <p class="ai-news-summary">{item.summary}</p>}
-            </li>
-          ))}
+                {item.whyItMatters && (
+                  <p class="ai-news-why">{item.whyItMatters}</p>
+                )}
+                {item.counterTake && (
+                  <p class="ai-news-counter">
+                    <span class="ai-news-counter-label">{t('aiNewsCounterTake')}:</span>{' '}
+                    {item.counterTake}
+                  </p>
+                )}
+                {item.summary && <p class="ai-news-summary">{item.summary}</p>}
+              </li>
+            );
+          })}
         </ul>
       ) : (
         <p class="ai-news-empty">{t('aiNewsEmpty')}</p>

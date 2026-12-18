@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
-import { loadLocalAiNews, syncAiNewsFeeds } from '../../extension/lib/ai-news.js';
+import { DEFAULT_STATIC_FEED_URL, loadLocalAiNews, syncAiNewsFeeds } from '../../extension/lib/ai-news.js';
 import { dayNumber, localDateKey, selectSignals } from '../../extension/lib/daily.js';
 import { loadDataset } from '../../extension/lib/dataset.js';
 import { releasePolicy } from '../../extension/lib/release-policy.js';
@@ -217,7 +217,8 @@ export function App() {
     if (syncingNews) return;
     setSyncingNews(true);
     try {
-      const synced = await syncAiNewsFeeds(chrome.storage.local, fetch, readSnapshotJson);
+      const feedUrl = settings.radar?.feedUrl || DEFAULT_STATIC_FEED_URL;
+      const synced = await syncAiNewsFeeds(chrome.storage.local, fetch, readSnapshotJson, feedUrl);
       setNewsItems(synced.items);
       setNewsUpdatedAt(synced.updatedAt);
       setNewsSourceMode(synced.source);
@@ -227,7 +228,7 @@ export function App() {
     } finally {
       setSyncingNews(false);
     }
-  }, [syncingNews, showToast]);
+  }, [syncingNews, settings.radar?.feedUrl, showToast]);
 
   const leftWidgets = useMemo(
     () => resolveWidgets(DEFAULT_WIDGETS, { slot: 'left-feed', settings, releasePolicy }),

@@ -33,13 +33,29 @@ function normalizeTranslateSettings(translate) {
   };
 }
 
+function defaultRadarSettings() {
+  return {
+    feedUrl: ''
+  };
+}
+
+function normalizeRadarSettings(radar) {
+  const defaults = defaultRadarSettings();
+  const input = radar && typeof radar === 'object' ? radar : {};
+  const feedUrl = isSafeEndpoint(input.feedUrl)
+    ? input.feedUrl.trim()
+    : defaults.feedUrl;
+  return { feedUrl };
+}
+
 export function defaultSettings(browserLanguage) {
   return {
     language: String(browserLanguage).toLowerCase().startsWith('vi') ? 'vi' : 'en',
     sources: [...SOURCES],
     theme: 'system',
     showSearch: true,
-    translate: defaultTranslateSettings()
+    translate: defaultTranslateSettings(),
+    radar: defaultRadarSettings()
   };
 }
 
@@ -54,6 +70,7 @@ export function normalizeSettings(settings, browserLanguage) {
     sources: sources.length ? sources : defaults.sources,
     theme: ['light', 'dark', 'system'].includes(input.theme) ? input.theme : defaults.theme,
     showSearch: typeof input.showSearch === 'boolean' ? input.showSearch : defaults.showSearch,
-    translate: normalizeTranslateSettings(input.translate)
+    translate: normalizeTranslateSettings(input.translate),
+    radar: normalizeRadarSettings(input.radar)
   };
 }

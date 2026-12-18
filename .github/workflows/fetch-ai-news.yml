@@ -1,8 +1,7 @@
 name: Fetch AI News Snapshot
 
 on:
-  schedule:
-    - cron: '0 */6 * * *'
+  # Auto-schedule disabled: AI Radar snapshots are curated via the local /ai-radar workflow (80/20 Community/Official).
   workflow_dispatch:
 
 permissions:

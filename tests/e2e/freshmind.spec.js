@@ -129,6 +129,9 @@ test('AC-06.1–3: validates sources and applies saved settings in a fresh tab',
       triggerMode: 'context-menu',
       provider: 'chrome-builtin',
       customEndpoint: ''
+    },
+    radar: {
+      feedUrl: ''
     }
   });
   await expect(page.locator('html')).toHaveCSS('color-scheme', 'dark');
@@ -407,4 +410,96 @@ test('Zero-Chrome Pixel UI & AI News Radar renders 5 providers with permalinks o
   await page.locator('.ai-chip[data-provider="all"]').click();
   await expect(items).toHaveCount(15);
   expect(requests).toEqual([]);
+});
+
+test('AI Radar v2 syncs custom aha-mind-agent endpoint, renders Community/Official with counter-take, and passes WCAG AA', async ({
+  context, openNewTab
+}) => {
+  const agentFeedUrl = 'https://aha-mind-agent.test/api/ai-radar/feed.json';
+  await context.route(/^https?:/, async route => {
+    if (route.request().url() === agentFeedUrl) {
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        headers: { 'access-control-allow-origin': '*' },
+        body: JSON.stringify({
+          version: 2,
+          generatedAt: '2026-12-18T12:00:00Z',
+          items: [
+            {
+              id: 'hn:424242',
+              sourceType: 'community',
+              source: 'hn',
+              provider: 'community',
+              author: 'simonw',
+              engagement: '412 pts · 189 comments',
+              topic: 'agent',
+              title: 'Coding agents in production post-mortem',
+              whyItMatters: 'Context rot is the primary failure mode.',
+              counterTake: 'Scoped sub-15m tasks still work well.',
+              url: 'https://news.ycombinator.com/item?id=424242',
+              publishedAt: '2026-12-18T08:30:00Z',
+              signalScore: 92
+            },
+            {
+              id: 'reddit:999',
+              sourceType: 'community',
+              source: 'reddit',
+              provider: 'community',
+              author: 'r/LocalLLaMA',
+              engagement: '310 upvotes',
+              topic: 'research',
+              title: 'Open-weights quantization field report',
+              whyItMatters: '4-bit AWQ holds up on coding tasks.',
+              url: 'https://www.reddit.com/r/LocalLLaMA/comments/999/report',
+              publishedAt: '2026-12-18T07:30:00Z',
+              signalScore: 88
+            },
+            {
+              id: 'claude:101',
+              sourceType: 'official',
+              source: 'claude',
+              provider: 'claude',
+              author: 'Anthropic',
+              topic: 'dev',
+              title: 'Prompt caching for tool definitions',
+              whyItMatters: 'Reduces input token cost on multi-turn agents.',
+              url: 'https://www.anthropic.com/news/prompt-caching-tools',
+              publishedAt: '2026-12-18T06:00:00Z',
+              signalScore: 84
+            }
+          ]
+        })
+      });
+    } else {
+      await route.abort();
+    }
+  });
+
+  const page = await openNewTab();
+  await page.locator('#menu-toggle').click();
+  await page.locator('#settings-button').click();
+  await page.locator('#setting-radar-feed-url').fill(agentFeedUrl);
+  await page.locator('#settings-save').click();
+  await expect(page.locator('#settings-dialog')).toBeHidden();
+
+  await page.locator('#ai-news-sync').click();
+  await expect(page.locator('.ai-news-item')).toHaveCount(3);
+  await expect(page.locator('.ai-news-meta-line').first()).toContainText('simonw · 412 pts · 189 comments');
+  await expect(page.locator('.ai-news-counter')).toHaveCount(1);
+  await expect(page.locator('.ai-news-counter')).toContainText('Scoped sub-15m tasks still work well.');
+
+  await page.locator('.ai-chip[data-provider="community"]').click();
+  await expect(page.locator('.ai-news-item')).toHaveCount(2);
+
+  await page.locator('.ai-chip[data-provider="official"]').click();
+  await expect(page.locator('.ai-news-item')).toHaveCount(1);
+
+  await page.locator('.ai-chip[data-provider="all"]').click();
+  await expect(page.locator('.ai-news-item')).toHaveCount(3);
+
+  const scan = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+    .analyze();
+  expect(scan.violations).toEqual([]);
 });

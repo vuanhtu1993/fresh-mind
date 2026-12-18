@@ -33,6 +33,72 @@ export function isInjectableUrl(rawUrl) {
 }
 
 /**
+ * Synchronizes dynamic content script registration with translate settings and optionally injects open tabs.
+ */
+export async function syncDynamicContentScript(settings, deps = {}) {
+  const scripting = deps.scripting ?? globalThis.chrome?.scripting;
+  if (!scripting) return { ok: false, reason: 'NO_SCRIPTING' };
+
+  const permissionsContains = deps.permissionsContains
+    ?? (opts => globalThis.chrome?.permissions?.contains?.(opts));
+  const tabsQuery = deps.tabsQuery
+    ?? (opts => globalThis.chrome?.tabs?.query?.(opts));
+  const executeScript = deps.executeScript
+    ?? (opts => scripting.executeScript?.(opts));
+  const injectOpenTabs = Boolean(deps.injectOpenTabs);
+
+  const shouldRegister = settings?.translate?.enabled !== false
+    && settings?.translate?.triggerMode === 'selection-icon';
+
+  if (!shouldRegister) {
+    try {
+      await scripting.unregisterContentScripts({ ids: [DYNAMIC_SCRIPT_ID] });
+    } catch {
+      // Ignore when script is not registered.
+    }
+    return { ok: true, registered: false };
+  }
+
+  const hasPermission = permissionsContains
+    ? Boolean(await permissionsContains({ origins: ['<all_urls>'] }))
+    : true;
+  if (!hasPermission) {
+    return { ok: false, reason: 'NO_PERMISSION' };
+  }
+
+  try {
+    await scripting.unregisterContentScripts({ ids: [DYNAMIC_SCRIPT_ID] });
+  } catch {
+    // Ignore if not previously registered.
+  }
+
+  await scripting.registerContentScripts([{
+    id: DYNAMIC_SCRIPT_ID,
+    matches: ['<all_urls>'],
+    js: ['content-translate.js'],
+    runAt: 'document_idle',
+    persistAcrossSessions: true
+  }]);
+
+  if (injectOpenTabs && tabsQuery) {
+    const tabs = (await tabsQuery({ url: ['http://*/*', 'https://*/*'] })) || [];
+    const targets = tabs.filter(tab => tab?.id && isInjectableUrl(tab.url));
+    await Promise.allSettled(
+      targets.map(tab => executeScript({ target: { tabId: tab.id }, files: ['content-translate.js'] }))
+    );
+  }
+
+  return { ok: true, registered: true };
+}
+
+async function syncFromStoredSettings(injectOpenTabs = false) {
+  const uiLang = globalThis.chrome?.i18n?.getUILanguage?.() || 'en';
+  const prefs = await readPreferences(uiLang, releasePolicy.rotationScope);
+  cachedSettings = prefs.settings;
+  return syncDynamicContentScript(prefs.settings, { injectOpenTabs });
+}
+
+/**
  * Registers the selection context menu idempotently by clearing existing entries first.
  */
 export function registerContextMenu(contextMenus, i18n = globalThis.chrome?.i18n) {
@@ -282,6 +348,11 @@ if (globalThis.chrome?.runtime?.onInstalled) {
       void initializeInstallation().catch(error => console.error('FreshMind storage initialization failed.', error));
     }
     registerContextMenu(chrome.contextMenus, chrome.i18n);
+    void syncFromStoredSettings(true).catch(() => {});
+  });
+
+  chrome.runtime.onStartup?.addListener(() => {
+    void syncFromStoredSettings(false).catch(() => {});
   });
 
   chrome.contextMenus?.onClicked?.addListener((info, tab) => {
@@ -295,6 +366,11 @@ if (globalThis.chrome?.runtime?.onInstalled) {
   chrome.storage?.onChanged?.addListener((changes, areaName) => {
     if (areaName === 'local' && changes?.settings) {
       cachedSettings = null;
+      const nextSettings = changes.settings.newValue;
+      const prevMode = changes.settings.oldValue?.translate?.triggerMode;
+      const switchedToSelection = nextSettings?.translate?.triggerMode === 'selection-icon'
+        && prevMode !== 'selection-icon';
+      void syncDynamicContentScript(nextSettings, { injectOpenTabs: switchedToSelection }).catch(() => {});
     }
   });
 

@@ -9,6 +9,7 @@
   "scripts": {
     "bundle": "node scripts/bundle.js",
     "fetch:news": "node scripts/fetch-ai-news.js",
+    "validate:radar": "node scripts/validate-radar-json.js",
     "test": "vitest run --coverage",
     "test:e2e": "playwright test",
     "validate:data": "node scripts/validate-data.js",

@@ -297,3 +297,74 @@ test('Vocabulary Learning Loop: save word, review on New Tab with Leitner, and m
   await expect(reviewTab.locator('#vocab-list')).toHaveCount(0);
 });
 
+test('Quick Web Translate: capture-phase mouseup/dblclick bypasses stopPropagation, ignores right-click, and re-attaches detached host', async ({
+  context
+}) => {
+  await context.route(/^https?:/, async route => {
+    if (new URL(route.request().url()).origin === articleOrigin) {
+      await route.fulfill({
+        contentType: 'text/html',
+        body: `<!doctype html>
+          <html>
+            <body>
+              <div id="blocker">
+                <p id="target">Resilient translation works everywhere.</p>
+              </div>
+              <script>
+                document.getElementById('blocker').addEventListener('mouseup', e => e.stopPropagation());
+              </script>
+            </body>
+          </html>`
+      });
+    } else {
+      await route.abort();
+    }
+  });
+
+  const page = await context.newPage();
+  await page.goto(`${articleOrigin}/resilient`);
+
+  const contentScript = await readFile(
+    new URL('../../extension/content-translate.js', import.meta.url),
+    'utf8'
+  );
+
+  await page.evaluate(() => {
+    window.chrome = window.chrome || {};
+    window.chrome.i18n = { getMessage: key => key };
+    window.chrome.storage = {
+      local: {
+        get: async () => ({ settings: { translate: { enabled: true, triggerMode: 'selection-icon' } } })
+      }
+    };
+    window.chrome.runtime = {
+      onMessage: { addListener() {}, removeListener() {} },
+      async sendMessage() { return { ok: true }; }
+    };
+  });
+
+  await page.addScriptTag({ content: contentScript });
+
+  // 1. Real dblclick inside a container calling stopPropagation() still shows .fm-trigger.
+  const target = page.locator('#target');
+  const box = await target.boundingBox();
+  await page.mouse.dblclick(box.x + 25, box.y + box.height / 2);
+  await expect(page.locator('.fm-trigger')).toBeVisible();
+
+  // 2. Right-click must NOT show .fm-trigger.
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.fm-trigger')).toHaveCount(0);
+  await page.mouse.click(box.x + 25, box.y + box.height / 2, { button: 'right' });
+  await expect(page.locator('.fm-trigger')).toHaveCount(0);
+
+  // 3. Simulating SPA removing #freshmind-translate-root: next selection re-attaches host and shows .fm-trigger.
+  await page.evaluate(() => {
+    document.getElementById('freshmind-translate-root')?.remove();
+  });
+  await expect(page.locator('#freshmind-translate-root')).toHaveCount(0);
+
+  await page.mouse.dblclick(box.x + 25, box.y + box.height / 2);
+  await expect(page.locator('#freshmind-translate-root')).toBeAttached();
+  await expect(page.locator('.fm-trigger')).toBeVisible();
+});
+

@@ -1,12 +1,14 @@
 import { afterEach, expect, it, vi } from 'vitest';
 import {
   CONTEXT_MENU_ID,
+  DYNAMIC_SCRIPT_ID,
   handleCommand,
   handleContextMenuClick,
   handleTranslateMessage,
   isInjectableUrl,
   registerContextMenu,
-  resetSettingsCache
+  resetSettingsCache,
+  syncDynamicContentScript
 } from '../../extension/worker.js';
 
 afterEach(() => {
@@ -284,5 +286,86 @@ it('falls back to Tier-2 translator with source="translator" when Tier-1 diction
       contextTranslation: ''
     }
   });
+});
+
+it('syncDynamicContentScript registers with persistAcrossSessions when selection-icon is enabled and permission granted', async () => {
+  const scripting = {
+    unregisterContentScripts: vi.fn(async () => {}),
+    registerContentScripts: vi.fn(async () => {})
+  };
+  const res = await syncDynamicContentScript(
+    { translate: { enabled: true, triggerMode: 'selection-icon' } },
+    { scripting, permissionsContains: vi.fn(async () => true) }
+  );
+  expect(res).toEqual({ ok: true, registered: true });
+  expect(scripting.unregisterContentScripts).toHaveBeenCalledWith({ ids: [DYNAMIC_SCRIPT_ID] });
+  expect(scripting.registerContentScripts).toHaveBeenCalledWith([{
+    id: DYNAMIC_SCRIPT_ID,
+    matches: ['<all_urls>'],
+    js: ['content-translate.js'],
+    runAt: 'document_idle',
+    persistAcrossSessions: true
+  }]);
+});
+
+it('syncDynamicContentScript returns NO_PERMISSION and skips registration when <all_urls> is denied', async () => {
+  const scripting = {
+    unregisterContentScripts: vi.fn(async () => {}),
+    registerContentScripts: vi.fn(async () => {})
+  };
+  const res = await syncDynamicContentScript(
+    { translate: { enabled: true, triggerMode: 'selection-icon' } },
+    { scripting, permissionsContains: vi.fn(async () => false) }
+  );
+  expect(res).toEqual({ ok: false, reason: 'NO_PERMISSION' });
+  expect(scripting.registerContentScripts).not.toHaveBeenCalled();
+});
+
+it('syncDynamicContentScript unregisters when triggerMode is context-menu or translate is disabled', async () => {
+  const scripting = {
+    unregisterContentScripts: vi.fn(async () => {}),
+    registerContentScripts: vi.fn(async () => {})
+  };
+  const res1 = await syncDynamicContentScript(
+    { translate: { enabled: true, triggerMode: 'context-menu' } },
+    { scripting }
+  );
+  const res2 = await syncDynamicContentScript(
+    { translate: { enabled: false, triggerMode: 'selection-icon' } },
+    { scripting }
+  );
+  expect(res1).toEqual({ ok: true, registered: false });
+  expect(res2).toEqual({ ok: true, registered: false });
+  expect(scripting.unregisterContentScripts).toHaveBeenCalledTimes(2);
+  expect(scripting.registerContentScripts).not.toHaveBeenCalled();
+});
+
+it('syncDynamicContentScript with injectOpenTabs injects only http/https tabs and tolerates per-tab failures', async () => {
+  const scripting = {
+    unregisterContentScripts: vi.fn(async () => {}),
+    registerContentScripts: vi.fn(async () => {})
+  };
+  const executeScript = vi.fn(async ({ target }) => {
+    if (target.tabId === 2) throw new Error('Tab discarded');
+  });
+  const tabsQuery = vi.fn(async () => [
+    { id: 1, url: 'https://example.com/article' },
+    { id: 2, url: 'http://localhost:3000/docs' },
+    { id: 3, url: 'chrome://extensions' }
+  ]);
+  const res = await syncDynamicContentScript(
+    { translate: { enabled: true, triggerMode: 'selection-icon' } },
+    {
+      scripting,
+      permissionsContains: vi.fn(async () => true),
+      tabsQuery,
+      executeScript,
+      injectOpenTabs: true
+    }
+  );
+  expect(res).toEqual({ ok: true, registered: true });
+  expect(executeScript).toHaveBeenCalledTimes(2);
+  expect(executeScript).toHaveBeenCalledWith({ target: { tabId: 1 }, files: ['content-translate.js'] });
+  expect(executeScript).toHaveBeenCalledWith({ target: { tabId: 2 }, files: ['content-translate.js'] });
 });
 
