@@ -278,32 +278,48 @@ export function parseFeedXml(xmlText, provider) {
 
 /**
  * Loads AI news strictly from local cache or packaged snapshot without external network calls.
+ * Prefers packaged snapshot when cache is empty, older than snapshot.generatedAt, or lacks v2 community items.
  */
 export async function loadLocalAiNews(storage, loadSnapshot) {
+  let cached = null;
   try {
     const stored = await storage?.get?.('aiNewsCache');
-    const cached = stored?.aiNewsCache;
-    if (cached && Array.isArray(cached.items) && cached.items.length) {
-      return {
-        items: normalizeNewsItems(cached.items),
-        updatedAt: cached.updatedAt ?? null,
-        source: 'cache'
-      };
-    }
+    cached = stored?.aiNewsCache ?? null;
   } catch {
-    // Fall back to packaged snapshot if local storage read fails.
+    cached = null;
   }
 
+  let snapshotRaw = null;
   try {
-    const snapshotItems = typeof loadSnapshot === 'function' ? await loadSnapshot() : [];
+    snapshotRaw = typeof loadSnapshot === 'function' ? await loadSnapshot() : null;
+  } catch {
+    snapshotRaw = null;
+  }
+
+  const snapshotItems = normalizeNewsItems(snapshotRaw);
+  const snapshotGeneratedAt = safeTimestamp(snapshotRaw?.generatedAt) || null;
+  const cachedItems = cached && Array.isArray(cached.items) ? normalizeNewsItems(cached.items) : [];
+  const cachedUpdatedAt = safeTimestamp(cached?.updatedAt) || null;
+
+  const shouldPreferSnapshot = snapshotItems.length > 0 && (
+    cachedItems.length === 0
+    || (snapshotGeneratedAt && (!cachedUpdatedAt || snapshotGeneratedAt > cachedUpdatedAt))
+    || (snapshotItems.some(item => item.sourceType === 'community') && !cachedItems.some(item => item.sourceType === 'community'))
+  );
+
+  if (shouldPreferSnapshot) {
     return {
-      items: normalizeNewsItems(snapshotItems),
-      updatedAt: null,
+      items: snapshotItems,
+      updatedAt: snapshotGeneratedAt,
       source: 'snapshot'
     };
-  } catch {
-    return { items: [], updatedAt: null, source: 'snapshot' };
   }
+
+  return {
+    items: cachedItems,
+    updatedAt: cached?.updatedAt ?? null,
+    source: cachedItems.length ? 'cache' : 'snapshot'
+  };
 }
 
 /**

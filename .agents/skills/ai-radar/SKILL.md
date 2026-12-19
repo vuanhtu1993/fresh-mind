@@ -1,22 +1,23 @@
 ---
 name: ai-radar
-description: Discover real, non-hype AI trends using /last30days --discover via a dedicated subagent, filter with Builder & Practitioner rubric, synthesize 80% Community / 20% Official JSON v2, validate, and update extension/data/ai-news.json. Trigger on /ai-radar, "cập nhật AI Radar", or "update AI Radar".
+description: Discover real, non-hype AI trends natively using /last30days --discover with strict 0-5 ScrapeCreators credit budget, filter with Builder & Practitioner rubric, synthesize 80% Community / 20% Official JSON v2, validate, and update extension/data/ai-news.json. Trigger on /ai-radar, "cập nhật AI Radar", or "update AI Radar".
 ---
 
-# `ai-radar` — Subagent-Driven AI Trend Discovery & Synthesis
+# `ai-radar` — Native AI Trend Discovery & Synthesis
 
-Quy trình 6 bước để thu thập, lọc nhiễu (chống Hype/FOMO), và tổng hợp dữ liệu cho **FreshMind AI Radar** (80% Community / 20% Official) theo schema v2 tại [docs/ai-radar-agent-contract.md](../../../docs/ai-radar-agent-contract.md).
+Quy trình 5 bước chạy trực tiếp trên luồng chính (**Native Execution**) để thu thập, lọc nhiễu (chống Hype/FOMO), và tổng hợp dữ liệu cho **FreshMind AI Radar** (80% Community / 20% Official) theo schema v2 tại [docs/ai-radar-agent-contract.md](../../../docs/ai-radar-agent-contract.md).
 
-## Subagent Architecture (Bắt buộc)
+## Native Execution & Cost Control
 
-1. **Parent Agent (Điều phối viên):**
-   - Khi người dùng gọi `/ai-radar`, Parent định nghĩa và gọi subagent `ai-radar-worker` (`EnableWriteTools: true`) qua `define_subagent` + `invoke_subagent`.
-   - Parent giữ ngữ cảnh gọn nhẹ: nhận bảng Judge + `source_status` + `bundle_id` từ subagent, trình bày cho người dùng duyệt tại **Human-in-the-loop Checkpoint**.
-   - Sau khi người dùng duyệt, Parent dùng `send_message` gửi lại cho **chính `conversationId` subagent đó** để chạy tiếp Leg 2 → Synthesize → Validate → Ghi `extension/data/ai-news.json`.
-2. **Subagent `ai-radar-worker` (Thực thi):**
-   - Sử dụng script tự động `.agents/skills/ai-radar/scripts/run-discover.sh` (tự tìm Python 3.12+, tự tạo `/tmp/freshmind-ai-radar`, và tự nạp `.env` âm thầm).
-   - **Quy tắc bảo mật tuyệt đối:** KHÔNG BAO GIỜ đọc file `.env` bằng `read_file` hay `cat`, và KHÔNG BAO GIỜ in/echo giá trị `SCRAPECREATORS_API_KEY` hay bất kỳ API key nào ra log.
-   - Đọc `discover-nominations.json` và output của Leg 2 hoàn toàn bên trong context của subagent.
+1. **Chạy trực tiếp trên luồng chính:**
+   - Không dùng subagent (tránh lỗi timeout hộp thoại cấp quyền `BypassSandbox: true`).
+   - Mọi lệnh discovery đều chạy qua script `.agents/skills/ai-radar/scripts/run-discover.sh` (tự tìm Python 3.12+, tự tạo `/tmp/freshmind-ai-radar`, và tự nạp `.env` âm thầm).
+   - **Quy tắc bảo mật:** KHÔNG BAO GIỜ đọc file `.env` bằng `read_file`/`cat`, và KHÔNG BAO GIỜ in/echo `SCRAPECREATORS_API_KEY` ra log.
+2. **Ngân sách ScrapeCreators (Mục tiêu 0–5 credits / lượt):**
+   - `run-discover.sh` tự động khóa các biến tiết kiệm:
+     - `EXCLUDE_SOURCES=tiktok,instagram,tiktok_comments,instagram_comments,youtube_comments` (loại bỏ nguồn short-form ngốn ~80–95 credits).
+     - `LAST30DAYS_YOUTUBE_BACKEND=yt-dlp` và `LAST30DAYS_YT_SC_MIN_ITEMS=0` (chạy YouTube miễn phí qua `yt-dlp`, không gọi ScrapeCreators; khuyến nghị cài `brew install yt-dlp`).
+     - `LAST30DAYS_REDDIT_SC_MIN_ITEMS=0` (chỉ fallback ScrapeCreators cho Reddit khi đường `RedditKeyless` miễn phí trả về `0` kết quả).
 
 ## Arguments
 - Mặc định: Chạy **Full Deep** (`--discover "AI"`).
@@ -26,7 +27,7 @@ Quy trình 6 bước để thu thập, lọc nhiễu (chống Hype/FOMO), và t�
 
 ## Step 1: Leg 1 — Discover (`--nominate-only`)
 
-Subagent chạy helper script (thử sandbox trước; nếu bị chặn mạng/`~/.config`, chạy lại với `BypassSandbox: true` giữ nguyên `toolSummary`):
+Chạy trực tiếp helper script (thử sandbox trước; nếu bị chặn mạng/`~/.config`, chạy lại với `BypassSandbox: true` giữ nguyên `toolSummary`):
 
 ```bash
 # Mặc định (Full Deep):
@@ -55,31 +56,25 @@ Subagent chạy helper script (thử sandbox trước; nếu bị chặn mạng/
   - Bài hỏi đáp cơ bản ("how do I..."), tin đồn chưa kiểm chứng.
 
 **Human-in-the-loop Checkpoint:**
-Subagent trả về cho Parent:
-1. `bundle_id` và tóm tắt `source_status` (số bài trả về từ `reddit`, `hackernews`, `digg`, v.v.).
-2. Bảng các chủ đề **Giữ lại** (kèm `worthiness`) và **Loại bỏ** (kèm lý do ngắn).
-Parent trình bày cho người dùng duyệt trước khi nhắn subagent chạy Step 3.
+Trình bày `bundle_id`, `source_status` và bảng các chủ đề **Giữ lại** / **Loại bỏ** để người dùng duyệt trước khi chạy Step 3.
 
 ---
 
 ## Step 3: Leg 2 — Deep Research + 20% Official
 
-1. Sau khi người dùng duyệt, Parent gửi `send_message` cho subagent kèm danh sách chủ đề đã chốt.
-2. Subagent chạy Leg 2 qua helper script với `judgments` JSON trên `stdin`:
+1. Ghi file `/tmp/freshmind-ai-radar/judgments.json` theo `bundle_id` vừa nhận và chạy Leg 2:
    ```bash
-   .agents/skills/ai-radar/scripts/run-discover.sh --discover --judgments - <<'JUDGE_EOF'
-   {JUDGMENTS_JSON}
-   JUDGE_EOF
+   .agents/skills/ai-radar/scripts/run-discover.sh --discover --judgments /tmp/freshmind-ai-radar/judgments.json
    ```
-   Đọc kỹ evidence, `titles`, `top_comment`, `engagement`, `author`, `url` từ kết quả Leg 2.
-3. Thu thập **20% Official (~4 mục)** từ 5 hãng (`claude`, `google`, `chatgpt`, `meta`, `xai`):
-   - Có thể chạy `node scripts/fetch-ai-news.js` (hoặc đọc RSS/snapshot hiện có), loại bỏ tin PR/summit/partnership, chọn tối đa **1 tin high-signal nhất mỗi hãng**.
+   Đọc kỹ evidence trong `/tmp/freshmind-ai-radar/discover-pending.json` (`titles`, `top_comment`, `engagement`, `author`, `url`).
+2. Thu thập **20% Official (~4 mục)** từ 5 hãng (`claude`, `google`, `chatgpt`, `meta`, `xai`):
+   - Đọc RSS/snapshot hiện có hoặc `node scripts/fetch-ai-news.js`, loại bỏ tin PR/summit/partnership, chọn tối đa **1 tin high-signal nhất mỗi hãng**.
 
 ---
 
 ## Step 4: Synthesize JSON v2 & Guardrails
 
-Tạo file tạm `/tmp/freshmind-ai-radar/ai-news-candidate.json` đúng chuẩn **JSON Schema v2** (`version: 2`, `generatedAt`, `items[]` ~20 mục: ~16 Community + ~4 Official):
+Tạo file `/tmp/freshmind-ai-radar/ai-news-candidate.json` đúng chuẩn **JSON Schema v2** (`version: 2`, `generatedAt`, `items[]` ~15–20 mục: ~80% Community + ~20% Official):
 
 - **Quy tắc ngôn ngữ:**
   - `title`: **Giữ nguyên tiếng Anh gốc** (phục vụ học từ vựng trên FreshMind).
@@ -101,7 +96,7 @@ Tạo file tạm `/tmp/freshmind-ai-radar/ai-news-candidate.json` đúng chuẩn
    ```bash
    npm run validate:radar
    ```
-3. Subagent trả về báo cáo tóm tắt số lượng Community/Official, phân bổ nguồn và các insight nổi bật cho Parent trình bày lại với người dùng.
+3. Báo cáo tóm tắt số lượng Community/Official, phân bổ nguồn và các insight nổi bật cho người dùng.
 
 ---
 

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
-import { DEFAULT_STATIC_FEED_URL, loadLocalAiNews, syncAiNewsFeeds } from '../../extension/lib/ai-news.js';
+import { DEFAULT_STATIC_FEED_URL, loadLocalAiNews, normalizeNewsItems, syncAiNewsFeeds } from '../../extension/lib/ai-news.js';
 import { dayNumber, localDateKey, selectSignals } from '../../extension/lib/daily.js';
 import { loadDataset } from '../../extension/lib/dataset.js';
 import { releasePolicy } from '../../extension/lib/release-policy.js';
@@ -224,6 +224,22 @@ export function App() {
       setNewsSourceMode(synced.source);
       showToast('aiNewsSynced');
     } catch {
+      try {
+        const raw = await readSnapshotJson();
+        const items = normalizeNewsItems(raw);
+        if (items.length > 0) {
+          setNewsItems(items);
+          setNewsUpdatedAt(typeof raw?.generatedAt === 'string' ? raw.generatedAt : null);
+          setNewsSourceMode('snapshot');
+          try {
+            await chrome.storage?.local?.remove?.('aiNewsCache');
+          } catch {
+            // Ignore cache clear failure when falling back to snapshot.
+          }
+        }
+      } catch {
+        // Keep existing state if snapshot reload also fails.
+      }
       showToast('aiNewsSyncError');
     } finally {
       setSyncingNews(false);

@@ -379,7 +379,7 @@ test('Next quote button advances quotes and Both languages alternates vi/en', as
   expect(new Set([lang0, lang1])).toEqual(new Set(['vi', 'en']));
 });
 
-test('Zero-Chrome Pixel UI & AI News Radar renders 5 providers with permalinks offline and filters cleanly', async ({
+test('Zero-Chrome Pixel UI & AI News Radar renders v2 snapshot with permalinks offline and filters cleanly', async ({
   context, openNewTab
 }) => {
   const requests = await blockExternalRequests(context);
@@ -390,21 +390,33 @@ test('Zero-Chrome Pixel UI & AI News Radar renders 5 providers with permalinks o
   const items = page.locator('.ai-news-item');
   await expect(items).toHaveCount(15);
 
-  for (const provider of ['claude', 'google', 'meta', 'xai', 'chatgpt']) {
-    await expect(page.locator(`.ai-news-item[data-provider="${provider}"]`)).toHaveCount(3);
-  }
+  const communityCount = await page.locator('.ai-news-item[data-source-type="community"]').count();
+  const officialCount = await page.locator('.ai-news-item[data-source-type="official"]').count();
+  expect(communityCount).toBeGreaterThan(0);
+  expect(officialCount).toBeGreaterThan(0);
+  expect(communityCount + officialCount).toBe(15);
 
   const hrefs = await page.locator('.ai-news-link').evaluateAll(links => links.map(a => a.getAttribute('href')));
   for (const href of hrefs) {
     const parsed = new URL(href);
     expect(parsed.protocol).toBe('https:');
-    expect(parsed.pathname.split('/').filter(Boolean).length).toBeGreaterThanOrEqual(2);
+    expect(parsed.hostname.length).toBeGreaterThan(0);
   }
   await expect(page.locator('.ai-news-why')).toHaveCount(15);
   await expect(page.locator('.ai-topic-tag')).toHaveCount(15);
 
+  await page.locator('.ai-chip[data-provider="community"]').click();
+  await expect(items).toHaveCount(communityCount);
+  await expect(page.locator('.ai-news-item[data-source-type="official"]')).toHaveCount(0);
+
+  await page.locator('.ai-chip[data-provider="official"]').click();
+  await expect(items).toHaveCount(officialCount);
+  await expect(page.locator('.ai-news-item[data-source-type="community"]')).toHaveCount(0);
+
   await page.locator('.ai-chip[data-provider="claude"]').click();
-  await expect(items).toHaveCount(3);
+  const claudeCount = await items.count();
+  expect(claudeCount).toBeGreaterThan(0);
+  await expect(page.locator('.ai-news-item[data-provider="claude"]')).toHaveCount(claudeCount);
   await expect(page.locator('.ai-news-item[data-provider="google"]')).toHaveCount(0);
 
   await page.locator('.ai-chip[data-provider="all"]').click();

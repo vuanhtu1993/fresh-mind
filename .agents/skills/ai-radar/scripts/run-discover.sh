@@ -13,6 +13,15 @@ SKILL_DIR="${LAST30DAYS_SKILL_DIR:-$HOME/.gemini/config/skills/last30days}"
 SAVE_DIR="${AI_RADAR_SAVE_DIR:-/tmp/freshmind-ai-radar}"
 mkdir -p "$SAVE_DIR"
 
+# Cost-control defaults (target 0-5 ScrapeCreators credits per /ai-radar run):
+# - Exclude TikTok/Instagram & paid comment endpoints (high credit burn, low signal for Builder lens)
+# - Pin YouTube to local yt-dlp (0 credits) and disable YouTube SC backfill
+# - Only backfill Reddit via ScrapeCreators when free RedditKeyless returns 0 items
+export EXCLUDE_SOURCES="${EXCLUDE_SOURCES:-tiktok,instagram,tiktok_comments,instagram_comments,youtube_comments}"
+export LAST30DAYS_YOUTUBE_BACKEND="${LAST30DAYS_YOUTUBE_BACKEND:-yt-dlp}"
+export LAST30DAYS_YT_SC_MIN_ITEMS="${LAST30DAYS_YT_SC_MIN_ITEMS:-0}"
+export LAST30DAYS_REDDIT_SC_MIN_ITEMS="${LAST30DAYS_REDDIT_SC_MIN_ITEMS:-0}"
+
 LAST30DAYS_PYTHON="${LAST30DAYS_PYTHON:-}"
 if [ -z "$LAST30DAYS_PYTHON" ]; then
   for candidate in /opt/homebrew/bin/python3 python3.14 python3.13 python3.12 python3; do

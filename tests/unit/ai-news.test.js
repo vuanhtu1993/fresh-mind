@@ -73,6 +73,88 @@ it('loads cached news first and falls back to local snapshot without external ne
   expect(cachedResult.items[0].id).toBe('c1');
 });
 
+it('loadLocalAiNews prefers newer v2 snapshot over stale aiNewsCache', async () => {
+  const staleStorage = {
+    get: async () => ({
+      aiNewsCache: {
+        updatedAt: '2026-12-15T09:00:00Z',
+        items: [
+          {
+            id: 'hn:old',
+            sourceType: 'community',
+            source: 'hn',
+            provider: 'community',
+            title: 'Stale cached community item',
+            url: 'https://news.ycombinator.com/item?id=1',
+            publishedAt: '2026-12-15T08:00:00Z'
+          }
+        ]
+      }
+    })
+  };
+  const newerSnapshot = async () => ({
+    version: 2,
+    generatedAt: '2026-12-18T16:50:00Z',
+    items: [
+      {
+        id: 'hn:fresh',
+        sourceType: 'community',
+        source: 'hn',
+        provider: 'community',
+        title: 'Fresh snapshot community item',
+        url: 'https://news.ycombinator.com/item?id=2',
+        publishedAt: '2026-12-18T10:00:00Z'
+      }
+    ]
+  });
+
+  const result = await loadLocalAiNews(staleStorage, newerSnapshot);
+  expect(result.source).toBe('snapshot');
+  expect(result.updatedAt).toBe('2026-12-18T16:50:00.000Z');
+  expect(result.items.map(i => i.id)).toEqual(['hn:fresh']);
+});
+
+it('loadLocalAiNews keeps aiNewsCache when cached.updatedAt is newer than snapshot.generatedAt', async () => {
+  const freshStorage = {
+    get: async () => ({
+      aiNewsCache: {
+        updatedAt: '2026-12-19T10:00:00Z',
+        items: [
+          {
+            id: 'hn:cached-newer',
+            sourceType: 'community',
+            source: 'hn',
+            provider: 'community',
+            title: 'Newer cached community item',
+            url: 'https://news.ycombinator.com/item?id=3',
+            publishedAt: '2026-12-19T09:00:00Z'
+          }
+        ]
+      }
+    })
+  };
+  const olderSnapshot = async () => ({
+    version: 2,
+    generatedAt: '2026-12-18T16:50:00Z',
+    items: [
+      {
+        id: 'hn:snapshot-older',
+        sourceType: 'community',
+        source: 'hn',
+        provider: 'community',
+        title: 'Older snapshot community item',
+        url: 'https://news.ycombinator.com/item?id=4',
+        publishedAt: '2026-12-18T10:00:00Z'
+      }
+    ]
+  });
+
+  const result = await loadLocalAiNews(freshStorage, olderSnapshot);
+  expect(result.source).toBe('cache');
+  expect(result.updatedAt).toBe('2026-12-19T10:00:00Z');
+  expect(result.items.map(i => i.id)).toEqual(['hn:cached-newer']);
+});
+
 it('normalizes v2 agent envelope with community sources, author, engagement, counterTake and filters by community/official', () => {
   expect(COMMUNITY_SOURCES.map(s => s.id)).toContain('hn');
   const items = normalizeNewsItems({
