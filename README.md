@@ -27,3 +27,4 @@ E2E tải extension thật bằng Chromium của Playwright. Các ca kiểm th�
 `npm run build` kiểm tra bộ dữ liệu có tối thiểu 200 câu tiếng Việt, 166 câu tiếng Anh và yêu cầu các quyết định phát hành đã được ghi nhận. `npm run build:preview` kiểm tra schema, nội dung trùng và giới hạn kích thước của gói xem trước.
 
 Tài liệu dự thảo cho Chrome Web Store gồm [mô tả sản phẩm](docs/store/listing.md) và [chính sách quyền riêng tư](docs/store/privacy.md).
+# fresh-mind
