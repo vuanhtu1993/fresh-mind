@@ -50,7 +50,7 @@ export const COMMUNITY_SOURCES = Object.freeze([
 ]);
 
 export const DEFAULT_STATIC_FEED_URL =
-  'https://raw.githubusercontent.com/anhtus/FreshMind/main/extension/data/ai-news.json';
+  'https://raw.githubusercontent.com/vuanhtu1993/fresh-mind/main/extension/data/ai-news.json';
 
 const PROVIDER_IDS = new Set(AI_PROVIDERS.map(provider => provider.id));
 const COMMUNITY_SOURCE_IDS = new Set(COMMUNITY_SOURCES.map(source => source.id));

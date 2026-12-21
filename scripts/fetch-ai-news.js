@@ -24,7 +24,7 @@ async function fetchText(url) {
     const response = await fetch(url, {
       signal: controller.signal,
       headers: {
-        'user-agent': 'FreshMind-NewsBot/0.1 (+https://github.com/anhtus/FreshMind)',
+        'user-agent': 'FreshMind-NewsBot/0.1 (+https://github.com/vuanhtu1993/fresh-mind)',
         accept: 'application/rss+xml, application/atom+xml, application/xml, text/html;q=0.9'
       }
     });
