@@ -382,19 +382,23 @@ test('Next quote button advances quotes and Both languages alternates vi/en', as
 test('Zero-Chrome Pixel UI & AI News Radar renders v2 snapshot with permalinks offline and filters cleanly', async ({
   context, openNewTab
 }) => {
+  const snapshot = JSON.parse(await readFile(new URL('../../extension/data/ai-news.json', import.meta.url), 'utf8'));
+  const expectedCount = snapshot.items.length;
+  expect(expectedCount).toBeGreaterThanOrEqual(10);
+
   const requests = await blockExternalRequests(context);
   const page = await openNewTab();
 
   await expect(page.locator('.masthead')).toHaveCount(0);
   await expect(page.locator('#ai-news-feed')).toBeVisible();
   const items = page.locator('.ai-news-item');
-  await expect(items).toHaveCount(15);
+  await expect(items).toHaveCount(expectedCount);
 
   const communityCount = await page.locator('.ai-news-item[data-source-type="community"]').count();
   const officialCount = await page.locator('.ai-news-item[data-source-type="official"]').count();
   expect(communityCount).toBeGreaterThan(0);
   expect(officialCount).toBeGreaterThan(0);
-  expect(communityCount + officialCount).toBe(15);
+  expect(communityCount + officialCount).toBe(expectedCount);
 
   const hrefs = await page.locator('.ai-news-link').evaluateAll(links => links.map(a => a.getAttribute('href')));
   for (const href of hrefs) {
@@ -402,8 +406,8 @@ test('Zero-Chrome Pixel UI & AI News Radar renders v2 snapshot with permalinks o
     expect(parsed.protocol).toBe('https:');
     expect(parsed.hostname.length).toBeGreaterThan(0);
   }
-  await expect(page.locator('.ai-news-why')).toHaveCount(15);
-  await expect(page.locator('.ai-topic-tag')).toHaveCount(15);
+  await expect(page.locator('.ai-news-why')).toHaveCount(expectedCount);
+  await expect(page.locator('.ai-topic-tag')).toHaveCount(expectedCount);
 
   await page.locator('.ai-chip[data-provider="community"]').click();
   await expect(items).toHaveCount(communityCount);
@@ -420,7 +424,7 @@ test('Zero-Chrome Pixel UI & AI News Radar renders v2 snapshot with permalinks o
   await expect(page.locator('.ai-news-item[data-provider="google"]')).toHaveCount(0);
 
   await page.locator('.ai-chip[data-provider="all"]').click();
-  await expect(items).toHaveCount(15);
+  await expect(items).toHaveCount(expectedCount);
   expect(requests).toEqual([]);
 });
 
