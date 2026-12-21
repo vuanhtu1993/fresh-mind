@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "defaultMaxAgeDays": 30,
+  "sources": [
+    {
+      "id": "simonwillison",
+      "label": "Simon Willison",
+      "category": "engineering-blog",
+      "type": "rss",
+      "source": "community",
+      "author": "Simon Willison",
+      "url": "https://simonwillison.net/atom/everything/",
+      "maxItems": 4
+    },
+    {
+      "id": "hamel",
+      "label": "Hamel Husain",
+      "category": "engineering-blog",
+      "type": "rss",
+      "source": "community",
+      "author": "Hamel Husain",
+      "url": "https://hamel.dev/index.xml",
+      "maxItems": 3
+    },
+    {
+      "id": "lilianweng",
+      "label": "Lilian Weng",
+      "category": "engineering-blog",
+      "type": "rss",
+      "source": "community",
+      "author": "Lilian Weng",
+      "url": "https://lilianweng.github.io/index.xml",
+      "maxItems": 2
+    },
+    {
+      "id": "sebastianraschka",
+      "label": "Ahead of AI",
+      "category": "engineering-blog",
+      "type": "rss",
+      "source": "community",
+      "author": "Sebastian Raschka",
+      "url": "https://magazine.sebastianraschka.com/feed",
+      "maxItems": 3
+    },
+    {
+      "id": "latentspace",
+      "label": "Latent Space",
+      "category": "engineering-blog",
+      "type": "rss",
+      "source": "community",
+      "author": "Latent Space",
+      "url": "https://www.latent.space/feed",
+      "maxItems": 3
+    },
+    {
+      "id": "anthropic-eng",
+      "label": "Anthropic Engineering",
+      "category": "engineering-blog",
+      "type": "html",
+      "source": "community",
+      "author": "Anthropic Engineering",
+      "url": "https://www.anthropic.com/engineering",
+      "pattern": "^/engineering/[a-z0-9-]+",
+      "maxItems": 3
+    },
+    {
+      "id": "vllm",
+      "label": "vLLM Releases",
+      "category": "github-release",
+      "type": "rss",
+      "source": "github",
+      "author": "vllm-project/vllm",
+      "url": "https://github.com/vllm-project/vllm/releases.atom",
+      "maxItems": 2
+    },
+    {
+      "id": "llamacpp",
+      "label": "llama.cpp Releases",
+      "category": "github-release",
+      "type": "rss",
+      "source": "github",
+      "author": "ggml-org/llama.cpp",
+      "url": "https://github.com/ggml-org/llama.cpp/releases.atom",
+      "maxItems": 2
+    },
+    {
+      "id": "mcp-ts-sdk",
+      "label": "MCP TypeScript SDK",
+      "category": "github-release",
+      "type": "rss",
+      "source": "github",
+      "author": "modelcontextprotocol/typescript-sdk",
+      "url": "https://github.com/modelcontextprotocol/typescript-sdk/releases.atom",
+      "maxItems": 2
+    },
+    {
+      "id": "ollama",
+      "label": "Ollama Releases",
+      "category": "github-release",
+      "type": "rss",
+      "source": "github",
+      "author": "ollama/ollama",
+      "url": "https://github.com/ollama/ollama/releases.atom",
+      "maxItems": 2
+    },
+    {
+      "id": "hf-papers",
+      "label": "Hugging Face Daily Papers",
+      "category": "hf-papers",
+      "type": "hf_papers",
+      "source": "community",
+      "author": "Hugging Face Papers",
+      "url": "https://huggingface.co/api/daily_papers?limit=20",
+      "minUpvotes": 15,
+      "maxItems": 4
+    }
+  ]
+}
+

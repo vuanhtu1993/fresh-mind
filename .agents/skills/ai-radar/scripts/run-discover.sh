@@ -13,13 +13,16 @@ SKILL_DIR="${LAST30DAYS_SKILL_DIR:-$HOME/.gemini/config/skills/last30days}"
 SAVE_DIR="${AI_RADAR_SAVE_DIR:-/tmp/freshmind-ai-radar}"
 mkdir -p "$SAVE_DIR"
 
-# Cost-control defaults (target 0-5 ScrapeCreators credits per /ai-radar run):
+# Cost & source defaults:
 # - Exclude TikTok/Instagram & paid comment endpoints (high credit burn, low signal for Builder lens)
 # - Pin YouTube to local yt-dlp (0 credits) and disable YouTube SC backfill
-# - Only backfill Reddit via ScrapeCreators when free RedditKeyless returns 0 items
+# - Use ScrapeCreators as Reddit backend (avoids Errno 61 Connection refused on keyless path)
+# - Include LinkedIn (uses existing ScrapeCreators API key)
 export EXCLUDE_SOURCES="${EXCLUDE_SOURCES:-tiktok,instagram,tiktok_comments,instagram_comments,youtube_comments}"
+export INCLUDE_SOURCES="${INCLUDE_SOURCES:-linkedin}"
 export LAST30DAYS_YOUTUBE_BACKEND="${LAST30DAYS_YOUTUBE_BACKEND:-yt-dlp}"
 export LAST30DAYS_YT_SC_MIN_ITEMS="${LAST30DAYS_YT_SC_MIN_ITEMS:-0}"
+export LAST30DAYS_REDDIT_BACKEND="${LAST30DAYS_REDDIT_BACKEND:-scrapecreators}"
 export LAST30DAYS_REDDIT_SC_MIN_ITEMS="${LAST30DAYS_REDDIT_SC_MIN_ITEMS:-0}"
 
 LAST30DAYS_PYTHON="${LAST30DAYS_PYTHON:-}"
