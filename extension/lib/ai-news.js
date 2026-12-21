@@ -374,10 +374,11 @@ export async function syncAiNewsFeeds(
     throw new Error('No AI news feeds could be synced.');
   }
 
-  const snapshot = !isCustomFeed && typeof loadSnapshot === 'function'
-    ? await loadSnapshot().catch(() => [])
-    : [];
-  const merged = normalizeNewsItems([...fetched, ...snapshot]).slice(0, 30);
+  const snapshotRaw = !isCustomFeed && typeof loadSnapshot === 'function'
+    ? await loadSnapshot().catch(() => null)
+    : null;
+  const snapshotItems = normalizeNewsItems(snapshotRaw);
+  const merged = normalizeNewsItems([...fetched, ...snapshotItems]).slice(0, 30);
   const updatedAt = new Date().toISOString();
 
   await storage?.set?.({

@@ -249,3 +249,47 @@ it('syncAiNewsFeeds fetches custom aha-mind-agent v2 endpoint cleanly without di
   expect(loadSnapshot).not.toHaveBeenCalled();
   expect(storageSet).toHaveBeenCalledTimes(1);
 });
+
+it('syncAiNewsFeeds merges v2 snapshot envelope cleanly when syncing the default static feed', async () => {
+  const storageSet = vi.fn(async () => {});
+  const fetchMock = vi.fn(async () => ({
+    ok: true,
+    json: async () => ({
+      version: 2,
+      generatedAt: '2026-12-20T17:20:28Z',
+      items: [
+        {
+          id: 'hn:999',
+          sourceType: 'community',
+          source: 'hn',
+          provider: 'community',
+          title: 'Remote v2 feed item',
+          url: 'https://news.ycombinator.com/item?id=999',
+          publishedAt: '2026-12-20T12:00:00Z',
+          signalScore: 90
+        }
+      ]
+    })
+  }));
+  const loadSnapshot = vi.fn(async () => ({
+    version: 2,
+    generatedAt: '2026-12-19T12:00:00Z',
+    items: [
+      {
+        id: 'claude:snap-1',
+        sourceType: 'official',
+        source: 'claude',
+        provider: 'claude',
+        title: 'Local v2 snapshot item',
+        url: 'https://www.anthropic.com/news/snap-1',
+        publishedAt: '2026-12-19T10:00:00Z',
+        signalScore: 80
+      }
+    ]
+  }));
+
+  const res = await syncAiNewsFeeds({ set: storageSet }, fetchMock, loadSnapshot);
+  expect(res.items.map(i => i.id)).toEqual(['hn:999', 'claude:snap-1']);
+  expect(loadSnapshot).toHaveBeenCalledTimes(1);
+  expect(storageSet).toHaveBeenCalledTimes(1);
+});
